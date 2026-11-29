@@ -1,0 +1,18 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.httr-oauth
+.DS_Store
+.quarto
+.positai
+scrape_log.csv
+
+# Scratch dir for the Claude auto-fix workflow (issue text, PR body, report)
+.autofix/
+.claude/worktrees/
+.edjobs/
+
+# testthat failure snapshots (written when a test fails locally)
+tests/testthat/_problems/
+tests/testthat/testthat-problems.rds
