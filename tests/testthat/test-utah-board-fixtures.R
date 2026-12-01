@@ -37,3 +37,31 @@ test_that("Red Rover: Logan's GraphQL response parses, with posted pay", {
   expect_equal(sum(!is.na(df$Pay_Min)), 4)
   expect_true(all(startsWith(df$Link, "https://jobs.redroverk12.com/org/LoganSchools/opening/")))
 })
+
+test_that("TeachersTeachers: South Summit's widget 399 parses", {
+  df <- parse_teachersteachers_jobs(ut_fx_text("teachersteachers_widget399_southsummit_2026-12-01.json"))
+  expect_board_rows(df, 7, "Title", "Posted_Date")
+  expect_equal(anyDuplicated(df$Posting_ID), 0)
+  expect_equal(unique(df$Location), "Kamas, UT")
+})
+
+test_that("CSSBoard: Emery's accordion openings parse and exclude the empty-certified notice", {
+  rule <- css_board_rule(ut_css_board_rules(), "Emery School District")
+  df <- parse_css_board(ut_fx_text("css_board_emery_2026-12-01.html"),
+                        "https://www.emeryschools.org/employment-opportunities", "Huntington", rule)
+  expect_equal(nrow(df), 6)
+  expect_false(any(grepl("No certified positions", df$Title, ignore.case = TRUE)))
+  expect_true(all(df$Location == "Huntington"))
+})
+
+test_that("TextBoardChrome: Box Elder's ESP and certificated pages parse without dropping duplicate titles", {
+  rule <- text_board_rule(ut_text_board_rules(), "Box Elder School District")
+  esp <- parse_text_board_lines(readLines(ut_fx("text_board_boxelder_esp_2026-12-01.txt"), warn = FALSE, encoding = "UTF-8"),
+                                "https://www.besd.net/page/esp-jobs", "Brigham City", rule)
+  cert <- parse_text_board_lines(readLines(ut_fx("text_board_boxelder_cert_2026-12-01.txt"), warn = FALSE, encoding = "UTF-8"),
+                                 "https://www.besd.net/page/certificated-jobs", "Brigham City", rule)
+  expect_equal(nrow(esp), 30)
+  expect_equal(nrow(cert), 4)   # 5th entry is "(Internal) Head Color Guard Coach", excluded by rule
+  expect_true("Board Certified Behavior Analyst - Box Elder School District" %in% cert$Title)
+  expect_equal(sum(esp$Title == "Functional Skills Para - Golden Spike"), 2)
+})

@@ -16,7 +16,7 @@ source("state_config.R")
 
 ```{r k12_pipeline, message=FALSE, warning=FALSE}
 k12_reg <- read_k12_registry()
-k12_frames <- scrape_k12(registry = k12_reg)
+k12_frames <- scrape_k12(registry = k12_reg, session_factory = function() chromote::ChromoteSession$new())
 k12_run <- build_k12(k12_frames, registry = k12_reg)
 ```
 
