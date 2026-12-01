@@ -209,7 +209,9 @@ k12nowsum <- read.csv("allnow.csv", fileEncoding = "UTF-8") %>%
 #--------------------------------------------------
 # Load Higher Ed data
 #--------------------------------------------------
-ccdata <- read_xlsx("hedata.xlsx")
+# Column types from every row: readxl guesses from the first 1,000 by default, and Campus_Town / Campus_County are
+# blank in all of them on Utah's 1,456-row file (2026-12-01), so the 66 campus placements read as NA.
+ccdata <- read_xlsx("hedata.xlsx", guess_max = 1e6)
 for (col in c("Pay_Min", "Pay_Max", "Pay_Unit", "Pay_Text",
               "Est_Pay", "Est_Pay_Unit", "Est_Occupation", "Est_Area", "Est_Year", "Est_Source",
               "Campus_Town", "Campus_County", "Campus_Latitude", "Campus_Longitude", "Place_Basis")) {
@@ -579,9 +581,14 @@ app_theme <- bs_theme(
 source_dates <- tryCatch(read.csv("source_retrieved_dates.csv", stringsAsFactors = FALSE, colClasses = "character"),
                          error = function(e) data.frame(Source = character(0), Retrieved = character(0)))
 
+usbe_salary_year <- unique(stats::na.omit(as.character(mapdata2_k12$Salary_Year)))[1]
+usbe_salary_year <- usbe_salary_year[!is.na(usbe_salary_year)]
 data_sources_footer <- tags$footer(
   class = "data-sources-footer",
   tags$p(tags$strong("Data sources."), "Job postings: each employer's own job board (every posting links to it)."),
+  # USBE's workbook is committed (scripts/build_usbe_teacher_salaries.R), not fetched: its school year, not a retrieval date.
+  if (length(usbe_salary_year)) tags$p(paste0("Utah State Board of Education, Average Administrator and Teacher Salaries, school year ",
+                                              usbe_salary_year, " (mean teacher salary by district).")),
   tags$p(
     paste0("U.S. Census Bureau: American Community Survey 5-Year Estimates", footer_retrieved("Census ACS", source_dates),
            "; Small Area Income and Poverty Estimates", footer_retrieved("Census SAIPE", source_dates), "."),
