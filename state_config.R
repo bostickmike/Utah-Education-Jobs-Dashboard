@@ -2,10 +2,12 @@
 library(edjobs)
 
 UT_K12_CONFIG <- k12_config(
-  platforms = list(applitrack = "AppliTrack", schoolspring = "SchoolSpring"),
+  platforms = list(applitrack = "AppliTrack", schoolspring = "SchoolSpring", tylerportico = "TylerPortico"),
   expected_cols = list(
     AppliTrack = c("title", "position", "position2", "date_posted", "location", "closing_date"),
-    SchoolSpring = c("Title", "Location", "Posted_Date", "Posting_ID", "Link")
+    SchoolSpring = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
+    # Juab (edjobs 0.125.0): employeeaccess.tylerapp.com, posted pay from salaryRange.
+    TylerPortico = c("Title", "Location", "Posted_Date", "Link")
   ),
   after = list(SchoolSpring = function(df, row) if ("Link" %in% names(df)) add_schoolspring_details(df) else df),
   fill_locations = TRUE,

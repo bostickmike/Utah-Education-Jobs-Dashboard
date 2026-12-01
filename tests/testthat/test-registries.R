@@ -4,7 +4,7 @@ test_that("Utah K-12, HE, places, OEWS, and IPEDS unitid tables are well formed 
   expect_true(all(grepl("^49\\d{5}$", k12$NCES_LEAID)))
   expect_equal(anyDuplicated(k12$District), 0)
   expect_equal(anyDuplicated(k12$NCES_LEAID), 0)
-  expect_true(all(k12$Platform %in% c("AppliTrack", "SchoolSpring", "NotRead")))
+  expect_true(all(k12$Platform %in% c("AppliTrack", "SchoolSpring", "TylerPortico", "NotRead")))
 
   he <- read_he_registry()
   expect_equal(nrow(he), 16)
