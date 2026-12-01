@@ -1,0 +1,5 @@
+"Source","Start_Regex","Stop_Regex","Title_Regex","Marker_Regex","Exclude_Regex","Strip_Regex","Pay_Regex","Max_Title_Chars"
+"Murray School District","^Educational Support Professional Job Openings$","^Custodial$","\s(?:–|-)\s","","","\s+(–|-)\s+(\(Pay Grade|Part[ -]?time|Full[ -]?time|on-call|One|Two|Three|Four|Five|Six|at \w+ on-call).*$|\s*\(Pay Grade.*$","","120"
+"Murray School District","^Licensed Job Openings$","^Administrative Job Openings$","\s(?:–|-)\s","","","\s+(–|-)\s+(\(Pay Grade|Part[ -]?time|Full[ -]?time|on-call|One|Two|Three|Four|Five|Six|at \w+ on-call).*$|\s*\(Pay Grade.*$","","120"
+"Murray School District","^Administrative Job Openings$","^Salary Schedule & Insurance Rates$","\s(?:–|-)\s","","","\s+(–|-)\s+(\(Pay Grade|Part[ -]?time|Full[ -]?time|on-call|One|Two|Three|Four|Five|Six|at \w+ on-call).*$|\s*\(Pay Grade.*$","","120"
+"Morgan School District","^I want to Sub$","^All job postings are open until filled","","","^No Current Openings$|^All photos courtesy",";\s*(up to )?\d+ hrs/wk.*$","","120"
