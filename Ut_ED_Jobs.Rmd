@@ -1,0 +1,132 @@
+---
+title: "Utah Education Jobs Pipeline"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_hooks$set(message = function(o) { o$message <- NA; o },
+                      warning = function(o) { o$warning <- NA; o })
+library(dplyr)
+library(edjobs)
+source("state_config.R")
+```
+
+## K-12 boards and build
+
+```{r k12_pipeline, message=FALSE, warning=FALSE}
+k12_reg <- read_k12_registry()
+k12_frames <- scrape_k12(registry = k12_reg)
+k12_run <- build_k12(k12_frames, registry = k12_reg)
+```
+
+## K-12 map rows and federal context
+
+```{r k12_context, message=FALSE, warning=FALSE}
+cfg <- current_state_config()
+dir.create(cfg$app_dir, showWarnings = FALSE, recursive = TRUE)
+smap2_path <- file.path(cfg$app_dir, "salarymap2.csv")
+if (!file.exists(smap2_path)) {
+  utils::write.csv(k12_salarymap2_rows(NULL, k12_reg), smap2_path, row.names = FALSE)
+}
+tiers <- data.frame(
+  District = k12_reg$District[k12_reg$Platform == "NotRead"],
+  Data_Coverage = NOT_READ_COVERAGE,  # badged on the map, no posting figures (Decision 3, 2026-11-30)
+  stringsAsFactors = FALSE
+)
+refresh_data_coverage(tiers, before = function(d) k12_salarymap2_rows(d, k12_reg))
+
+# Each district's mean teacher salary (USBE, Decision 5, Mike 2026-12-01), rebuilt yearly by
+# scripts/build_usbe_teacher_salaries.R: the district figure and the pay fallback for a teaching posting.
+usbe <- utils::read.csv("usbe_teacher_salaries.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE,
+                        colClasses = c(Salary_Year = "character"))
+smap2 <- utils::read.csv(smap2_path, fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+usbe_i <- match(smap2$District, usbe$District)
+for (col in c("Teacher_Avg_Salary", "Salary_Year", "Salary_Source")) smap2[[col]] <- usbe[[col]][usbe_i]
+utils::write.csv(smap2, smap2_path, row.names = FALSE)
+
+smap2 <- utils::read.csv(smap2_path, fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+district_ids <- stats::setNames(as.list(as.character(smap2$NCES_LEAID)), smap2$District)
+district_ids <- district_ids[!vapply(district_ids, function(x) is.na(x) || x %in% c("", "NA"), logical(1))]
+refresh_ccd_teacher_fte(district_ids)
+
+frl <- safe_scrape(
+  "CCD free/reduced-price lunch share (UT)",
+  retrieved_source = "Urban CCD",
+  app_dir = cfg$app_dir,
+  scrape_fn = function() fetch_ccd_frl_share(as.integer(cfg$fips), district_ids),
+  expected_cols = c("District", "Free_Reduced_Lunch_Share", "FRL_Schools_Reporting", "FRL_Year")
+)
+if (nrow(frl) > 0) {
+  smap2 <- utils::read.csv(smap2_path, fileEncoding = "UTF-8", stringsAsFactors = FALSE) %>%
+    select(-any_of(c("Free_Reduced_Lunch_Share", "FRL_Schools_Reporting", "FRL_Year"))) %>%
+    left_join(frl, by = "District", relationship = "many-to-one")
+  utils::write.csv(smap2, smap2_path, row.names = FALSE)
+}
+
+refresh_county_context("salarymap2.csv", "Census ACS county context (UT)")
+
+saipe_raw <- safe_scrape(
+  "Census SAIPE child poverty by NCES id (UT)",
+  retrieved_source = "Census SAIPE",
+  app_dir = cfg$app_dir,
+  scrape_fn = fetch_saipe_by_leaid,
+  expected_cols = c("LEAID", "Child_Poverty_Rate", "SAIPE_Poor_5_17", "SAIPE_Children_5_17", "SAIPE_Year")
+)
+child_poverty <- if (nrow(saipe_raw) > 0) parse_census_saipe_child_poverty(saipe_raw, district_ids) else saipe_raw[0, ]
+log_scrape_result(
+  "Census SAIPE district child poverty rate (UT)",
+  status = if (nrow(child_poverty) > 0) "ok" else "error",
+  n_rows = sum(!is.na(child_poverty$Child_Poverty_Rate)),
+  error_message = if (nrow(child_poverty) > 0) NA_character_ else "no SAIPE rows by NCES id"
+)
+if (nrow(child_poverty) > 0) {
+  smap2 <- utils::read.csv(smap2_path, fileEncoding = "UTF-8", stringsAsFactors = FALSE) %>%
+    select(-any_of(c("Child_Poverty_Rate", "SAIPE_Year", "Child_Poverty_Basis", "SAIPE_Population",
+                     "Child_Poverty_Low", "Child_Poverty_High"))) %>%
+    left_join(child_poverty, by = "District", relationship = "many-to-one") %>%
+    add_saipe_range()
+  utils::write.csv(smap2, smap2_path, row.names = FALSE)
+}
+```
+
+## Higher ed boards and run
+
+```{r he_pipeline, message=FALSE, warning=FALSE}
+he_reg <- read_he_registry()
+he_frames <- scrape_he(registry = he_reg)
+he_run <- run_he(he_frames, registry = he_reg)
+```
+
+## Posting status, coverage calendar, and higher ed context
+
+```{r status_and_he_context, message=FALSE, warning=FALSE}
+tryCatch(
+  refresh_posting_status(
+    cfg$k12$archive_dir, cfg$he$archive_dir, "posting_status.csv",
+    session_factory = function() chromote::ChromoteSession$new()
+  ),
+  error = function(e) message("Posting status not updated: ", conditionMessage(e))
+)
+
+tryCatch(
+  refresh_coverage_calendar(
+    "coverage_calendar.csv", "scrape_log.csv",
+    k12_entities = k12_reg$District[k12_reg$Platform != "NotRead"],
+    he_entities = he_reg$Institution[he_reg$Platform != "NotRead"],
+    data_k12 = unique(k12_run$archived$District),
+    data_he = unique(he_run$archived$Institution)
+  ),
+  error = function(e) message("Coverage calendar not updated: ", conditionMessage(e))
+)
+
+unitid_map <- utils::read.csv("he_ipeds_unitids.csv", stringsAsFactors = FALSE)
+refresh_he_context(unitid_map)
+# Colleges whose job boards aren't read yet: same tier as districts (Decision 3; colleges added 2026-12-01).
+refresh_data_coverage(
+  data.frame(Name = he_reg$Institution[he_reg$Platform == "NotRead"], Data_Coverage = NOT_READ_COVERAGE,
+             stringsAsFactors = FALSE),
+  file = "salarymap.csv", key = "Name"
+)
+refresh_source_record_links()
+```
