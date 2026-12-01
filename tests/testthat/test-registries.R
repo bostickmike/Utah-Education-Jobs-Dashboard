@@ -13,7 +13,7 @@ test_that("Utah K-12, HE, places, OEWS, and IPEDS unitid tables are well formed 
   he <- read_he_registry()
   expect_equal(nrow(he), 16)
   expect_equal(anyDuplicated(he$Institution), 0)
-  expect_true(all(he$Platform %in% c("Neogov", "PeopleAdmin", "NotRead")))
+  expect_true(all(he$Platform %in% c(unlist(UT_HE_CONFIG$platforms), "NotRead")))
 
   places <- read_state_places(here::here("places.csv"))
   expect_true(all(he$Town %in% places$Town))

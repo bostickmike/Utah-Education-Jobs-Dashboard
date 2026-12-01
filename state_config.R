@@ -3,14 +3,21 @@ library(edjobs)
 
 UT_K12_CONFIG <- k12_config(
   platforms = list(applitrack = "AppliTrack", schoolspring = "SchoolSpring", tylerportico = "TylerPortico",
-                   redrover = "RedRoverK12"),
+                   redrover = "RedRoverK12", dsdjobs = "DSDJobs", nimble = "Nimble", erplinq = "ERPLinq",
+                   canyons = "Canyons", joomla = "Joomla"),
   expected_cols = list(
     AppliTrack = c("title", "position", "position2", "date_posted", "location", "closing_date"),
     SchoolSpring = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
     # Juab (edjobs 0.125.0): employeeaccess.tylerapp.com, posted pay from salaryRange.
     TylerPortico = c("Title", "Location", "Posted_Date", "Link"),
     # Cache and Logan (2026-12-01): api.redroverk12.com; Platform_Key is the board's numeric org id.
-    RedRoverK12 = c("Title", "Location", "Posted_Date", "Posting_ID", "Link")
+    RedRoverK12 = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
+    # Phase 3 (edjobs 0.131.0-0.135.0, 2026-12-01): Davis, Nebo, six ERPLinq districts, Canyons; Wayne's Joomla page.
+    DSDJobs = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
+    Nimble = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
+    ERPLinq = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
+    Canyons = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
+    Joomla = c("Title", "Location", "Posted_Date", "Link")
   ),
   after = list(SchoolSpring = function(df, row) if ("Link" %in% names(df)) add_schoolspring_details(df) else df),
   fill_locations = TRUE,
@@ -19,7 +26,8 @@ UT_K12_CONFIG <- k12_config(
 )
 
 UT_HE_CONFIG <- he_config(
-  platforms = list(peopleadmin = "PeopleAdmin", neogov = "Neogov"),
+  platforms = list(peopleadmin = "PeopleAdmin", neogov = "Neogov", icims = "iCIMS", applicantpro = "ApplicantPro",
+                   ukgready = "UKGReady"),
   places = normalizePath(if (file.exists("places.csv")) "places.csv" else here::here("places.csv"))
 )
 
@@ -33,6 +41,20 @@ set_state_config(state_config(
   feed = NULL,
   k12 = UT_K12_CONFIG,
   he = UT_HE_CONFIG,
+  # What the weekly salary drift check watches (edjobs salary_drift_step()); phase 5, 2026-12-01.
+  salary_checks = salary_checks(
+    coverage = data.frame(
+      name = c("K-12 mean teacher salary (USBE)", "K-12 teacher FTE (CCD)", "HE avg faculty salary (IPEDS)",
+               "HE fall enrollment FTE (IPEDS)", "HE 5-year enrollment trend (IPEDS)", "HE Pell Grant recipient share (FSA)"),
+      file = rep(c("salarymap2.csv", "salarymap.csv"), c(2, 4)),
+      column = c("Teacher_Avg_Salary", "Teachers_Total_FTE", "Faculty_Avg_Salary", "Enrollment",
+                 "Enrollment_Change_Pct", "Pell_Recipient_Share")),
+    bounds = data.frame(
+      name = c("K-12 mean teacher salary (USBE)", "HE avg faculty salary (IPEDS)"),
+      file = c("salarymap2.csv", "salarymap.csv"),
+      column = c("Teacher_Avg_Salary", "Faculty_Avg_Salary"),
+      min_ok = c(30000, 30000), max_ok = c(150000, 150000)),
+    yoy = data.frame(file = "salarymap.csv", current = "Faculty_Avg_Salary", prior = "Faculty_Avg_Salary_Y1Ago")),
   scraper_sources = list(
     scraper_registry(read_k12_registry, "District", "k12_district_registry.csv", specs = scraper_specs()),
     scraper_registry(read_he_registry, "Institution", "he_institution_registry.csv", specs = scraper_specs())
