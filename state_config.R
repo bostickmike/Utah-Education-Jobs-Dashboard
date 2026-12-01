@@ -1,10 +1,17 @@
 # Utah's state configuration for edjobs (drawn from edjobs/inst/toystate/state_config.R).
 library(edjobs)
 
+# District pages' text-board rules (text_board_rules.csv; edjobs text_board_rules()), read when a source is looked up.
+ut_text_board_rules <- function() {
+  file <- "text_board_rules.csv"
+  text_board_rules(if (file.exists(file)) file else here::here(file))
+}
+
 UT_K12_CONFIG <- k12_config(
   platforms = list(applitrack = "AppliTrack", schoolspring = "SchoolSpring", tylerportico = "TylerPortico",
                    redrover = "RedRoverK12", dsdjobs = "DSDJobs", nimble = "Nimble", erplinq = "ERPLinq",
-                   canyons = "Canyons", joomla = "Joomla", teachersteachers = "TeachersTeachers"),
+                   canyons = "Canyons", joomla = "Joomla", teachersteachers = "TeachersTeachers",
+                   textboard = "TextBoard"),
   expected_cols = list(
     AppliTrack = c("title", "position", "position2", "date_posted", "location", "closing_date"),
     SchoolSpring = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
@@ -19,7 +26,9 @@ UT_K12_CONFIG <- k12_config(
     Canyons = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
     Joomla = c("Title", "Location", "Posted_Date", "Link"),
     # Beaver (edjobs 0.139.0): its teachers-teachers.com employer widget; Platform_Key is the widget id.
-    TeachersTeachers = c("Title", "Location", "Posted_Date", "Posting_ID", "Link")
+    TeachersTeachers = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
+    # District pages read by the rules in text_board_rules.csv (Murray, 2026-12-01).
+    TextBoard = c("Title", "Location", "Posted_Date", "Link")
   ),
   after = list(SchoolSpring = function(df, row) if ("Link" %in% names(df)) add_schoolspring_details(df) else df),
   fill_locations = TRUE,
@@ -58,7 +67,9 @@ set_state_config(state_config(
       min_ok = c(30000, 30000), max_ok = c(150000, 150000)),
     yoy = data.frame(file = "salarymap.csv", current = "Faculty_Avg_Salary", prior = "Faculty_Avg_Salary_Y1Ago")),
   scraper_sources = list(
-    scraper_registry(read_k12_registry, "District", "k12_district_registry.csv", specs = scraper_specs()),
+    scraper_registry(read_k12_registry, "District", "k12_district_registry.csv",
+                     specs = scraper_specs(TextBoard = text_board_spec(function() ut_text_board_rules(), "Job_Link", "City",
+                                                                       "District"))),
     scraper_registry(read_he_registry, "Institution", "he_institution_registry.csv", specs = scraper_specs())
   )
 ))
