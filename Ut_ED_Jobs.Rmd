@@ -114,12 +114,10 @@ tryCatch(
 unitid_map <- utils::read.csv("he_ipeds_unitids.csv", stringsAsFactors = FALSE)
 refresh_he_context(unitid_map)
 # Colleges whose job boards aren't read yet: same tier as districts (Decision 3; colleges added 2026-12-01).
-he_smap_path <- file.path(current_state_config()$app_dir, "salarymap.csv")
-if (file.exists(he_smap_path)) {
-  he_smap <- utils::read.csv(he_smap_path, fileEncoding = "UTF-8", stringsAsFactors = FALSE)
-  he_smap$Data_Coverage <- ifelse(he_smap$Name %in% he_reg$Institution[he_reg$Platform == "NotRead"],
-                                  NOT_READ_COVERAGE, "Full")
-  utils::write.csv(he_smap, he_smap_path, row.names = FALSE)
-}
+refresh_data_coverage(
+  data.frame(Name = he_reg$Institution[he_reg$Platform == "NotRead"], Data_Coverage = NOT_READ_COVERAGE,
+             stringsAsFactors = FALSE),
+  file = "salarymap.csv", key = "Name"
+)
 refresh_source_record_links()
 ```
