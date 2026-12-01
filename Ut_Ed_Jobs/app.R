@@ -96,6 +96,15 @@ qcew_school_pay <- if (file.exists("qcew_county_school_pay.csv")) {
 }
 
 mapdata2_k12 <- read.csv("salarymap2.csv", fileEncoding = "UTF-8")
+# Districts whose job boards aren't read yet (Data_Coverage = NOT_READ_COVERAGE, set by the pipeline): named in the
+# map's and the Districts tab's notes (Decision 3, 2026-11-30).
+not_read_districts <- if ("Data_Coverage" %in% names(mapdata2_k12)) {
+  sort(mapdata2_k12$District[mapdata2_k12$Data_Coverage %in% NOT_READ_COVERAGE])
+} else character(0)
+not_read_note <- if (length(not_read_districts)) paste0(
+  length(not_read_districts), " districts are marked \u201c", NOT_READ_COVERAGE, "\u201d: their job boards aren't read yet, ",
+  "so the dashboard shows no openings for them and leaves them out of every count: ",
+  paste(not_read_districts, collapse = ", "), ". ") else ""
 for (col in c("Teacher_Base_Salary", "Teacher_Top_Salary", "Salary_Year", "Salary_Source",
               "Free_Reduced_Lunch_Share", "FRL_Year", "Child_Poverty_Basis", "Child_Poverty_Low", "Child_Poverty_High",
               "Median_Household_Income_MOE", "Median_Gross_Rent_MOE", "Mining_Employment_Share_MOE")) {
@@ -653,10 +662,10 @@ ui <- page_navbar(
   map_tab_panel(
     "Utah",
     about = list(
-      p("Only locations with current openings are shown. Circle size reflects current openings; color reflects teacher/faculty vacancy rate where available. Click a marker to jump to its filtered Jobs Table.")
+      p("Shows locations with current openings, plus districts whose job boards aren't read yet (small grey dots, marked in their popup). Circle size reflects current openings; color reflects teacher/faculty vacancy rate where available. Click a marker to jump to its filtered Jobs Table.")
     ),
-    partial_note = "",
-    map_note = "Only locations with current openings are shown. Circle size = current openings; color = vacancy rate. ",
+    partial_note = paste0("\u201c", NOT_READ_COVERAGE, "\u201d: the district's job board isn't read yet, so no openings are shown for it."),
+    map_note = paste0("Circle size = current openings; color = vacancy rate. ", not_read_note),
     county_choices = map_county_choices, pay_bands = PAY_BANDS, he_place_note = he_place_note
   ),
 
@@ -669,6 +678,7 @@ ui <- page_navbar(
     k12_districts_panel(sort(unique(mapdata2_k12$Name)), c("Alpine School District", "Granite School District"),
       openings_note = "postings in this week's update (all job types) and those new since last week.",
       directory_notes = tagList(
+        if (nzchar(not_read_note)) p(tags$strong("Districts not read yet: "), not_read_note),
         p(tags$strong("County and poverty: "), "county median household income, median rent, mining/energy share of jobs and 5-year population change (Census American Community Survey 5-year estimates, with 90% margins of error); school-age children in poverty for the district (Census SAIPE), with its approximate 90% range.")),
       directory_source = "see each group above; full definitions in the District Benchmarks download's (?) on the Data tab.",
       compare_blurb = "Select up to four school districts to evaluate staffing demand, compensation benchmarks, and community demographics side-by-side.",

@@ -31,7 +31,7 @@ if (!file.exists(smap2_path)) {
 }
 tiers <- data.frame(
   District = k12_reg$District[k12_reg$Platform == "NotRead"],
-  Data_Coverage = "NotRead",
+  Data_Coverage = NOT_READ_COVERAGE,  # badged on the map, no posting figures (Decision 3, 2026-11-30)
   stringsAsFactors = FALSE
 )
 refresh_data_coverage(tiers, before = function(d) k12_salarymap2_rows(d, k12_reg))
