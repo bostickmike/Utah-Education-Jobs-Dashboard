@@ -105,7 +105,7 @@ not_read_note <- if (length(not_read_districts)) paste0(
   length(not_read_districts), " districts are marked \u201c", NOT_READ_COVERAGE, "\u201d: their job boards aren't read yet, ",
   "so the dashboard shows no openings for them and leaves them out of every count: ",
   paste(not_read_districts, collapse = ", "), ". ") else ""
-for (col in c("Teacher_Base_Salary", "Teacher_Top_Salary", "Salary_Year", "Salary_Source",
+for (col in c("Teacher_Avg_Salary", "Salary_Year", "Salary_Source",
               "Free_Reduced_Lunch_Share", "FRL_Year", "Child_Poverty_Basis", "Child_Poverty_Low", "Child_Poverty_High",
               "Median_Household_Income_MOE", "Median_Gross_Rent_MOE", "Mining_Employment_Share_MOE")) {
   if (!col %in% names(mapdata2_k12)) mapdata2_k12[[col]] <- NA
@@ -118,13 +118,24 @@ mapdata2_k12 <- mapdata2_k12 %>%
                            "salarymap2.csv", on_missing = note_load_issue) %>%
   rename(Name = District)
 
+# A teaching posting with no posted pay falls back to its district's USBE mean teacher salary (Decision 5,
+# 2026-12-01), as WY's does to WDE602; any other posting falls back to the BLS estimate.
+k12_salary_lookup <- mapdata2_k12 %>% select(Name, Teacher_Avg_Salary, Salary_Year)
 combineddata <- combineddata %>%
+  left_join(k12_salary_lookup, by = c("District" = "Name")) %>%
   mutate(
-    .Pay_Value = posting_pay_value(Pay_Min, Pay_Max, Pay_Unit, Est_Pay, Est_Pay_Unit)$value,
-    .Pay_Unit = posting_pay_value(Pay_Min, Pay_Max, Pay_Unit, Est_Pay, Est_Pay_Unit)$unit
+    is_teacher_row = Position %in% c("Teacher", "Part-Time Teacher"),
+    `District avg teacher salary (USBE)` = ifelse(
+      !is_teacher_row | is.na(Teacher_Avg_Salary), "\u2014",
+      paste0(scales::dollar(Teacher_Avg_Salary, accuracy = 1), " (", Salary_Year, ")")
+    ),
+    .fallback_value = ifelse(is_teacher_row & !is.na(Teacher_Avg_Salary), Teacher_Avg_Salary, Est_Pay),
+    .fallback_unit = ifelse(is_teacher_row & !is.na(Teacher_Avg_Salary), "year", Est_Pay_Unit),
+    .Pay_Value = posting_pay_value(Pay_Min, Pay_Max, Pay_Unit, .fallback_value, .fallback_unit)$value,
+    .Pay_Unit = posting_pay_value(Pay_Min, Pay_Max, Pay_Unit, .fallback_value, .fallback_unit)$unit
   ) %>%
-  select(District, Title, Position, Location, `Posted Pay`, `Typical pay (BLS est.)`, `Posted / listed`,
-         Link, Posting_ID, .Pay_Value, .Pay_Unit, .Not_Marked)
+  select(District, Title, Position, Location, `Posted Pay`, `Typical pay (BLS est.)`,
+         `District avg teacher salary (USBE)`, `Posted / listed`, Link, Posting_ID, .Pay_Value, .Pay_Unit, .Not_Marked)
 
 k12_district_weekly_totals <- read.csv("k12_district_weekly_totals.csv", fileEncoding = "UTF-8") %>%
   validate_and_pad_schema(c("District", "Archive_Date", "n", "n_not_marked"), "k12_district_weekly_totals.csv", on_missing = note_load_issue) %>%
@@ -411,23 +422,21 @@ k12_weekly_new <- k12_new_this_week %>% count(District, name = "WeeklyNew")
 VACANCY_RATE_MIN_FTE <- 10
 IPEDS_SALARY_SOURCE_URL <- "https://educationdata.urban.org"
 
-# USBA district salary benchmark columns (added in phase 5 once Decision 5 is taken).
+# USBE mean teacher salary by district (Decision 5, Mike 2026-12-01; USBA's schedule table left out: its latest
+# edition is FY2024).
 DISTRICT_SPEC <- district_spec(
   columns = list(
-    district_column("Teacher Base Salary (%s)", value = "Teacher_Base_Salary", year_col = "Salary_Year",
-                    year_fallback = "current year", card = "Entry Teacher Salary:"),
-    district_column("Teacher Top Salary (%s)", value = "Teacher_Top_Salary", year_col = "Salary_Year",
-                    year_fallback = "current year", card = "Top Teacher Salary:")
+    district_column("Teacher Avg Salary (%s USBE)", value = "Teacher_Avg_Salary", year_col = "Salary_Year",
+                    year_fallback = "latest year", card = "Average Teacher Salary:")
   ),
   popup_lines = list(
-    district_popup_line("Teacher entry salary", "Teacher_Base_Salary", year_col = "Salary_Year"),
-    district_popup_line("Teacher top salary", "Teacher_Top_Salary", year_col = "Salary_Year")
+    district_popup_line("Average teacher salary", "Teacher_Avg_Salary", year_col = "Salary_Year", suffix = " (USBE)")
   ),
-  compare_bars = c("Entry Teacher Salary" = "Teacher_Base_Salary", "Top Teacher Salary" = "Teacher_Top_Salary"),
+  compare_bars = c("Average Salary (USBE)" = "Teacher_Avg_Salary"),
   compare_y_title = "Annual Salary ($)",
   source_notes = list(
-    district_source_note("Teacher salary schedule data:", "Salary_Source", year_col = "Salary_Year",
-                         url = "https://www.usba.cc", url_text = "usba.cc")
+    district_source_note("Teacher salary data:", "Salary_Source", year_col = "Salary_Year",
+                         url = "https://schools.utah.gov/datastatistics/reports", url_text = "schools.utah.gov")
   ),
   saipe_scope_note = ". District-level (unlike the county context above).",
   saipe_standin_note = "",
@@ -465,7 +474,7 @@ map_k12 <- mapdata2_k12 %>%
     Pell_Recipient_Share = NA_real_, Pell_Year = NA_character_
   ) %>%
   select(Name, Longitude, Latitude, Type, CurrentCount, WeeklyNew, SampleTitles,
-         Link = Job_Link, Teacher_Base_Salary, Teacher_Top_Salary, Salary_Year, Salary_Source,
+         Link = Job_Link, Teacher_Avg_Salary, Salary_Year, Salary_Source,
          Faculty_Avg_Salary, Faculty_Avg_Salary_Professor, Faculty_Count,
          Faculty_Avg_Salary_Y1Ago, Faculty_Avg_Salary_Y2Ago, Salary_Note,
          Vacancy_Rate, Vacancy_Numerator, Vacancy_Denominator, Vacancy_Rate_Shared, County,
@@ -503,7 +512,7 @@ map_he <- mapdata2_he %>%
     Vacancy_Rate = ifelse(!is.na(Faculty_Count) & Faculty_Count >= VACANCY_RATE_MIN_FTE,
                            Vacancy_Numerator / Faculty_Count, NA_real_),
     Vacancy_Denominator = Faculty_Count,
-    Teacher_Base_Salary = NA_real_, Teacher_Top_Salary = NA_real_,
+    Teacher_Avg_Salary = NA_real_,
     Salary_Source = as.character(Salary_Source),
     # NOT_READ_COVERAGE for colleges whose job boards aren't read yet (set by the pipeline, 2026-12-01).
     Data_Coverage = coalesce(as.character(Data_Coverage), "Full"),
@@ -513,7 +522,7 @@ map_he <- mapdata2_he %>%
     Child_Poverty_Basis = NA_character_, Free_Reduced_Lunch_Share = NA_real_, FRL_Year = NA_character_
   ) %>%
   select(Name, Longitude, Latitude, Type, CurrentCount, WeeklyNew, SampleTitles,
-         Link, Teacher_Base_Salary, Teacher_Top_Salary, Salary_Year, Salary_Source,
+         Link, Teacher_Avg_Salary, Salary_Year, Salary_Source,
          Faculty_Avg_Salary, Faculty_Avg_Salary_Professor, Faculty_Count,
          Faculty_Avg_Salary_Y1Ago, Faculty_Avg_Salary_Y2Ago, Salary_Note,
          Vacancy_Rate, Vacancy_Numerator, Vacancy_Denominator, Vacancy_Rate_Shared, County,

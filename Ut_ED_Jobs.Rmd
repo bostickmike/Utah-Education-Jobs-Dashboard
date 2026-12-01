@@ -36,6 +36,15 @@ tiers <- data.frame(
 )
 refresh_data_coverage(tiers, before = function(d) k12_salarymap2_rows(d, k12_reg))
 
+# Each district's mean teacher salary (USBE, Decision 5, Mike 2026-12-01), rebuilt yearly by
+# scripts/build_usbe_teacher_salaries.R: the district figure and the pay fallback for a teaching posting.
+usbe <- utils::read.csv("usbe_teacher_salaries.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE,
+                        colClasses = c(Salary_Year = "character"))
+smap2 <- utils::read.csv(smap2_path, fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+usbe_i <- match(smap2$District, usbe$District)
+for (col in c("Teacher_Avg_Salary", "Salary_Year", "Salary_Source")) smap2[[col]] <- usbe[[col]][usbe_i]
+utils::write.csv(smap2, smap2_path, row.names = FALSE)
+
 smap2 <- utils::read.csv(smap2_path, fileEncoding = "UTF-8", stringsAsFactors = FALSE)
 district_ids <- stats::setNames(as.list(as.character(smap2$NCES_LEAID)), smap2$District)
 district_ids <- district_ids[!vapply(district_ids, function(x) is.na(x) || x %in% c("", "NA"), logical(1))]
