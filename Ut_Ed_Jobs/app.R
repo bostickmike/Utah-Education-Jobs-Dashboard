@@ -231,7 +231,8 @@ ccdata$Link <- paste0('<a href="', ccdata$Link, '" target="_blank">', ccdata$Lin
 he_faculty_counts <- summarize_he_faculty_postings(ccdata$Title)
 
 mapdata2_he <- read.csv("salarymap.csv")
-for (col in c("Median_Household_Income_MOE", "Median_Gross_Rent_MOE", "Mining_Employment_Share_MOE", "Salary_Note")) {
+for (col in c("Median_Household_Income_MOE", "Median_Gross_Rent_MOE", "Mining_Employment_Share_MOE", "Salary_Note",
+              "Data_Coverage")) {
   if (!col %in% names(mapdata2_he)) mapdata2_he[[col]] <- NA
 }
 mapdata2_he <- mapdata2_he %>%
@@ -244,6 +245,10 @@ mapdata2_he <- mapdata2_he %>%
                            "salarymap.csv", on_missing = note_load_issue) %>%
   mutate(Salary_Year = as.character(Salary_Year), Pell_Year = as.character(Pell_Year),
          Salary_Note = as.character(Salary_Note))
+not_read_colleges <- sort(mapdata2_he$Name[mapdata2_he$Data_Coverage %in% NOT_READ_COVERAGE])
+not_read_he_note <- if (length(not_read_colleges)) paste0(
+  length(not_read_colleges), " colleges are marked \u201c", NOT_READ_COVERAGE, "\u201d the same way: ",
+  paste(not_read_colleges, collapse = ", "), ". ") else ""
 
 he_salary_lookup <- mapdata2_he %>%
   select(Name, Faculty_Avg_Salary) %>%
@@ -500,7 +505,8 @@ map_he <- mapdata2_he %>%
     Vacancy_Denominator = Faculty_Count,
     Teacher_Base_Salary = NA_real_, Teacher_Top_Salary = NA_real_,
     Salary_Source = as.character(Salary_Source),
-    Data_Coverage = "Full",
+    # NOT_READ_COVERAGE for colleges whose job boards aren't read yet (set by the pipeline, 2026-12-01).
+    Data_Coverage = coalesce(as.character(Data_Coverage), "Full"),
     Students_Per_Teacher = ifelse(!is.na(Faculty_Count) & Faculty_Count > 0,
                                    Enrollment / Faculty_Count, NA_real_),
     Child_Poverty_Rate = NA_real_, Child_Poverty_Low = NA_real_, Child_Poverty_High = NA_real_, SAIPE_Year = NA_integer_,
@@ -662,10 +668,10 @@ ui <- page_navbar(
   map_tab_panel(
     "Utah",
     about = list(
-      p("Shows locations with current openings, plus districts whose job boards aren't read yet (small grey dots, marked in their popup). Circle size reflects current openings; color reflects teacher/faculty vacancy rate where available. Click a marker to jump to its filtered Jobs Table.")
+      p("Shows locations with current openings, plus districts and colleges whose job boards aren't read yet (small grey dots, marked in their popup). Circle size reflects current openings; color reflects teacher/faculty vacancy rate where available. Click a marker to jump to its filtered Jobs Table.")
     ),
-    partial_note = paste0("\u201c", NOT_READ_COVERAGE, "\u201d: the district's job board isn't read yet, so no openings are shown for it."),
-    map_note = paste0("Circle size = current openings; color = vacancy rate. ", not_read_note),
+    partial_note = paste0("\u201c", NOT_READ_COVERAGE, "\u201d: the district's or college's job board isn't read yet, so no openings are shown for it."),
+    map_note = paste0("Circle size = current openings; color = vacancy rate. ", not_read_note, not_read_he_note),
     county_choices = map_county_choices, pay_bands = PAY_BANDS, he_place_note = he_place_note
   ),
 
