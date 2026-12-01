@@ -4,7 +4,7 @@ library(edjobs)
 UT_K12_CONFIG <- k12_config(
   platforms = list(applitrack = "AppliTrack", schoolspring = "SchoolSpring", tylerportico = "TylerPortico",
                    redrover = "RedRoverK12", dsdjobs = "DSDJobs", nimble = "Nimble", erplinq = "ERPLinq",
-                   canyons = "Canyons", joomla = "Joomla"),
+                   canyons = "Canyons", joomla = "Joomla", teachersteachers = "TeachersTeachers"),
   expected_cols = list(
     AppliTrack = c("title", "position", "position2", "date_posted", "location", "closing_date"),
     SchoolSpring = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
@@ -17,7 +17,9 @@ UT_K12_CONFIG <- k12_config(
     Nimble = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
     ERPLinq = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
     Canyons = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
-    Joomla = c("Title", "Location", "Posted_Date", "Link")
+    Joomla = c("Title", "Location", "Posted_Date", "Link"),
+    # Beaver (edjobs 0.139.0): its teachers-teachers.com employer widget; Platform_Key is the widget id.
+    TeachersTeachers = c("Title", "Location", "Posted_Date", "Posting_ID", "Link")
   ),
   after = list(SchoolSpring = function(df, row) if ("Link" %in% names(df)) add_schoolspring_details(df) else df),
   fill_locations = TRUE,
