@@ -4,7 +4,11 @@ test_that("Utah K-12, HE, places, OEWS, and IPEDS unitid tables are well formed 
   expect_true(all(grepl("^49\\d{5}$", k12$NCES_LEAID)))
   expect_equal(anyDuplicated(k12$District), 0)
   expect_equal(anyDuplicated(k12$NCES_LEAID), 0)
-  expect_true(all(k12$Platform %in% c("AppliTrack", "SchoolSpring", "TylerPortico", "NotRead")))
+  # Every platform but NotRead must be one scrape_k12() reads through UT_K12_CONFIG, or its rows are silently skipped.
+  expect_true(all(k12$Platform %in% c(unlist(UT_K12_CONFIG$platforms), "NotRead")))
+  expect_true(all(unlist(UT_K12_CONFIG$platforms) %in% names(UT_K12_CONFIG$expected_cols)))
+  rr <- k12[k12$Platform == "RedRoverK12", ]
+  expect_true(all(grepl("^\\d+$", rr$Platform_Key)))   # the numeric org id the API takes, not the slug
 
   he <- read_he_registry()
   expect_equal(nrow(he), 16)

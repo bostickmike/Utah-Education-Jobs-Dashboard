@@ -2,12 +2,15 @@
 library(edjobs)
 
 UT_K12_CONFIG <- k12_config(
-  platforms = list(applitrack = "AppliTrack", schoolspring = "SchoolSpring", tylerportico = "TylerPortico"),
+  platforms = list(applitrack = "AppliTrack", schoolspring = "SchoolSpring", tylerportico = "TylerPortico",
+                   redrover = "RedRoverK12"),
   expected_cols = list(
     AppliTrack = c("title", "position", "position2", "date_posted", "location", "closing_date"),
     SchoolSpring = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
     # Juab (edjobs 0.125.0): employeeaccess.tylerapp.com, posted pay from salaryRange.
-    TylerPortico = c("Title", "Location", "Posted_Date", "Link")
+    TylerPortico = c("Title", "Location", "Posted_Date", "Link"),
+    # Cache and Logan (2026-12-01): api.redroverk12.com; Platform_Key is the board's numeric org id.
+    RedRoverK12 = c("Title", "Location", "Posted_Date", "Posting_ID", "Link")
   ),
   after = list(SchoolSpring = function(df, row) if ("Link" %in% names(df)) add_schoolspring_details(df) else df),
   fill_locations = TRUE,
