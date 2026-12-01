@@ -1,6 +1,6 @@
 "District","NCES_LEAID","City","County","Latitude","Longitude","Platform","Platform_Key","Job_Link","List_Start","List_Stop","List_Skip"
 "Alpine School District","4900030","American Fork","Utah County",40.388401,-111.79653,"AppliTrack","alpineschools","https://www.applitrack.com/alpineschools/onlineapp/default.aspx?all=1","","",""
-"Beaver School District","4900060","Beaver","Beaver County",38.278029,-112.6416,"NotRead","","","","",""
+"Beaver School District","4900060","Beaver","Beaver County",38.278029,-112.6416,"TeachersTeachers","519","https://www.teachers-teachers.com/employer/beaver-county-school-district-6259","","",""
 "Box Elder School District","4900090","Brigham City","Box Elder County",41.490799,-112.017337,"NotRead","","","","",""
 "Cache School District","4900120","Logan","Cache County",41.775458,-111.831894,"RedRoverK12","3761","https://jobs.redroverk12.com/org/CCSD","","",""
 "Canyons School District","4900142","Sandy","Salt Lake County",40.581461,-111.880828,"Canyons","","https://jobs.canyonsdistrict.org/hr/home.cfm","","",""

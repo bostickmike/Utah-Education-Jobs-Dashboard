@@ -59,7 +59,7 @@ test_that("Utah no-feed (feed = NULL) pipeline and weekly checks run end to end"
   set_state_config(cfg)
 
   k12_full <- read_k12_registry()
-  k12_reg <- k12_full[k12_full$District %in% c("Alpine School District", "Ogden City School District", "Beaver School District"), ]
+  k12_reg <- k12_full[k12_full$District %in% c("Alpine School District", "Ogden City School District", "Box Elder School District"), ]
   he_full <- read_he_registry()
   he_reg <- he_full[he_full$Institution %in% c("University of Utah", "Southern Utah University", "Mountainland Technical College"), ]
   towns <- data.frame(
