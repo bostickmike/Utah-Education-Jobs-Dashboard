@@ -128,3 +128,50 @@ test_that("TeachersTeachers: shared charter widget 601 filters by district and c
   expect_true(any(grepl("Lehi", uma$Location)))
   expect_true(any(grepl("Riverdale", uma$Location)))
 })
+
+test_that("TylerMunis: Park City ESS All-rows HTML parses 14 postings with posted pay and stable IDs", {
+  df <- parse_tylermunis_html(ut_fx_text("tylermunis_parkcity_2026-12-02.html"),
+                              "https://pcsd.munisselfservice.com/ess/employmentopportunities/default.aspx",
+                              "Park City")
+  expect_equal(nrow(df), 14)
+  expect_equal(anyDuplicated(df$Posting_ID), 0)
+  expect_true(all(startsWith(df$Posting_ID, "tylermunis:")))
+  expect_equal(sum(!is.na(df$Pay_Min)), 11)
+})
+
+test_that("Paycom: American Preparatory Academy JSON parses 11 postings", {
+  df <- parse_paycom_postings(ut_fx_text("paycom_apa_2026-12-02.json"), "C126D0FB88263FB854A5139FECF46E55")
+  expect_equal(nrow(df), 11)
+  expect_true(all(nzchar(trimws(df$Title))))
+  expect_true(all(grepl("/jobs/\\d+$", df$Link)))
+})
+
+test_that("BambooHR: Providence Hall JSON parses 7 postings with stable IDs", {
+  df <- parse_bamboohr_postings(ut_fx_text("bamboohr_providencehall_2026-12-02.json"),
+                                "https://providencehall.bamboohr.com/careers", "Herriman")
+  expect_equal(nrow(df), 7)
+  expect_equal(anyDuplicated(df$Posting_ID), 0)
+  expect_true(all(startsWith(df$Posting_ID, "bamboohr:")))
+})
+
+test_that("CSSBoard: Spectrum Academy and George Washington Academy captured boards parse cleanly", {
+  sp <- parse_css_board(ut_fx_text("css_board_spectrum_2026-12-02.html"),
+                        "https://www.spectrumcharter.org/career-opportunities", "North Salt Lake",
+                        css_board_rule(ut_css_board_rules(), "Spectrum Academy"))
+  expect_equal(nrow(sp), 8)
+  expect_true("Speech-Language Pathologist" %in% sp$Title)
+
+  gwa <- parse_css_board(ut_fx_text("css_board_gwa_2026-12-02.html"),
+                         "https://gwacademy.org/Careers", "St. George",
+                         css_board_rule(ut_css_board_rules(), "George Washington Academy"))
+  expect_equal(nrow(gwa), 3)
+  expect_false(any(grepl("^Learn More$", gwa$Title)))
+  expect_true(all(grepl("/Event/", gwa$Link)))
+})
+
+test_that("Edlio: Reagan Academy captured jobs page parses", {
+  df <- parse_edlio_postings(ut_fx_text("edlio_reagan_2026-12-02.html"),
+                             "https://www.reaganacademy.org/apps/jobs/", "Springville")
+  expect_equal(nrow(df), 1)
+  expect_true(grepl("Substitute", df$Title[1]))
+})
