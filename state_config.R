@@ -22,8 +22,8 @@ UT_K12_CONFIG <- k12_config(
                    tylermunis = "TylerMunis", redrover = "RedRoverK12", dsdjobs = "DSDJobs", nimble = "Nimble",
                    erplinq = "ERPLinq", canyons = "Canyons", joomla = "Joomla",
                    teachersteachers = "TeachersTeachers", paycom = "Paycom", bamboohr = "BambooHR",
-                   edlio = "Edlio", googledoc = "GoogleDoc", textboard = "TextBoard",
-                   textboardchrome = "TextBoardChrome", cssboard = "CSSBoard"),
+                   edlio = "Edlio", googledoc = "GoogleDoc", googlesites = "GoogleSites",
+                   textboard = "TextBoard", textboardchrome = "TextBoardChrome", cssboard = "CSSBoard"),
   expected_cols = list(
     AppliTrack = c("title", "position", "position2", "date_posted", "location", "closing_date"),
     SchoolSpring = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
@@ -46,6 +46,7 @@ UT_K12_CONFIG <- k12_config(
     BambooHR = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
     Edlio = c("Title", "Location", "Posted_Date", "Link"),
     GoogleDoc = c("Title", "Location", "Posted_Date", "Link"),
+    GoogleSites = c("Title", "Location", "Posted_Date", "Link"),
     TextBoard = c("Title", "Location", "Posted_Date", "Link"),
     TextBoardChrome = c("Title", "Location", "Posted_Date", "Link"),
     CSSBoard = c("Title", "Location", "Posted_Date", "Link")

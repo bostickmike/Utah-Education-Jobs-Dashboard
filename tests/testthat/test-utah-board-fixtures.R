@@ -175,3 +175,83 @@ test_that("Edlio: Reagan Academy captured jobs page parses", {
   expect_equal(nrow(df), 1)
   expect_true(grepl("Substitute", df$Title[1]))
 })
+
+test_that("UKGReady: Mountainland Technical College JSON parses 45 requisitions with posted pay", {
+  df <- parse_ukgready_requisitions(ut_fx_text("ukgready_mountainland_2026-12-02.json"),
+                                    "https://secure7.saashr.com/ta/6211708.careers?CareersSearch")
+  expect_equal(nrow(df), 45)
+  expect_equal(anyDuplicated(df$Posting_ID), 0)
+  expect_true(all(startsWith(df$Posting_ID, "ukgready:6211708:")))
+  expect_equal(sum(!is.na(df$Pay_Min)), 43)
+})
+
+test_that("GoogleSites: City Academy captured employment site parses substitute opening", {
+  df <- parse_googlesites_postings(ut_fx_text("googlesites_cityacademy_2026-12-02.html"),
+                                   "https://sites.google.com/cityacademyslc.org/caemployment/home",
+                                   "Salt Lake City")
+  expect_equal(nrow(df), 1)
+  expect_equal(df$Title[1], "Opening for substitute teachers")
+})
+
+test_that("TeachersTeachers: shared charter widget 1115 filters Mountain Sunrise and Salt Lake Academy", {
+  raw <- ut_fx_text("teachersteachers_widget1115_charters_2026-12-02.json")
+  ms <- parse_teachersteachers_jobs(raw, employer = "Mountain Sunrise Academy")
+  expect_board_rows(ms, 1, "Title", "Posted_Date")
+  expect_true(grepl("Saratoga Springs", ms$Location[1]))
+
+  sla <- parse_teachersteachers_jobs(raw, employer = "Salt Lake Academy")
+  expect_board_rows(sla, 1, "Title", "Posted_Date")
+  expect_true(grepl("Herriman", sla$Location[1]))
+})
+
+test_that("CSSBoard: Batch 4 charter fixtures parse cleanly (live openings and empty Canyon Rim)", {
+  rules <- ut_css_board_rules()
+
+  ames <- parse_css_board(ut_fx_text("css_board_ames_2026-12-02.html"),
+                          "https://www.ames-slc.org/employment", "Salt Lake City",
+                          css_board_rule(rules, "Academy for Math Engineering & Science"))
+  expect_equal(nrow(ames), 1)
+  expect_equal(ames$Title[1], "Special Education Aide")
+  expect_match(ames$Link[1], "\\.pdf$")
+
+  canyon <- parse_css_board(ut_fx_text("css_board_canyonrim_2026-12-02.html"),
+                            "https://www.canyonrimacademy.org/employment", "Salt Lake City",
+                            css_board_rule(rules, "Canyon Rim Academy"))
+  expect_equal(nrow(canyon), 0)
+
+  prom <- parse_css_board(ut_fx_text("css_board_promontory_2026-12-02.html"),
+                          "https://www.promontoryschool.org/employment-opportunities", "Perry",
+                          css_board_rule(rules, "Promontory School of Expeditionary Learning"))
+  expect_equal(nrow(prom), 2)
+  expect_setequal(prom$Title, c("SPED Aide", "Subs"))
+  expect_true(all(prom$Location == "Perry"))
+
+  terra <- parse_css_board(ut_fx_text("css_board_terra_2026-12-02.html"),
+                           "https://www.theterraacademy.org/en-US/employment-cb41d058", "Vernal",
+                           css_board_rule(rules, "Terra Academy"))
+  expect_equal(nrow(terra), 5)
+  expect_true("Part Time Custodian Position" %in% terra$Title)
+  expect_true("Mental Health School Navigator" %in% terra$Title)
+  expect_true(all(terra$Location == "Vernal"))
+
+  van <- parse_css_board(ut_fx_text("css_board_vanguard_2026-12-02.html"),
+                         "https://vanguardcharter.org/employment/", "West Valley City",
+                         css_board_rule(rules, "Vanguard Academy"))
+  expect_equal(nrow(van), 4)
+  expect_true("Activities Coordinator" %in% van$Title)
+  expect_true(all(van$Location == "West Valley City"))
+
+  voy <- parse_css_board(ut_fx_text("css_board_voyage_2026-12-02.html"),
+                         "https://www.voyageacademyutah.org/employment-opportunities", "Clinton",
+                         css_board_rule(rules, "Voyage Academy"))
+  expect_equal(nrow(voy), 3)
+  expect_setequal(voy$Title, c("Substitute", "Kitchen Aide", "Paraprofessional"))
+  expect_true(all(voy$Location == "Clinton"))
+
+  ww <- parse_css_board(ut_fx_text("css_board_wasatchwaldorf_2026-12-02.html"),
+                        "https://www.wasatchwaldorf.org/job-openings", "Holladay",
+                        css_board_rule(rules, "Wasatch Waldorf Charter School"))
+  expect_equal(nrow(ww), 2)
+  expect_true("Special Education Teacher – K-8" %in% ww$Title)
+  expect_true(all(ww$Location == "Holladay"))
+})
