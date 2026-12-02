@@ -4,7 +4,7 @@ test_that("usbe_teacher_salaries.csv covers the registry's districts, in a plaus
   registry <- read_k12_registry()
   expect_setequal(usbe$District, registry$District)
   has <- !is.na(usbe$Teacher_Avg_Salary)
-  expect_gte(sum(has), 41)   # USBE lists all 41 districts; USDB isn't in its table
+  expect_gte(sum(has), 65)   # 41 districts + USDB (under Charter in USBE) + 23 readable charters
   expect_true(all(usbe$Teacher_Avg_Salary[has] > 30000 & usbe$Teacher_Avg_Salary[has] < 150000))
   expect_equal(length(unique(usbe$Salary_Year[has])), 1)
   expect_match(usbe$Salary_Year[has][1], "^\\d{4}-\\d{2}$")

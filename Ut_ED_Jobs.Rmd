@@ -43,6 +43,7 @@ usbe <- utils::read.csv("usbe_teacher_salaries.csv", fileEncoding = "UTF-8", str
 smap2 <- utils::read.csv(smap2_path, fileEncoding = "UTF-8", stringsAsFactors = FALSE)
 usbe_i <- match(smap2$District, usbe$District)
 for (col in c("Teacher_Avg_Salary", "Salary_Year", "Salary_Source")) smap2[[col]] <- usbe[[col]][usbe_i]
+if ("Sector" %in% names(k12_reg)) smap2$Sector <- k12_reg$Sector[match(smap2$District, k12_reg$District)]
 utils::write.csv(smap2, smap2_path, row.names = FALSE)
 
 smap2 <- utils::read.csv(smap2_path, fileEncoding = "UTF-8", stringsAsFactors = FALSE)
