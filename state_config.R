@@ -21,7 +21,8 @@ UT_K12_CONFIG <- k12_config(
   platforms = list(applitrack = "AppliTrack", schoolspring = "SchoolSpring", tylerportico = "TylerPortico",
                    redrover = "RedRoverK12", dsdjobs = "DSDJobs", nimble = "Nimble", erplinq = "ERPLinq",
                    canyons = "Canyons", joomla = "Joomla", teachersteachers = "TeachersTeachers",
-                   textboard = "TextBoard", textboardchrome = "TextBoardChrome", cssboard = "CSSBoard"),
+                   googledoc = "GoogleDoc", textboard = "TextBoard", textboardchrome = "TextBoardChrome",
+                   cssboard = "CSSBoard"),
   expected_cols = list(
     AppliTrack = c("title", "position", "position2", "date_posted", "location", "closing_date"),
     SchoolSpring = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
@@ -37,7 +38,8 @@ UT_K12_CONFIG <- k12_config(
     Joomla = c("Title", "Location", "Posted_Date", "Link"),
     # Beaver (edjobs 0.139.0) & South Summit: teachers-teachers.com employer widgets; Platform_Key is the widget id.
     TeachersTeachers = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
-    # District pages read by text_board_rules.csv (Murray, Morgan; Box Elder via chromote) and css_board_rules.csv (Emery).
+    # District and charter pages read by Google Docs, text_board_rules.csv, and css_board_rules.csv.
+    GoogleDoc = c("Title", "Location", "Posted_Date", "Link"),
     TextBoard = c("Title", "Location", "Posted_Date", "Link"),
     TextBoardChrome = c("Title", "Location", "Posted_Date", "Link"),
     CSSBoard = c("Title", "Location", "Posted_Date", "Link")
@@ -54,6 +56,13 @@ UT_HE_CONFIG <- he_config(
   places = normalizePath(if (file.exists("places.csv")) "places.csv" else here::here("places.csv"))
 )
 
+# Independent charters and USDB do not have Census SAIPE geographic district poverty rates.
+ut_saipe_gaps <- local({
+  reg <- read_k12_registry()
+  c("Utah Schools for the Deaf and the Blind",
+    if ("Sector" %in% names(reg)) reg$District[reg$Sector == "Charter"])
+})
+
 set_state_config(state_config(
   state = "Utah",
   fips = "49",
@@ -62,6 +71,7 @@ set_state_config(state_config(
   county_suffix = ", Utah",
   oews_areas = normalizePath(if (file.exists("oews_areas.csv")) "oews_areas.csv" else here::here("oews_areas.csv")),
   feed = NULL,
+  saipe_gaps = ut_saipe_gaps,
   k12 = UT_K12_CONFIG,
   he = UT_HE_CONFIG,
   # What the weekly salary drift check watches (edjobs salary_drift_step()); phase 5, 2026-12-01.

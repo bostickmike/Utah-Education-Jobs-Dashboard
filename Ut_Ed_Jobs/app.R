@@ -687,7 +687,11 @@ ui <- page_navbar(
       p("Shows locations with current openings, plus districts and colleges whose job boards aren't read yet (small grey dots, marked in their popup). Circle size reflects current openings; color reflects teacher/faculty vacancy rate where available. Click a marker to jump to its filtered Jobs Table.")
     ),
     partial_note = paste0("\u201c", NOT_READ_COVERAGE, "\u201d: the district's or college's job board isn't read yet, so no openings are shown for it."),
-    map_note = paste0("Circle size = current openings; color = vacancy rate. ", not_read_note, not_read_he_note),
+    map_note = paste0(
+      "Circle size = current openings; color = vacancy rate. ",
+      not_read_note, not_read_he_note,
+      "Charter schools: 23 readable charter LEAs are included (~25% of Utah charter students); other charter LEAs may be added in a future update."
+    ),
     county_choices = map_county_choices, pay_bands = PAY_BANDS, he_place_note = he_place_note
   ),
 
@@ -701,6 +705,7 @@ ui <- page_navbar(
       openings_note = "postings in this week's update (all job types) and those new since last week.",
       directory_notes = tagList(
         if (nzchar(not_read_note)) p(tags$strong("Districts not read yet: "), not_read_note),
+        p(tags$strong("Charter schools: "), "Includes 23 public charter LEAs with machine-readable job boards (Teachers-Teachers widgets and Google Docs, ~25% of Utah charter students); other charter LEAs will be considered in a future update."),
         p(tags$strong("County and poverty: "), "county median household income, median rent, mining/energy share of jobs and 5-year population change (Census American Community Survey 5-year estimates, with 90% margins of error); school-age children in poverty for the district (Census SAIPE), with its approximate 90% range.")),
       directory_source = "see each group above; full definitions in the District Benchmarks download's (?) on the Data tab.",
       compare_blurb = "Select up to four school districts to evaluate staffing demand, compensation benchmarks, and community demographics side-by-side.",

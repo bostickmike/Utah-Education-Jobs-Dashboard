@@ -100,3 +100,19 @@ test_that("TextBoardChrome: USDB Cornerstone capture parses all 13 USDB postings
   expect_equal(sum(df$Title == "Educational Interpreter, USDB"), 3)
   expect_true("Paraprofessional for the Deaf/Hard of Hearing, USDB" %in% df$Title)
 })
+
+test_that("GoogleDoc: Karl G. Maeser charter doc parses openings and skips the trailing period", {
+  df <- parse_googledoc_postings(ut_fx_text("googledoc_maeser_2026-12-01.txt"),
+                                 "Lindon", "https://maeserprep.org/careers/",
+                                 skip_section = "^[.]$")
+  expect_equal(nrow(df), 5)
+  expect_false("." %in% df$Title)
+  expect_true(any(grepl("Digital Literacy teacher", df$Title)))
+})
+
+test_that("TeachersTeachers: Syracuse Arts Academy charter widget 73 parses", {
+  df <- parse_teachersteachers_jobs(ut_fx_text("teachersteachers_widget73_syracusearts_2026-12-01.json"))
+  expect_board_rows(df, 16, "Title", "Posted_Date")
+  expect_equal(anyDuplicated(df$Posting_ID), 0)
+  expect_true(all(grepl("Syracuse, UT", df$Location)))
+})
