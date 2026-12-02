@@ -29,9 +29,11 @@ smap2_path <- file.path(cfg$app_dir, "salarymap2.csv")
 if (!file.exists(smap2_path)) {
   utils::write.csv(k12_salarymap2_rows(NULL, k12_reg), smap2_path, row.names = FALSE)
 }
+# rep(): data.frame() fails on a 0-length name vector beside a length-1 tier (every LEA read).
+not_read_k12 <- k12_reg$District[k12_reg$Platform == "NotRead"]
 tiers <- data.frame(
-  District = k12_reg$District[k12_reg$Platform == "NotRead"],
-  Data_Coverage = NOT_READ_COVERAGE,  # badged on the map, no posting figures (Decision 3, 2026-11-30)
+  District = not_read_k12,
+  Data_Coverage = rep(NOT_READ_COVERAGE, length(not_read_k12)),  # badged on the map, no posting figures (Decision 3, 2026-11-30)
   stringsAsFactors = FALSE
 )
 refresh_data_coverage(tiers, before = function(d) k12_salarymap2_rows(d, k12_reg))
@@ -124,8 +126,10 @@ tryCatch(
 unitid_map <- utils::read.csv("he_ipeds_unitids.csv", stringsAsFactors = FALSE)
 refresh_he_context(unitid_map)
 # Colleges whose job boards aren't read yet: same tier as districts (Decision 3; colleges added 2026-12-01).
+# All 16 colleges read since 2026-12-02 (#14): an empty list must still work (the 12-02 run failed here).
+not_read_he <- he_reg$Institution[he_reg$Platform == "NotRead"]
 refresh_data_coverage(
-  data.frame(Name = he_reg$Institution[he_reg$Platform == "NotRead"], Data_Coverage = NOT_READ_COVERAGE,
+  data.frame(Name = not_read_he, Data_Coverage = rep(NOT_READ_COVERAGE, length(not_read_he)),
              stringsAsFactors = FALSE),
   file = "salarymap.csv", key = "Name"
 )
