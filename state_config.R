@@ -19,15 +19,18 @@ ut_text_board_url <- function(row) {
 
 UT_K12_CONFIG <- k12_config(
   platforms = list(applitrack = "AppliTrack", schoolspring = "SchoolSpring", tylerportico = "TylerPortico",
-                   redrover = "RedRoverK12", dsdjobs = "DSDJobs", nimble = "Nimble", erplinq = "ERPLinq",
-                   canyons = "Canyons", joomla = "Joomla", teachersteachers = "TeachersTeachers",
-                   googledoc = "GoogleDoc", textboard = "TextBoard", textboardchrome = "TextBoardChrome",
-                   cssboard = "CSSBoard"),
+                   tylermunis = "TylerMunis", redrover = "RedRoverK12", dsdjobs = "DSDJobs", nimble = "Nimble",
+                   erplinq = "ERPLinq", canyons = "Canyons", joomla = "Joomla",
+                   teachersteachers = "TeachersTeachers", paycom = "Paycom", bamboohr = "BambooHR",
+                   edlio = "Edlio", googledoc = "GoogleDoc", textboard = "TextBoard",
+                   textboardchrome = "TextBoardChrome", cssboard = "CSSBoard"),
   expected_cols = list(
     AppliTrack = c("title", "position", "position2", "date_posted", "location", "closing_date"),
     SchoolSpring = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
     # Juab (edjobs 0.125.0): employeeaccess.tylerapp.com, posted pay from salaryRange.
     TylerPortico = c("Title", "Location", "Posted_Date", "Link"),
+    # Park City (edjobs 0.150.0): munisselfservice.com ESS, chromote All-rows view, posted pay.
+    TylerMunis = c("Title", "Location", "Posted_Date", "Posting_ID", "Link", "Pay_Min", "Pay_Max", "Pay_Unit", "Pay_Text"),
     # Cache and Logan (2026-12-01): api.redroverk12.com; Platform_Key is the board's numeric org id.
     RedRoverK12 = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
     # Phase 3 (edjobs 0.131.0-0.135.0, 2026-12-01): Davis, Nebo, six ERPLinq districts, Canyons; Wayne's Joomla page.
@@ -38,7 +41,10 @@ UT_K12_CONFIG <- k12_config(
     Joomla = c("Title", "Location", "Posted_Date", "Link"),
     # Beaver (edjobs 0.139.0), South Summit & charters: teachers-teachers.com widgets; Platform_Key is widget id or "<id>|<district>".
     TeachersTeachers = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
-    # District and charter pages read by Google Docs, text_board_rules.csv, and css_board_rules.csv.
+    # Charter ATS and school pages (edjobs 0.150.0): Paycom, BambooHR, Edlio, Google Docs, text/CSS boards.
+    Paycom = c("Title", "Location", "Posted_Date", "Link", "Pay_Min", "Pay_Max", "Pay_Unit", "Pay_Text"),
+    BambooHR = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
+    Edlio = c("Title", "Location", "Posted_Date", "Link"),
     GoogleDoc = c("Title", "Location", "Posted_Date", "Link"),
     TextBoard = c("Title", "Location", "Posted_Date", "Link"),
     TextBoardChrome = c("Title", "Location", "Posted_Date", "Link"),
