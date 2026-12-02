@@ -1,10 +1,26 @@
-# Methods (Phase 1 draft)
+# Methods
 
-This dashboard reads public K-12 school district and public higher-education job postings in Utah directly from each employer's own job board, using the shared [edjobs](https://github.com/bostickmike/edjobs) pipeline.
+This dashboard reads public K-12 school district, public charter school, and public higher-education job postings in Utah directly from each employer's own job board, using the shared [edjobs](https://github.com/bostickmike/edjobs) pipeline. Scheduled updates run twice weekly (Wednesdays and Saturdays at 07:17 UTC) and append snapshots over time without historical backfill prior to launch (`2026-12-01`).
 
-- **No statewide feed:** Unlike Montana (OPI) or Wyoming (WSBA), Utah has no statewide K-12 job board; every posting is read from the employer's own board (`feed = NULL`).
-- **Stale board ads:** Board postings whose posted date or closing date is before the July 1 that began the previous school year are flagged in the raw archive and excluded from current counts (except standing pools and ongoing roles).
-- **Teacher pay fallback:** A teaching posting that states no pay is shown with its district's mean teacher salary from the Utah State Board of Education ("Average Administrator and Teacher Salaries", school year 2024-25), labeled with its year; any other posting with no stated pay shows the BLS occupational estimate.
-- **Coverage:** Phase 1 skeleton enables districts and colleges on existing `edjobs` readers; remaining boards are added in phases 2–4 before launch.
+## Collection and Identity
 
-Full methodology and live coverage counts will be completed in phase 6 once all planned readers and benchmarks are active.
+- **No statewide feed:** Unlike Montana (OPI) or Wyoming (WSBA), Utah has no statewide K-12 job feed; every posting is read directly from the employer's own board (`feed = NULL` in `state_config.R`).
+- **One posting, one ID:** Postings with per-posting links or API IDs receive stable platform identifiers; boards without per-posting links use package fallback posting IDs based on source, normalized title, and location. Volunteer intake forms, generic "send resume" templates, and `[Internal]`-only postings are excluded.
+- **Stale board ads:** Postings whose posted date or closing date is before the July 1 that began the previous school year are flagged in the raw archive and excluded from current counts (except substitute pools and ongoing roles).
+- **Duration and status:** Weekly `posting_status.csv` checks verify whether open board URLs remain live; `posting_first_seen.csv`, `job_duration_spells.csv`, and `he_job_duration_spells.csv` track observed open durations across scheduled runs.
+
+## Coverage
+
+- **Public School Districts (and USDB):** **40 of 42** LEAs are read (**99.7%** of NCES CCD 2023 district enrollment) across `AppliTrack`, `SchoolSpring`, `ERPLinq`, `TylerPortico`, `TylerMunis`, `RedRoverK12`, `DSDJobs`, `Nimble`, `Canyons`, `TeachersTeachers`, `Joomla`, `CSSBoard`, `TextBoard`, and `TextBoardChrome`. Two small rural districts (`North Summit School District` and `Rich School District`) have standing application PDFs only or no public jobs board and remain marked `Postings not read yet`.
+- **Public Charter Schools (Option A):** **62 of 117** CCD charter LEAs (**51,475 of 79,827** students, **64.5%** of CCD charter enrollment) with machine-readable hiring portals or school job pages are included and tagged `Sector = "Charter"` across `TeachersTeachers`, `CSSBoard`, `Paycom`, `BambooHR`, `AppliTrack`, `Edlio`, `GoogleSites`, and `GoogleDoc`. Remaining unread charters are outside the current registry pending future review (or Option B expansion).
+- **Public Higher Education:** **16 of 16** Utah public colleges and universities (**100%**) are read across `Neogov`, `PeopleAdmin`, `iCIMS`, `ApplicantPro`, and `UKGReady`. Posting locations are placed to Utah cities/counties via `places.csv` so multi-campus postings map to campus towns.
+
+## Compensation Benchmarks and Context
+
+- **Posted pay first:** Any wage or salary printed on a posting is parsed (`Pay_Min`, `Pay_Max`, `Pay_Unit`, `Pay_Text`) and displayed first.
+- **K-12 fallbacks:** Teaching postings with no posted pay fall back to the LEA's 2024–25 mean teacher salary from the Utah State Board of Education (*Average Administrator and Teacher Salaries*, rebuilt by `scripts/build_usbe_teacher_salaries.R`); non-teaching K-12 postings with no posted pay show regional BLS Occupational Employment and Wage Statistics (OEWS) medians (`oews_areas.csv`). USBA schedule tables are omitted because their latest public edition is FY2024.
+- **Higher Ed fallbacks & context:** Salaried staff/faculty postings without posted pay show IPEDS institutional averages for full-time staff by occupational category (`ipeds_staff_salaries.csv`) and full-time instructional staff averages (`salarymap.csv`). District and college profile maps integrate NCES CCD FTE/enrollment/FRL, Census ACS 5-year county context (with 90% MOEs), Census SAIPE district child poverty (omitted for charters and USDB without Census boundaries), BLS QCEW county school pay, and FSA Pell share.
+
+## Quality Controls
+
+- Before any scheduled data commit, `.github/scripts/verify_schema.R` validates every CSV and `hedata.xlsx` against `schema_check.R`, `run_expectations_step()` checks `run_expectations.csv`, and `check_data_quality()` / `salary_checks()` verify Utah demographic bounds and salary coverage.

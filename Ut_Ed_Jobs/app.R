@@ -442,7 +442,7 @@ DISTRICT_SPEC <- district_spec(
   ),
   saipe_scope_note = ". District-level (unlike the county context above).",
   saipe_standin_note = "",
-  page_length = 42
+  page_length = 50
 )
 
 k12_teacher_current_counts <- k12_history %>%
@@ -583,6 +583,19 @@ source_dates <- tryCatch(read.csv("source_retrieved_dates.csv", stringsAsFactors
 
 usbe_salary_year <- unique(stats::na.omit(as.character(mapdata2_k12$Salary_Year)))[1]
 usbe_salary_year <- usbe_salary_year[!is.na(usbe_salary_year)]
+charter_map_count <- if ("Sector" %in% names(mapdata2_k12)) sum(mapdata2_k12$Sector == "Charter", na.rm = TRUE) else 0L
+charter_map_note <- if (charter_map_count > 0) {
+  paste0("Charter schools: ", charter_map_count,
+         " readable public charter LEAs are included (from Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, and Google Docs); other charter LEAs may be added in a future update.")
+} else {
+  "Charter schools: readable public charter LEAs (62 configured; ~64.5% of Utah charter students) appear on the map once the next weekly update runs; other charter LEAs may be added in a future update."
+}
+charter_directory_note <- if (charter_map_count > 0) {
+  paste0("Includes ", charter_map_count,
+         " public charter LEAs with machine-readable job boards (Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, and Google Docs); other charter LEAs will be considered in a future update.")
+} else {
+  "Includes 62 configured public charter LEAs with machine-readable job boards (Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, and Google Docs; ~64.5% of Utah charter students) once the next weekly update runs; other charter LEAs will be considered in a future update."
+}
 data_sources_footer <- tags$footer(
   class = "data-sources-footer",
   tags$p(tags$strong("Data sources."), "Job postings: each employer's own job board (every posting links to it)."),
@@ -690,7 +703,7 @@ ui <- page_navbar(
     map_note = paste0(
       "Circle size = current openings; color = vacancy rate. ",
       not_read_note, not_read_he_note,
-      "Charter schools: 23 readable charter LEAs are included (~25% of Utah charter students); other charter LEAs may be added in a future update."
+      charter_map_note
     ),
     county_choices = map_county_choices, pay_bands = PAY_BANDS, he_place_note = he_place_note
   ),
@@ -705,15 +718,17 @@ ui <- page_navbar(
       openings_note = "postings in this week's update (all job types) and those new since last week.",
       directory_notes = tagList(
         if (nzchar(not_read_note)) p(tags$strong("Districts not read yet: "), not_read_note),
-        p(tags$strong("Charter schools: "), "Includes 23 public charter LEAs with machine-readable job boards (Teachers-Teachers widgets and Google Docs, ~25% of Utah charter students); other charter LEAs will be considered in a future update."),
+        p(tags$strong("Charter schools: "), charter_directory_note),
         p(tags$strong("County and poverty: "), "county median household income, median rent, mining/energy share of jobs and 5-year population change (Census American Community Survey 5-year estimates, with 90% margins of error); school-age children in poverty for the district (Census SAIPE), with its approximate 90% range.")),
       directory_source = "see each group above; full definitions in the District Benchmarks download's (?) on the Data tab.",
       compare_blurb = "Select up to four school districts to evaluate staffing demand, compensation benchmarks, and community demographics side-by-side.",
-      salary_card = dash_card("Teacher Salary Schedule",
+      salary_card = dash_card(
+          paste0("Average Teacher Salary", if (length(usbe_salary_year)) paste0(" (", usbe_salary_year, " USBE)") else " (USBE)"),
           withSpinner(plotlyOutput("k12_compare_salary_plot", height = "360px")),
           info = help_popover("Teacher salaries",
-            p(tags$strong("Entry / Top Teacher Salary: "), "published district salary schedule figures."),
-            source = "Utah School Boards Association.")),
+            p(tags$strong("Average Teacher Salary: "), "USBE mean salary for teachers employed at least half time",
+              if (length(usbe_salary_year)) paste0(" (school year ", usbe_salary_year, ")"), "."),
+            source = "Utah State Board of Education, Average Administrator and Teacher Salaries.")),
       openings_source = "each district's own job board."),
     k12_trends_panel(k12nowsum, k12sum, counting_note = tagList(
       tags$strong("How postings are counted: "),
@@ -742,9 +757,9 @@ ui <- page_navbar(
       data_tile("download_spells",
                 "Each posting's first and last week on the boards this dashboard tracks, with NCES LEAID, days listed, and subject flags."),
       data_tile("download_district_benchmarks",
-                "District profiles: NCES LEAID, NCES teacher FTE & enrollment, student-to-teacher ratios, and Census poverty/rent.",
+                "District profiles: NCES LEAID, USBE mean teacher salary, NCES teacher FTE & enrollment, student-to-teacher ratios, and Census poverty/rent.",
                 heading = "District Benchmarks",
-                sources = "NCES Common Core of Data (via the Urban Institute); Census American Community Survey 5-year estimates and SAIPE."),
+                sources = "Utah State Board of Education; NCES Common Core of Data (via the Urban Institute); Census American Community Survey 5-year estimates and SAIPE."),
       data_tile("download_history_he",
                 paste0("Every faculty and adjunct posting across updates", rows_phrase(download_rows("facultydata.csv")), ".")),
       data_tile("download_he_spells"),

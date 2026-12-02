@@ -1,12 +1,32 @@
-# Data Dictionary (Phase 1 draft)
+# Data Dictionary
 
-Input registries and reference tables currently committed in the repository:
+## Committed Input Registries and Reference Tables
 
-- `k12_district_registry.csv`: `District`, `NCES_LEAID`, `City`, `County`, `Latitude`, `Longitude`, `Platform`, `Platform_Key`, `Job_Link`, `List_Start`, `List_Stop`, `List_Skip`.
+- `k12_district_registry.csv`: `District`, `NCES_LEAID`, `City`, `County`, `Latitude`, `Longitude`, `Platform`, `Platform_Key`, `Job_Link`, `List_Start`, `List_Stop`, `List_Skip`, `Sector` (`District` or `Charter`).
 - `he_institution_registry.csv`: `Institution`, `County`, `Latitude`, `Longitude`, `Platform`, `Feed_URL`, `Job_Link`, `Town`.
+- `css_board_rules.csv` / `text_board_rules.csv`: Declarative CSS-selector and text-line extraction rules keyed by registry `District`.
 - `places.csv`: Utah Census 2024 Gazetteer places (`Town`, `County`, `Latitude`, `Longitude`, `Census_Place`, `GEOID`).
 - `he_ipeds_unitids.csv`: IPEDS `unitid` and `Name` for Utah's 16 public colleges and universities.
-- `usbe_teacher_salaries.csv`: `District` (registry name), `Teacher_Avg_Salary` (USBE mean teacher salary, educators employed at least half time), `Salary_Year` (school year, e.g. `2024-25`), `Salary_Source`. Built by `scripts/build_usbe_teacher_salaries.R` from the USBE workbook in `reference/usbe/`; the pipeline copies these columns into `salarymap2.csv` each run. USDB has no figure.
+- `usbe_teacher_salaries.csv`: `District` (registry name), `Teacher_Avg_Salary` (USBE mean teacher salary, educators employed at least half time), `Salary_Year` (`2024-25`), `Salary_Source`. Built by `scripts/build_usbe_teacher_salaries.R` from `reference/usbe/2025AverageAdministratorTeacherSalaries.xlsx` (covering 104 of 104 registry K-12 LEAs; USDB appears under USBE Charter LEAs).
 - `oews_areas.csv`: Utah BLS OEWS area definitions (`state_fips`, `state_abbr`, `area_code`, `area_name`, `area_type`, `county`).
+- `run_expectations.csv`: Automated weekly pipeline invariants (`posting_ids_unique`, `every_posting_identified`, `pay_has_unit`, `he_pay_has_unit`).
 
-Derived dashboard tables under `Ut_Ed_Jobs/` will be documented in `DATA_DICTIONARY.md` and `Ut_Ed_Jobs/data_dictionary.csv` in phase 6 once the first live runs are produced.
+## Derived Dashboard Tables (`Ut_Ed_Jobs/`)
+
+All required tables and present optional tables are validated against `schema_check.R`:
+
+- `combinedclean.csv`: Current active Utah K-12 postings (`title`, `date_posted`, `position`, `location`, `url`, `Posting_ID`, `District`, `Close_Date`, `Pay_Min`, `Pay_Max`, `Pay_Unit`, `Pay_Text`, `Est_Pay`, `Est_Pay_Unit`, `Est_Occupation`, `Est_Area`, `Est_Year`, `Role_Hint`).
+- `k12jobanalysis.csv`: Weekly K-12 teaching posting history (`title`, `Archive_Date`, `location`, `Posting_ID`, `District`).
+- `k12_recent_postings.csv`: Recent K-12 posting snapshots used for week-over-week new-posting counts (`Archive_Date`, `Posting_ID`, `title`, `location`, `District`).
+- `allsum.csv` / `allnow.csv`: K-12 teaching counts by subject category (`Broad_Category`), `District`, and `Archive_Date` / current total (`Sum`).
+- `k12_district_weekly_totals.csv` / `k12_jobtype_weekly_totals.csv`: Open K-12 counts per `District` or `Job_Type` at each `Archive_Date` (`n`, `n_not_marked`).
+- `salarymap2.csv`: K-12 LEA profile map table (`District`, `NCES_LEAID`, `County`, `Latitude`, `Longitude`, `Job_Link`, `Data_Coverage`, `Sector`, `Teacher_Avg_Salary`, `Salary_Year`, `Salary_Source`, `Teachers_Total_FTE`, `Enrollment`, `Free_Reduced_Lunch_Share`, `FRL_Year`, ACS county context + MOEs, SAIPE poverty + 90% bounds).
+- `hedata.xlsx`: Current active Utah Higher Ed postings (`Title`, `Location`, `Posted_Date`, `Institution`, `Link`, `Close_Date`, `Pay_Min`, `Pay_Max`, `Pay_Unit`, `Pay_Text`, `Archive_Date`, `Campus_Town`, `Campus_County`, `Campus_Latitude`, `Campus_Longitude`, `Place_Basis`).
+- `facultydata.csv` / `he_recent_postings.csv`: Weekly Higher Ed posting history and recent snapshots (`Title`, `Location`, `Institution`, `Link`, `Archive_Date`, `Job_Type`, `Category`).
+- `allsum_he.csv` / `allnow_he.csv`: Higher Ed counts by `Category`, `Institution`, and `Job_Type` over time / currently.
+- `he_institution_weekly_totals.csv` / `he_jobtype_weekly_totals.csv`: Open Higher Ed counts per `Institution` or `Job_Type` at each `Archive_Date` (`n`, `n_not_marked`).
+- `salarymap.csv`: Higher Ed profile map table (`Name`, `County`, `Longitude`, `Latitude`, `Link`, IPEDS instructional faculty salaries & 1–2 year lags, `Faculty_Count`, `Enrollment` & 5-year change, `Pell_Recipient_Share`, ACS county context + MOEs, `Data_Coverage`).
+- `qcew_county_school_pay.csv`: BLS QCEW annual average school pay by county (`County`, `Avg_Annual_Pay`, `Year`).
+- `oews_role_wages.csv`: BLS OEWS wages by area and SOC (`Area_Code`, `Area_Name`, `SOC`, `Occupation`, `Annual_Median`, `Hourly_Median`, `Year`).
+- `source_retrieved_dates.csv`: Latest retrieval dates (`Source`, `Retrieved`) shown in the dashboard footer.
+- **Multi-run / optional tables:** `posting_first_seen.csv` (`Segment`, `Key`, `First_Seen`, `Left_Censored`), `job_duration_spells.csv`, `he_job_duration_spells.csv`, `ipeds_staff_salaries.csv`, and `Ut_Ed_Jobs/data_dictionary.csv` (column-level download generated by the pipeline).

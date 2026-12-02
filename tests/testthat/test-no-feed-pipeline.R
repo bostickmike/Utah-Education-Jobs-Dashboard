@@ -12,6 +12,7 @@ ut_mock_http <- function(drop_schoolspring_first = FALSE, empty_applitrack = cha
   neogov_p1 <- paste(readLines(ut_fixture("neogov_cwc.html"), warn = FALSE, encoding = "UTF-8"), collapse = "\n")
   neogov_empty <- '<div class="jobs-not-found-container"><h2 class="not-found-text">No jobs at this time.</h2></div>'
   neogov_detail <- paste(readLines(ut_fixture("neogov_posting_cwc_5473025_jsonld_2026-11-12.html"), warn = FALSE, encoding = "UTF-8"), collapse = "\n")
+  ukgready <- paste(readLines(ut_fixture("ukgready_mountainland_2026-12-02.json"), warn = FALSE, encoding = "UTF-8"), collapse = "\n")
 
   function(req) {
     u <- req$url
@@ -33,6 +34,10 @@ ut_mock_http <- function(drop_schoolspring_first = FALSE, empty_applitrack = cha
                              body = charToRaw(enc2utf8(if (grepl("[?&]page=1(&|$)", u)) neogov_p1 else neogov_empty))))
     } else if (grepl("schooljobs\\.com/careers/[^/]+/jobs/", u)) {
       return(httr2::response(status_code = 200, url = u, body = charToRaw(enc2utf8(neogov_detail))))
+    } else if (grepl("saashr\\.com/ta/rest/ui/recruitment/companies/", u)) {
+      return(httr2::response(status_code = 200, url = u,
+                             headers = list("Content-Type" = "application/json"),
+                             body = charToRaw(enc2utf8(ukgready))))
     }
     stop("unexpected mocked URL: ", u)
   }
