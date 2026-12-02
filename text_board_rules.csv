@@ -4,3 +4,4 @@
 "Murray School District","^Administrative Job Openings$","^Salary Schedule & Insurance Rates$","\s(?:–|-)\s","","","\s+(–|-)\s+(\(Pay Grade|Part[ -]?time|Full[ -]?time|on-call|One|Two|Three|Four|Five|Six|at \w+ on-call).*$|\s*\(Pay Grade.*$","","120"
 "Morgan School District","^I want to Sub$","^All job postings are open until filled","","","^No Current Openings$|^All photos courtesy",";\s*(up to )?\d+ hrs/wk.*$","","120"
 "Box Elder School District","^(See Job Listings Below|Current Job Openings)","^Find Us$","","","^\(Internal\)","\s*-+\s*(For 26/27 School Year\s*-+\s*)?Open Until .*$","","120"
+"Utah Schools for the Deaf and the Blind","^Create an alert$","","",", UT, United States$|Locations Available$","","","","120"

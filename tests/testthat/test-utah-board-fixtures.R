@@ -65,3 +65,38 @@ test_that("TextBoardChrome: Box Elder's ESP and certificated pages parse without
   expect_true("Board Certified Behavior Analyst - Box Elder School District" %in% cert$Title)
   expect_equal(sum(esp$Title == "Functional Skills Para - Golden Spike"), 2)
 })
+
+test_that("CSSBoard: Garfield, Piute, and Daggett captured boards parse with generic forms/placeholders excluded", {
+  garfield <- parse_css_board(ut_fx_text("css_board_garfield_2026-12-01.html"),
+                              "https://www.garfk12.org/job-postings", "Panguitch",
+                              css_board_rule(ut_css_board_rules(), "Garfield School District"))
+  expect_equal(nrow(garfield), 2)
+  expect_true("Substitute/Activity Bus Drivers" %in% garfield$Title)
+
+  piute <- parse_css_board(ut_fx_text("css_board_piute_2026-12-01.html"),
+                           "https://www.piutek12.org/employees/job-openings.html", "Junction",
+                           css_board_rule(ut_css_board_rules(), "Piute School District"))
+  expect_equal(nrow(piute), 1)
+  expect_equal(piute$Title, "Substitutes")
+
+  daggett <- parse_css_board(ut_fx_text("css_board_daggett_2026-12-01.html"),
+                             "https://www.dsdf.org/employment-opportunities", "Manila",
+                             css_board_rule(ut_css_board_rules(), "Daggett School District"))
+  expect_equal(nrow(daggett), 0)
+})
+
+test_that("TylerPortico: Duchesne's empty /api/Positions JSON returns 0 rows cleanly", {
+  df <- parse_tylerportico_positions(ut_fx_text("tylerportico_duchesne_2026-12-01.json"),
+                                     "Duchesne School District",
+                                     "https://duchesnecntschdtut.employeeaccess.tylerapp.com/resident")
+  expect_equal(nrow(df), 0)
+})
+
+test_that("TextBoardChrome: USDB Cornerstone capture parses all 13 USDB postings", {
+  rule <- text_board_rule(ut_text_board_rules(), "Utah Schools for the Deaf and the Blind")
+  df <- parse_text_board_lines(readLines(ut_fx("text_board_usdb_2026-12-01.txt"), warn = FALSE, encoding = "UTF-8"),
+                               "https://utdgohcm.csod.com/ux/ats/careersite/4/home?c=utdgohcm&sq=USDB", "Ogden", rule)
+  expect_equal(nrow(df), 13)
+  expect_equal(sum(df$Title == "Educational Interpreter, USDB"), 3)
+  expect_true("Paraprofessional for the Deaf/Hard of Hearing, USDB" %in% df$Title)
+})
