@@ -691,8 +691,8 @@
       }
     },
     "conflicted": {
-      "Source": "CRAN",
-      "Repository": "https://cran.rstudio.com",
+      "Source": "RSPM",
+      "Repository": "https://packagemanager.posit.co/cran/latest",
       "description": {
         "Package": "conflicted",
         "Title": "An Alternative Conflict Resolution Strategy",
@@ -713,9 +713,9 @@
         "Packaged": "2026-11-30 19:53:27 UTC; hadleywickham",
         "Author": "Hadley Wickham [aut, cre],\n  Posit Software, PBC [cph, fnd]",
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
-        "Repository": "CRAN",
+        "Repository": "RSPM",
         "Date/Publication": "2026-12-01 06:00:19 UTC",
-        "Built": "R 4.6.2; ; 2026-12-01 21:01:33 UTC; unix"
+        "Built": "R 4.6.0; ; 2026-12-02 03:46:59 UTC; unix"
       }
     },
     "cpp11": {
@@ -1007,7 +1007,7 @@
       "description": {
         "Package": "edjobs",
         "Title": "Shared Code for State Education Jobs Dashboards",
-        "Version": "0.143.0",
+        "Version": "0.150.0",
         "Authors@R": "person(\"Mike\", \"Bostick\", email = \"michael.bostick@montana.edu\", role = c(\"aut\", \"cre\"))",
         "Description": "Code shared by state education jobs dashboards (today Montana\n    and Wyoming): platform and site-family scrapers, posting classification and\n    posted pay, posting spells and listing durations, federal context sources,\n    the daily presence check, the checks each weekly run makes on its own output,\n    and shared app helpers. What differs by state comes in as data through\n    state_config(). Each state repository pins a tagged version.",
         "License": "MIT + file LICENSE",
@@ -1026,18 +1026,18 @@
         "RemoteHost": "api.github.com",
         "RemoteRepo": "edjobs",
         "RemoteUsername": "bostickmike",
-        "RemotePkgRef": "bostickmike/edjobs@v0.143.0",
-        "RemoteRef": "v0.143.0",
-        "RemoteSha": "91425d33c384b7197cf6829ff51602124954ea6e",
+        "RemotePkgRef": "bostickmike/edjobs@v0.150.0",
+        "RemoteRef": "v0.150.0",
+        "RemoteSha": "254e913aaa5019ba4ff934d680af423333999501",
         "GithubRepo": "edjobs",
         "GithubUsername": "bostickmike",
-        "GithubRef": "v0.143.0",
-        "GithubSHA1": "91425d33c384b7197cf6829ff51602124954ea6e",
+        "GithubRef": "v0.150.0",
+        "GithubSHA1": "254e913aaa5019ba4ff934d680af423333999501",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-01 21:02:13 UTC; runner",
+        "Packaged": "2026-12-02 22:49:06 UTC; runner",
         "Author": "Mike Bostick [aut, cre]",
         "Maintainer": "Mike Bostick <michael.bostick@montana.edu>",
-        "Built": "R 4.6.2; ; 2026-12-01 21:02:17 UTC; unix"
+        "Built": "R 4.6.2; ; 2026-12-02 22:49:08 UTC; unix"
       }
     },
     "evaluate": {
@@ -1423,34 +1423,35 @@
       }
     },
     "haven": {
-      "Source": "RSPM",
-      "Repository": "https://packagemanager.posit.co/cran/latest",
+      "Source": "CRAN",
+      "Repository": "https://cran.rstudio.com",
       "description": {
         "Package": "haven",
         "Title": "Import and Export 'SPSS', 'Stata' and 'SAS' Files",
-        "Version": "2.5.5",
+        "Version": "2.6.0",
         "Authors@R": "c(\n    person(\"Hadley\", \"Wickham\", , \"hadley@posit.co\", role = c(\"aut\", \"cre\")),\n    person(\"Evan\", \"Miller\", role = c(\"aut\", \"cph\"),\n           comment = \"Author of included ReadStat code\"),\n    person(\"Danny\", \"Smith\", role = \"aut\"),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\"))\n  )",
         "Description": "Import foreign statistical formats into R via the embedded\n    'ReadStat' C library, <https://github.com/WizardMac/ReadStat>.",
         "License": "MIT + file LICENSE",
         "URL": "https://haven.tidyverse.org, https://github.com/tidyverse/haven,\nhttps://github.com/WizardMac/ReadStat",
         "BugReports": "https://github.com/tidyverse/haven/issues",
         "Depends": "R (>= 3.6)",
-        "Imports": "cli (>= 3.0.0), forcats (>= 0.2.0), hms, lifecycle, methods,\nreadr (>= 0.1.0), rlang (>= 0.4.0), tibble, tidyselect, vctrs\n(>= 0.3.0)",
-        "Suggests": "covr, crayon, fs, knitr, pillar (>= 1.4.0), rmarkdown,\ntestthat (>= 3.0.0), utf8",
-        "LinkingTo": "cpp11",
+        "Imports": "cli (>= 3.0.0), forcats (>= 0.2.0), hms, lifecycle, methods,\nrlang (>= 1.2.0), S7 (>= 1.0.0), tibble, tidyselect, vctrs (>=\n0.3.0)",
+        "Suggests": "covr, fs, knitr, pillar (>= 1.4.0), rmarkdown, testthat (>=\n3.0.0), utf8",
+        "LinkingTo": "cli, cpp11",
         "VignetteBuilder": "knitr",
+        "Config/build/compilation-database": "true",
         "Config/Needs/website": "tidyverse/tidytemplate",
+        "Config/roxygen2/version": "8.1.0",
         "Config/testthat/edition": "3",
         "Encoding": "UTF-8",
-        "RoxygenNote": "7.3.2",
         "SystemRequirements": "GNU make, zlib: zlib1g-dev (deb), zlib-devel (rpm)",
         "NeedsCompilation": "yes",
-        "Packaged": "2025-05-30 13:09:12 UTC; hadleywickham",
+        "Packaged": "2026-12-01 02:15:49 UTC; hadleywickham",
         "Author": "Hadley Wickham [aut, cre],\n  Evan Miller [aut, cph] (Author of included ReadStat code),\n  Danny Smith [aut],\n  Posit Software, PBC [cph, fnd]",
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
-        "Repository": "RSPM",
-        "Date/Publication": "2025-05-30 14:10:02 UTC",
-        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-08-12 20:30:08 UTC; unix"
+        "Repository": "CRAN",
+        "Date/Publication": "2026-12-02 16:00:02 UTC",
+        "Built": "R 4.6.2; x86_64-pc-linux-gnu; 2026-12-02 22:48:29 UTC; unix"
       }
     },
     "highr": {
@@ -3947,52 +3948,52 @@
   },
   "files": {
     "allnow_he.csv": {
-      "checksum": "8e2760b59b21d5804814c9d629fc9be4"
+      "checksum": "01556db860612e4b6d307d2930b85a9a"
     },
     "allnow.csv": {
-      "checksum": "b73b148a421f0274759b098edf8949cb"
+      "checksum": "e3b4d1be57294fde08cbeca1ce7a43cf"
     },
     "allsum_he.csv": {
-      "checksum": "2f5c47d31b12bb98c1d7697be1b37347"
+      "checksum": "7304615b62eead698ed7b4babf8506a8"
     },
     "allsum.csv": {
-      "checksum": "70570b82de87f7df3b6bc93d6aa7c08e"
+      "checksum": "3189f61471b2991b4189377a5f462c64"
     },
     "app.R": {
-      "checksum": "f7aaf1575c7263722f3e6e17b8e7019e"
+      "checksum": "0526359e2c0ca20dabf5f9078d0a5bac"
     },
     "combinedclean.csv": {
-      "checksum": "a048f764d8b8e748193662eb4a5522f9"
+      "checksum": "209d80356fdf210c71b0af4ce3d23dd5"
     },
     "district_towns.csv": {
       "checksum": "672902e838f135bf41a83ddb0062ff88"
     },
     "facultydata.csv": {
-      "checksum": "eab7dd4ba393f441b0a099f06e4f368d"
+      "checksum": "446262f90a2f6b7c053732224bc58548"
     },
     "he_institution_weekly_totals.csv": {
-      "checksum": "01f99260acc738b2fa98a5a70bea787d"
+      "checksum": "16e62e5b7c496d29c268bd13cc855976"
     },
     "he_jobtype_weekly_totals.csv": {
-      "checksum": "e37c2b9325f1322fde71b49573dcd256"
+      "checksum": "48fa12b4201a82e84068ee5fdf257e48"
     },
     "he_recent_postings.csv": {
-      "checksum": "cce5ee74ed52b8d801d3f30cfff9857f"
+      "checksum": "f03a73705151769f23f42b0817a768d9"
     },
     "hedata.xlsx": {
-      "checksum": "852cfac9c197d6722e83f136ed876a49"
+      "checksum": "0868fce33a17ed99688e178d33e73a64"
     },
     "k12_district_weekly_totals.csv": {
-      "checksum": "6b4ca8e88de8e65bfb797b7d54afc8c2"
+      "checksum": "f989cf15024839a36bcfd2a76c63fe62"
     },
     "k12_jobtype_weekly_totals.csv": {
-      "checksum": "a5d23eccff31be7dd41095f04d36d33b"
+      "checksum": "8b5f7cac7e13b0ddc91a70d88d6bb9e3"
     },
     "k12_recent_postings.csv": {
-      "checksum": "553b93d6c4f18e6aa00b5c163f0ee527"
+      "checksum": "dad3ab4bec91235185c7798e66327221"
     },
     "k12jobanalysis.csv": {
-      "checksum": "a657f0b985ecdce8baa84a505e3c6e81"
+      "checksum": "6a2ec51393ad17d193fdb259b8d1aeb0"
     },
     "oews_role_wages.csv": {
       "checksum": "9b5af53133d420a2563d06cc3d85a1ec"
@@ -4001,13 +4002,13 @@
       "checksum": "a43a1b72c98557bb559a5f7ab0384f93"
     },
     "salarymap.csv": {
-      "checksum": "7105c35c6cd9f22e0a8497e02c289c9b"
+      "checksum": "aab0b9253dff07291d956659353c5793"
     },
     "salarymap2.csv": {
-      "checksum": "5a5fe5bafc65611f5da3c9a1dc88a1e1"
+      "checksum": "456ce76e09cfe0a07de025d2b2bc5cde"
     },
     "source_retrieved_dates.csv": {
-      "checksum": "7527f7b1503e13e4346d1c605640efec"
+      "checksum": "2cdb6eb24e34cacd2df072407a1fba19"
     }
   },
   "users": null
