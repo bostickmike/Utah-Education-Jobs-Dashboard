@@ -36,7 +36,7 @@ UT_K12_CONFIG <- k12_config(
     ERPLinq = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
     Canyons = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
     Joomla = c("Title", "Location", "Posted_Date", "Link"),
-    # Beaver (edjobs 0.139.0) & South Summit: teachers-teachers.com employer widgets; Platform_Key is the widget id.
+    # Beaver (edjobs 0.139.0), South Summit & charters: teachers-teachers.com widgets; Platform_Key is widget id or "<id>|<district>".
     TeachersTeachers = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
     # District and charter pages read by Google Docs, text_board_rules.csv, and css_board_rules.csv.
     GoogleDoc = c("Title", "Location", "Posted_Date", "Link"),

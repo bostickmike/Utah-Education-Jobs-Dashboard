@@ -116,3 +116,15 @@ test_that("TeachersTeachers: Syracuse Arts Academy charter widget 73 parses", {
   expect_equal(anyDuplicated(df$Posting_ID), 0)
   expect_true(all(grepl("Syracuse, UT", df$Location)))
 })
+
+test_that("TeachersTeachers: shared charter widget 601 filters by district and campus alias", {
+  raw <- ut_fx_text("teachersteachers_widget601_charters_2026-12-02.json")
+  jh <- parse_teachersteachers_jobs(raw, employer = "John Hancock Charter School")
+  expect_board_rows(jh, 6, "Title", "Posted_Date")
+  expect_true(all(grepl("Pleasant Grove", jh$Location)))
+
+  uma <- parse_teachersteachers_jobs(raw, employer = "Utah Military Academy;Valdez Peterson Campus, Utah Military Academy")
+  expect_board_rows(uma, 7, "Title", "Posted_Date")
+  expect_true(any(grepl("Lehi", uma$Location)))
+  expect_true(any(grepl("Riverdale", uma$Location)))
+})
