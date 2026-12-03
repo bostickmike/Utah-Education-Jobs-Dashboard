@@ -7,9 +7,9 @@ UT_DQ_SPEC <- data_quality_spec(
   max_k12_enrollment = 100000,
   max_county_population = 1500000,
   max_enrollment_change = 1.5,
-  # University of Utah (UU Student / UU Health) and SUU Shakespeare Festival titles currently yield 13.4% HE Other;
-  # tighten back to 0.08 once those titles are classified.
-  other_ceiling_he = 0.15,
+  # Utah's college titles were classified in edjobs 0.151.0 (Other 13.4% -> 1.2% of committed hedata), so the
+  # ceiling is back to the 0.08 default.
+  other_ceiling_he = 0.08,
   allowed_data_coverage = c("Full", NOT_READ_COVERAGE),
   k12_history_unique_id = "all"
 )
