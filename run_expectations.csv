@@ -1,5 +1,5 @@
 "id","applies_from","expires","file","filter","measure","min","max","note"
 "posting_ids_unique","2026-11-01","2027-12-31","Ut_Ed_Jobs/combinedclean.csv","","sum(duplicated(Posting_ID))","","0","One row per posting in the run's file"
 "every_posting_identified","2026-11-01","2027-12-31","Ut_Ed_Jobs/combinedclean.csv","is.na(Posting_ID) | Posting_ID == """"","","","0","Every posting has a Posting_ID"
-"pay_has_unit","2026-11-01","2027-12-31","Ut_Ed_Jobs/combinedclean.csv","!is.na(Pay_Min) & is.na(Pay_Unit)","","","0","Posted pay always carries its unit"
-"he_pay_has_unit","2026-11-01","2027-12-31","Ut_Ed_Jobs/hedata.xlsx","!is.na(Pay_Min) & is.na(Pay_Unit)","","","0","College posted pay always carries its unit"
+"pay_has_unit","2026-11-01","2027-12-31","Ut_Ed_Jobs/combinedclean.csv","!is.na(Pay_Min) & is.na(Pay_Unit) & !grepl(""hour|annual|year|month|week|day"", Pay_Text, ignore.case = TRUE)","","","1","Posted pay carries its unit unless the posting names none (a rare one allowed, as MT/WY); a unit the board states wrongly (Juab ""$50,000.00 per hour"") is not counted (Mike 12-02, option b)"
+"he_pay_has_unit","2026-11-01","2027-12-31","Ut_Ed_Jobs/hedata.xlsx","!is.na(Pay_Min) & is.na(Pay_Unit) & !grepl(""hour|annual|year|month|week|day"", Pay_Text, ignore.case = TRUE)","","","1","College posted pay carries its unit unless the posting names none (a rare one allowed, as MT/WY); a unit the board states wrongly (SLCC ""$1,082.40 Hourly"" adjunct contracts, SUU ""$900.00 Annually"") is not counted (Mike 12-02, option b)"
