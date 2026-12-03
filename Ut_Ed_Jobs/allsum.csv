@@ -3,14 +3,14 @@
 "CTE - Business & Family Sciences","2026-12-01","Total",3
 "CTE - Trades, Ag & Technical","2026-12-01","Total",4
 "Early Childhood","2026-12-01","Total",4
-"Elementary","2026-12-01","Total",13
+"Elementary","2026-12-01","Total",11
 "English Language Arts Secondary","2026-12-01","Total",4
 "Math","2026-12-01","Total",3
 "Music","2026-12-01","Total",3
-"Other","2026-12-01","Total",13
-"Physical Education","2026-12-01","Total",3
-"Science","2026-12-01","Total",4
-"Special Education - General","2026-12-01","Total",21
+"Other","2026-12-01","Total",12
+"Physical Education","2026-12-01","Total",2
+"Science","2026-12-01","Total",3
+"Special Education - General","2026-12-01","Total",12
 "Special Education - Resource/Life Skills","2026-12-01","Total",4
 "Art","2026-12-01","Alpine School District",2
 "Art","2026-12-01","Salt Lake City School District",1
@@ -28,7 +28,6 @@
 "Elementary","2026-12-01","Granite School District",2
 "Elementary","2026-12-01","Nebo School District",1
 "Elementary","2026-12-01","Salt Lake City School District",2
-"Elementary","2026-12-01","San Juan School District",2
 "Elementary","2026-12-01","Tooele School District",1
 "Elementary","2026-12-01","Weber School District",1
 "English Language Arts Secondary","2026-12-01","Alpine School District",1
@@ -47,13 +46,10 @@
 "Other","2026-12-01","Granite School District",1
 "Other","2026-12-01","Jordan School District",2
 "Other","2026-12-01","Provo School District",1
-"Other","2026-12-01","San Juan School District",1
 "Physical Education","2026-12-01","Cache School District",1
 "Physical Education","2026-12-01","Davis School District",1
-"Physical Education","2026-12-01","San Juan School District",1
 "Science","2026-12-01","Alpine School District",1
 "Science","2026-12-01","Nebo School District",1
-"Science","2026-12-01","San Juan School District",1
 "Science","2026-12-01","Weber School District",1
 "Special Education - General","2026-12-01","Alpine School District",1
 "Special Education - General","2026-12-01","Canyons School District",3
@@ -61,7 +57,6 @@
 "Special Education - General","2026-12-01","Granite School District",2
 "Special Education - General","2026-12-01","Iron School District",1
 "Special Education - General","2026-12-01","Salt Lake City School District",1
-"Special Education - General","2026-12-01","San Juan School District",9
 "Special Education - General","2026-12-01","South Sanpete School District",1
 "Special Education - General","2026-12-01","Tooele School District",1
 "Special Education - Resource/Life Skills","2026-12-01","Alpine School District",1
@@ -72,16 +67,16 @@
 "CTE - Business & Family Sciences","2026-12-02","Total",3
 "CTE - Trades, Ag & Technical","2026-12-02","Total",4
 "Early Childhood","2026-12-02","Total",5
-"Elementary","2026-12-02","Total",22
+"Elementary","2026-12-02","Total",20
 "English Language Arts Secondary","2026-12-02","Total",5
 "Language","2026-12-02","Total",1
 "Library Media","2026-12-02","Total",1
 "Math","2026-12-02","Total",5
 "Music","2026-12-02","Total",4
-"Other","2026-12-02","Total",20
-"Physical Education","2026-12-02","Total",3
-"Science","2026-12-02","Total",4
-"Special Education - General","2026-12-02","Total",32
+"Other","2026-12-02","Total",19
+"Physical Education","2026-12-02","Total",2
+"Science","2026-12-02","Total",3
+"Special Education - General","2026-12-02","Total",23
 "Special Education - Resource/Life Skills","2026-12-02","Total",3
 "Art","2026-12-02","Alpine School District",1
 "Art","2026-12-02","Canyons School District",1
@@ -108,7 +103,6 @@
 "Elementary","2026-12-02","Guadalupe School",1
 "Elementary","2026-12-02","Lincoln Academy",1
 "Elementary","2026-12-02","Salt Lake City School District",2
-"Elementary","2026-12-02","San Juan School District",2
 "Elementary","2026-12-02","Tooele School District",1
 "Elementary","2026-12-02","Weber School District",1
 "English Language Arts Secondary","2026-12-02","Alpine School District",1
@@ -136,17 +130,14 @@
 "Other","2026-12-02","Park City School District",1
 "Other","2026-12-02","Provo School District",1
 "Other","2026-12-02","Renaissance Academy",1
-"Other","2026-12-02","San Juan School District",1
 "Other","2026-12-02","Tooele School District",1
 "Other","2026-12-02","Utah Connections Academy",1
 "Other","2026-12-02","Wasatch Peak Academy",1
 "Other","2026-12-02","Weber School District",1
 "Physical Education","2026-12-02","Cache School District",1
 "Physical Education","2026-12-02","Davis School District",1
-"Physical Education","2026-12-02","San Juan School District",1
 "Science","2026-12-02","Alpine School District",1
 "Science","2026-12-02","Nebo School District",1
-"Science","2026-12-02","San Juan School District",1
 "Science","2026-12-02","Weber School District",1
 "Special Education - General","2026-12-02","Alpine School District",1
 "Special Education - General","2026-12-02","American Academy of Innovation",1
@@ -158,7 +149,6 @@
 "Special Education - General","2026-12-02","Iron School District",1
 "Special Education - General","2026-12-02","John Hancock Charter School",1
 "Special Education - General","2026-12-02","Salt Lake City School District",1
-"Special Education - General","2026-12-02","San Juan School District",9
 "Special Education - General","2026-12-02","South Sanpete School District",1
 "Special Education - General","2026-12-02","Spectrum Academy",2
 "Special Education - General","2026-12-02","Tooele School District",1
