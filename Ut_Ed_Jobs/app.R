@@ -583,18 +583,22 @@ source_dates <- tryCatch(read.csv("source_retrieved_dates.csv", stringsAsFactors
 
 usbe_salary_year <- unique(stats::na.omit(as.character(mapdata2_k12$Salary_Year)))[1]
 usbe_salary_year <- usbe_salary_year[!is.na(usbe_salary_year)]
-charter_map_count <- if ("Sector" %in% names(mapdata2_k12)) sum(mapdata2_k12$Sector == "Charter", na.rm = TRUE) else 0L
+# Charters whose boards are read (a not-read charter stays on the map with its badge but has no postings).
+charter_map_count <- if ("Sector" %in% names(mapdata2_k12)) {
+  read <- if ("Data_Coverage" %in% names(mapdata2_k12)) !(mapdata2_k12$Data_Coverage %in% NOT_READ_COVERAGE) else TRUE
+  sum(mapdata2_k12$Sector == "Charter" & read, na.rm = TRUE)
+} else 0L
 charter_map_note <- if (charter_map_count > 0) {
   paste0("Charter schools: ", charter_map_count,
          " readable public charter LEAs are included (from Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, and Google Docs); other charter LEAs may be added in a future update.")
 } else {
-  "Charter schools: readable public charter LEAs (62 configured; ~64.5% of Utah charter students) appear on the map once the next weekly update runs; other charter LEAs may be added in a future update."
+  "Charter schools: readable public charter LEAs (60 configured; ~62.5% of Utah charter students) appear on the map once the next weekly update runs; other charter LEAs may be added in a future update."
 }
 charter_directory_note <- if (charter_map_count > 0) {
   paste0("Includes ", charter_map_count,
          " public charter LEAs with machine-readable job boards (Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, and Google Docs); other charter LEAs will be considered in a future update.")
 } else {
-  "Includes 62 configured public charter LEAs with machine-readable job boards (Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, and Google Docs; ~64.5% of Utah charter students) once the next weekly update runs; other charter LEAs will be considered in a future update."
+  "Includes 60 configured public charter LEAs with machine-readable job boards (Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, and Google Docs; ~62.5% of Utah charter students) once the next weekly update runs; other charter LEAs will be considered in a future update."
 }
 data_sources_footer <- tags$footer(
   class = "data-sources-footer",
