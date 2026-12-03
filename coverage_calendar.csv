@@ -31,7 +31,7 @@
 "2026-12-01","K-12","Ogden City School District","Ogden City School District","ok",14,NA
 "2026-12-01","K-12","Provo School District","Provo School District","ok",33,NA
 "2026-12-01","K-12","Salt Lake City School District","Salt Lake City School District","ok",54,NA
-"2026-12-01","K-12","San Juan School District","San Juan School District","ok",75,NA
+"2026-12-01","K-12","San Juan School District","San Juan School District","error",0,"wrong board read: San Juan Unified (CA), rows removed 2026-12-02"
 "2026-12-01","K-12","Sevier School District","Sevier School District","ok",8,NA
 "2026-12-01","K-12","South Sanpete School District","South Sanpete School District","ok",9,NA
 "2026-12-01","K-12","Tintic School District","Tintic School District","empty",0,NA
@@ -132,7 +132,7 @@
 "2026-12-02","K-12","Roots Charter High School","Roots Charter High School","ok",2,NA
 "2026-12-02","K-12","Salt Lake Academy High School","Salt Lake Academy High School","ok",1,NA
 "2026-12-02","K-12","Salt Lake City School District","Salt Lake City School District","ok",53,NA
-"2026-12-02","K-12","San Juan School District","San Juan School District","ok",80,NA
+"2026-12-02","K-12","San Juan School District","San Juan School District","error",0,"wrong board read: San Juan Unified (CA), rows removed 2026-12-02"
 "2026-12-02","K-12","Sevier School District","Sevier School District","ok",8,NA
 "2026-12-02","K-12","South Sanpete School District","South Sanpete School District","ok",9,NA
 "2026-12-02","K-12","South Summit School District","South Summit School District","ok",7,NA
