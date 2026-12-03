@@ -217,78 +217,16 @@ DISTRICT_SPEC <- district_spec(
 )
 
 
-map_k12 <- mapdata2_k12 %>%
-  left_join(k12_current_counts, by = c("Name" = "District")) %>%
-  left_join(k12_sample_titles, by = c("Name" = "District")) %>%
-  left_join(k12_weekly_new, by = c("Name" = "District")) %>%
-  left_join(k12_teacher_current_counts, by = c("Name" = "District")) %>%
-  mutate(
-    CurrentCount = coalesce(CurrentCount, 0L),
-    WeeklyNew = coalesce(WeeklyNew, 0L),
-    SampleTitles = coalesce(SampleTitles, ""),
-    Type = "K-12 District",
-    FRL_Year = as.character(FRL_Year),
-    Salary_Year = as.character(Salary_Year),
-    Salary_Source = as.character(Salary_Source),
-    TeacherCurrentCount = coalesce(TeacherCurrentCount, 0L),
-    Vacancy_Rate = ifelse(!is.na(Teachers_Total_FTE) & Teachers_Total_FTE >= VACANCY_RATE_MIN_FTE,
-                           TeacherCurrentCount / Teachers_Total_FTE, NA_real_),
-    Vacancy_Numerator = TeacherCurrentCount, Vacancy_Denominator = Teachers_Total_FTE,
-    Vacancy_Rate_Shared = FALSE,
-    Faculty_Avg_Salary = NA_real_, Faculty_Avg_Salary_Professor = NA_real_, Faculty_Count = NA_real_,
-    Faculty_Avg_Salary_Y1Ago = NA_real_, Faculty_Avg_Salary_Y2Ago = NA_real_,
-    Salary_Note = NA_character_,
-    Students_Per_Teacher = ifelse(!is.na(Teachers_Total_FTE) & Teachers_Total_FTE > 0,
-                                   Enrollment / Teachers_Total_FTE, NA_real_),
-    Enrollment_Change_Pct = NA_real_,
-    Pell_Recipient_Share = NA_real_, Pell_Year = NA_character_
-  ) %>%
-  select(Name, Longitude, Latitude, Type, CurrentCount, WeeklyNew, SampleTitles,
-         Link = Job_Link, Teacher_Avg_Salary, Salary_Year, Salary_Source,
-         Faculty_Avg_Salary, Faculty_Avg_Salary_Professor, Faculty_Count,
-         Faculty_Avg_Salary_Y1Ago, Faculty_Avg_Salary_Y2Ago, Salary_Note,
-         Vacancy_Rate, Vacancy_Numerator, Vacancy_Denominator, Vacancy_Rate_Shared, County,
-         Data_Coverage, Enrollment, Students_Per_Teacher, Enrollment_Change_Pct, Pell_Recipient_Share, Pell_Year,
-         Median_Household_Income, Median_Gross_Rent, Mining_Employment_Share, Population_Change_Pct, ACS_Year,
-         Median_Household_Income_MOE, Median_Gross_Rent_MOE, Mining_Employment_Share_MOE,
-         Child_Poverty_Rate, Child_Poverty_Low, Child_Poverty_High, SAIPE_Year, Child_Poverty_Basis, Free_Reduced_Lunch_Share, FRL_Year)
+# Map rows (edjobs k12_map_rows() / he_map_rows(), slice 4): Utah's own column is USBE's average teacher salary.
+map_k12 <- k12_map_rows(mapdata2_k12, k12_current_counts, k12_sample_titles, k12_weekly_new, k12_teacher_current_counts,
+                        columns = "Teacher_Avg_Salary")
 
 list2env(he_map_counts(ccdata, he_new_this_week), environment())  # he_current_counts, _sample_titles, _weekly_new
 
-map_he <- mapdata2_he %>%
-  left_join(he_current_counts, by = c("Name" = "Institution")) %>%
-  left_join(he_sample_titles, by = c("Name" = "Institution")) %>%
-  left_join(he_weekly_new, by = c("Name" = "Institution")) %>%
-  left_join(he_faculty_current_counts, by = c("Name" = "Institution")) %>%
-  mutate(
-    CurrentCount = coalesce(CurrentCount, 0L),
-    WeeklyNew = coalesce(WeeklyNew, 0L),
-    SampleTitles = coalesce(SampleTitles, ""),
-    Type = "Higher Ed Institution",
-    FacultyCurrentCount = coalesce(FacultyCurrentCount, 0L),
-    Vacancy_Rate_Shared = FALSE,
-    Vacancy_Numerator = FacultyCurrentCount,
-    Vacancy_Rate = ifelse(!is.na(Faculty_Count) & Faculty_Count >= VACANCY_RATE_MIN_FTE,
-                           Vacancy_Numerator / Faculty_Count, NA_real_),
-    Vacancy_Denominator = Faculty_Count,
-    Teacher_Avg_Salary = NA_real_,
-    Salary_Source = as.character(Salary_Source),
-    # NOT_READ_COVERAGE for colleges whose job boards aren't read yet (set by the pipeline, 2026-12-01).
-    Data_Coverage = coalesce(as.character(Data_Coverage), "Full"),
-    Students_Per_Teacher = ifelse(!is.na(Faculty_Count) & Faculty_Count > 0,
-                                   Enrollment / Faculty_Count, NA_real_),
-    Child_Poverty_Rate = NA_real_, Child_Poverty_Low = NA_real_, Child_Poverty_High = NA_real_, SAIPE_Year = NA_integer_,
-    Child_Poverty_Basis = NA_character_, Free_Reduced_Lunch_Share = NA_real_, FRL_Year = NA_character_
-  ) %>%
-  select(Name, Longitude, Latitude, Type, CurrentCount, WeeklyNew, SampleTitles,
-         Link, Teacher_Avg_Salary, Salary_Year, Salary_Source,
-         Faculty_Avg_Salary, Faculty_Avg_Salary_Professor, Faculty_Count,
-         Faculty_Avg_Salary_Y1Ago, Faculty_Avg_Salary_Y2Ago, Salary_Note,
-         Vacancy_Rate, Vacancy_Numerator, Vacancy_Denominator, Vacancy_Rate_Shared, County,
-         Data_Coverage, Enrollment, Students_Per_Teacher, Enrollment_Change_Pct, Pell_Recipient_Share, Pell_Year,
-         Median_Household_Income, Median_Gross_Rent, Mining_Employment_Share, Population_Change_Pct, ACS_Year,
-         Median_Household_Income_MOE, Median_Gross_Rent_MOE, Mining_Employment_Share_MOE,
-         Child_Poverty_Rate, Child_Poverty_Low, Child_Poverty_High, SAIPE_Year, Child_Poverty_Basis, Free_Reduced_Lunch_Share, FRL_Year)
+# Data_Coverage: NOT_READ_COVERAGE for colleges whose job boards aren't read yet (set by the pipeline, 2026-12-01),
+# else "Full".
+map_he <- he_map_rows(mapdata2_he, he_current_counts, he_sample_titles, he_weekly_new, he_faculty_current_counts,
+                      columns = "Salary_Note")
 
 he_county_context <- he_county_context_table(map_k12, map_he)
 map_he_campus <- he_campus_map_rows(he_campus_points, mapdata2_he, he_current_counts, he_sample_titles,
@@ -297,12 +235,8 @@ list2env(add_he_campus_dots(map_he, map_he_campus), environment())  # he_other_s
 
 list2env(map_scales(map_k12, map_he), environment())  # combined_map_data, vacancy_rate_domain, vacancy_rate_palette
 
-map_county_choices <- c("All Counties" = "all", setNames(
-  sort(unique(na.omit(combined_map_data$County))),
-  sort(unique(na.omit(combined_map_data$County)))
-))
+map_county_choices <- county_choices(combined_map_data, "Utah")
 
-app_theme <- dashboard_theme()
 
 usbe_salary_year <- unique(stats::na.omit(as.character(mapdata2_k12$Salary_Year)))[1]
 usbe_salary_year <- usbe_salary_year[!is.na(usbe_salary_year)]
@@ -323,100 +257,17 @@ charter_directory_note <- if (charter_map_count > 0) {
 } else {
   "Includes 60 configured public charter LEAs with machine-readable job boards (Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, and Google Docs; ~62.5% of Utah charter students) once the next weekly update runs; other charter LEAs will be considered in a future update."
 }
-data_sources_footer <- tags$footer(
-  class = "data-sources-footer",
-  tags$p(tags$strong("Data sources."), "Job postings: each employer's own job board (every posting links to it)."),
+data_sources_footer <- sources_footer(
+  "each employer's own job board (every posting links to it).",
+  source_dates,
   # USBE's workbook is committed (scripts/build_usbe_teacher_salaries.R), not fetched: its school year, not a retrieval date.
   if (length(usbe_salary_year)) tags$p(paste0("Utah State Board of Education, Average Administrator and Teacher Salaries, school year ",
-                                              usbe_salary_year, " (mean teacher salary by district).")),
-  tags$p(
-    paste0("U.S. Census Bureau: American Community Survey 5-Year Estimates", footer_retrieved("Census ACS", source_dates),
-           "; Small Area Income and Poverty Estimates", footer_retrieved("Census SAIPE", source_dates), "."),
-    paste0("U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics", footer_retrieved("BLS OEWS", source_dates),
-           " and Quarterly Census of Employment and Wages", footer_retrieved("BLS QCEW", source_dates), "."),
-    HTML(paste0("NCES Common Core of Data", footer_retrieved("Urban CCD", source_dates), ", IPEDS", footer_retrieved("Urban IPEDS", source_dates),
-                " and Federal Student Aid Title IV data", footer_retrieved("Urban FSA", source_dates), ", via Education Data Portal, Urban Institute, ",
-                "under <a href=\"https://opendatacommons.org/licenses/by/1-0/\" target=\"_blank\" rel=\"noopener\">ODC Attribution License</a>."))
-  ),
-  tags$p(
-    "This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.",
-    "BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov."
-  ),
-  built_with_edjobs()
+                                              usbe_salary_year, " (mean teacher salary by district)."))
 )
 
-ui <- page_navbar(
-  id = "sidebar_tabs",
-  title = tags$span(icon("graduation-cap"), " Utah Education Jobs"),
-  window_title = "Utah Education Jobs",
-  theme = app_theme,
-  fillable = FALSE,
-  footer = data_sources_footer,
-  navbar_options = navbar_options(theme = "dark", bg = "#1e293b"),
-  header = tags$head(
-    tags$style(HTML("
-    .bslib-page-navbar > .navbar .navbar-brand { font-weight: 600; font-size: 1.1rem; }
-    .navbar .dropdown-header { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
-    h1.page-title { font-size: 1.6rem; font-weight: 600; margin: 4px 0 14px; }
-    h3.page-title { font-size: 1.3rem; font-weight: 600; margin: 4px 0 8px; }
-    .card { margin-bottom: 1rem; }
-    .data-sources-footer { border-top: 1px solid var(--bs-border-color); margin: 24px 0 0; padding: 12px 16px 16px; font-size: 0.78rem; color: var(--bs-secondary-color); }
-    .data-sources-footer p { margin: 0 0 4px; }
-    .bslib-value-box .value-box-title { font-size: 0.85rem; }
-    .bslib-value-box .value-box-showcase svg { max-width: 100%; height: auto; }
-    .download-tile { border: 1px solid var(--bs-border-color); border-radius: 8px; padding: 14px;
-                     height: 100%; display: flex; flex-direction: column; background: var(--bs-tertiary-bg); }
-    .download-tile h4 { font-size: 15px; font-weight: 600; margin-top: 0; }
-    .download-tile p { font-size: 12px; color: var(--bs-secondary-color); flex-grow: 1; }
-    .leaflet-tooltip {
-      max-width: min(800px, 92vw) !important; min-width: min(320px, 85vw) !important;
-      white-space: normal !important; background-color: rgba(255,255,255,0.95);
-      padding: 6px 10px; border-radius: 6px; border: 1px solid gray; font-size: 14px;
-      display: inline-block; box-sizing: border-box;
-    }
-    @media (max-width: 767px) { .leaflet-container { height: 480px !important; } }
-    .table-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-      gap: 10px; margin-bottom: 12px; background: #f8fafc; padding: 10px 14px; border-radius: 6px; border: 1px solid #e2e8f0; }
-    .table-toolbar .form-group { margin-bottom: 0; }
-    .trends-table-container { width: 100%; overflow-x: auto; margin-top: 10px; }
-    .trends-table-container table { width: 100% !important; max-width: 980px !important; margin: 0 auto;
-      border-collapse: separate; border-spacing: 0; border-radius: 6px; overflow: hidden;
-      border: 1px solid #e2e8f0; background: #ffffff; font-size: 13.5px; }
-    .trends-table-container th { background-color: #f8fafc !important; color: #334155; font-weight: 600; font-size: 12px;
-      text-transform: uppercase; letter-spacing: 0.04em; padding: 10px 14px !important; border-bottom: 2px solid #e2e8f0 !important; }
-    .trends-table-container td { padding: 8px 14px !important; border-bottom: 1px solid #f1f5f9; color: #1e293b; vertical-align: middle !important; }
-    .trends-table-container tr:last-child td { border-bottom: none; }
-    .trends-table-container tr:hover td { background-color: #f8fafc; }
-    .dt-buttons .btn { background: transparent !important; color: var(--bs-body-color) !important;
-      border: 1px solid var(--bs-border-color) !important; padding: 0.2rem 0.75rem !important; font-size: 0.8rem !important; }
-    .dt-buttons .btn:hover { background: var(--bs-tertiary-bg) !important; }
-    #map_filter_count .badge { white-space: normal; text-align: left; line-height: 1.4; }
-    .info-pop { font-size: 0.85rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
-    .info-popover { --bs-popover-max-width: 420px; font-size: 0.85rem; }
-    .help-popover .popover-body { max-height: 60vh; overflow-y: auto; }
-    .help-pop { color: var(--bs-secondary-color); font-size: 0.95rem; text-decoration: none; }
-    .help-pop:hover, .help-pop:focus { color: var(--bs-primary); }
-    .help-columns dt { font-weight: 600; margin-top: 4px; }
-    .help-columns dd { margin: 0 0 2px; }
-    .map-chips { margin-top: -8px; font-size: 12px; color: #64748b; line-height: 1.9; }
-    .map-chips a { margin-right: 8px; font-weight: 500; }
-    .bslib-sidebar-layout > .sidebar .form-group { margin-bottom: 0.75rem; }
-    .page-sidebar { border: none; --_sidebar-bg: transparent; }
-    @media (max-width: 575.98px) {
-      .bslib-sidebar-layout.sidebar-collapsed > .collapse-toggle { width: auto; padding: 4px 10px; border: 1px solid var(--bs-border-color); border-radius: 6px; }
-      .bslib-sidebar-layout.sidebar-collapsed > .collapse-toggle::after { content: 'Filters'; margin-left: 6px; font-size: 0.9rem; }
-      #top_k12_job_types th:nth-child(3), #top_k12_job_types td:nth-child(3),
-      #top_he_job_types th:nth-child(3), #top_he_job_types td:nth-child(3) { display: none; }
-    }
-  ")),
-    tags$script(HTML("
-    $(document).on('shown.bs.tab', function() {
-      if ($.fn.dataTable) $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
-      var menu = document.querySelector('.navbar-collapse.show');
-      if (menu && window.bootstrap) bootstrap.Collapse.getOrCreateInstance(menu).hide();
-    });
-  "))
-  ),
+# The page frame, header CSS/JS and navbar are edjobs's dashboard_page() (slice 4).
+ui <- dashboard_page(
+  "Utah", footer = data_sources_footer,
 
   home_tab_panel("Utah", "each district's and college's own job board.",
     last_refreshed_date, "Developed by Mike Bostick"),
