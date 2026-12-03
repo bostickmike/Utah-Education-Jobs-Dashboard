@@ -1034,10 +1034,10 @@
         "GithubRef": "v0.158.0",
         "GithubSHA1": "008e68485adf7881ef30d0377a3f5c992c6a42e8",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-03 06:20:30 UTC; mikebostick",
+        "Packaged": "2026-12-03 09:05:50 UTC; runner",
         "Author": "Mike Bostick [aut, cre]",
         "Maintainer": "Mike Bostick <michael.bostick@montana.edu>",
-        "Built": "R 4.6.2; ; 2026-12-03 06:20:31 UTC; unix"
+        "Built": "R 4.6.2; ; 2026-12-03 09:05:51 UTC; unix"
       }
     },
     "evaluate": {
@@ -1423,8 +1423,8 @@
       }
     },
     "haven": {
-      "Source": "CRAN",
-      "Repository": "https://cran.rstudio.com",
+      "Source": "RSPM",
+      "Repository": "https://packagemanager.posit.co/cran/latest",
       "description": {
         "Package": "haven",
         "Title": "Import and Export 'SPSS', 'Stata' and 'SAS' Files",
@@ -1449,9 +1449,9 @@
         "Packaged": "2026-12-01 02:15:49 UTC; hadleywickham",
         "Author": "Hadley Wickham [aut, cre],\n  Evan Miller [aut, cph] (Author of included ReadStat code),\n  Danny Smith [aut],\n  Posit Software, PBC [cph, fnd]",
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
-        "Repository": "CRAN",
+        "Repository": "RSPM",
         "Date/Publication": "2026-12-02 16:00:02 UTC",
-        "Built": "R 4.6.2; x86_64-pc-linux-gnu; 2026-12-02 22:48:29 UTC; unix"
+        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-12-03 03:41:20 UTC; unix"
       }
     },
     "highr": {
@@ -3266,13 +3266,13 @@
       }
     },
     "systemfonts": {
-      "Source": "RSPM",
-      "Repository": "https://packagemanager.posit.co/cran/latest",
+      "Source": "CRAN",
+      "Repository": "https://cran.rstudio.com",
       "description": {
         "Type": "Package",
         "Package": "systemfonts",
         "Title": "System Native Font Finding",
-        "Version": "1.3.4",
+        "Version": "1.3.5",
         "Authors@R": "c(\n    person(\"Thomas Lin\", \"Pedersen\", , \"thomas.pedersen@posit.co\", role = c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0002-5147-4711\")),\n    person(\"Jeroen\", \"Ooms\", , \"jeroen@berkeley.edu\", role = \"aut\",\n           comment = c(ORCID = \"0000-0002-4035-0289\")),\n    person(\"Devon\", \"Govett\", role = \"aut\",\n           comment = \"Author of font-manager\"),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\"),\n           comment = c(ROR = \"03wc8by49\"))\n  )",
         "Description": "Provides system native access to the font catalogue. As font\n    handling varies between systems it is difficult to correctly locate\n    installed fonts across different operating systems. The 'systemfonts'\n    package provides bindings to the native libraries on Windows, macOS\n    and Linux for finding font files that can then be used further by e.g.\n    graphic devices. The main use is intended to be from compiled code but\n    'systemfonts' also provides access from R.",
         "License": "MIT + file LICENSE",
@@ -3290,12 +3290,12 @@
         "SystemRequirements": "fontconfig, freetype2",
         "Config/roxygen2/version": "8.1.1",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-11-19 07:40:26 UTC; thomas",
+        "Packaged": "2026-12-02 09:58:35 UTC; thomas",
         "Author": "Thomas Lin Pedersen [aut, cre] (ORCID:\n    <https://orcid.org/0000-0002-5147-4711>),\n  Jeroen Ooms [aut] (ORCID: <https://orcid.org/0000-0002-4035-0289>),\n  Devon Govett [aut] (Author of font-manager),\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
-        "Repository": "RSPM",
-        "Date/Publication": "2026-11-21 08:10:02 UTC",
-        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-11-22 04:59:47 UTC; unix"
+        "Repository": "CRAN",
+        "Date/Publication": "2026-12-03 03:40:02 UTC",
+        "Built": "R 4.6.2; x86_64-pc-linux-gnu; 2026-12-03 09:04:33 UTC; unix"
       }
     },
     "terra": {
@@ -3745,13 +3745,13 @@
       }
     },
     "watcher": {
-      "Source": "RSPM",
-      "Repository": "https://packagemanager.posit.co/cran/latest",
+      "Source": "CRAN",
+      "Repository": "https://cran.rstudio.com",
       "description": {
         "Type": "Package",
         "Package": "watcher",
         "Title": "Watch the File System for Changes",
-        "Version": "0.2.2",
+        "Version": "0.2.3",
         "Authors@R": "c(\n    person(\"Charlie\", \"Gao\", , \"charlie.gao@posit.co\", role = c(\"aut\", \"cre\"),\n           comment = c(ORCID = \"0000-0002-0750-061X\")),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\"),\n           comment = c(ROR = \"03wc8by49\")),\n    person(\"Enrico M.\", \"Crisostomo\", role = \"cph\",\n           comment = \"libfswatch library\"),\n    person(\"Alan\", \"Dipert\", role = \"cph\",\n           comment = \"libfswatch library\")\n  )",
         "Description": "R binding for 'libfswatch', a file system monitoring library.\n    Watch files, or directories recursively, for changes in the\n    background.  Log activity, or call an R function, upon every change\n    event.",
         "License": "MIT + file LICENSE",
@@ -3763,18 +3763,18 @@
         "Biarch": "true",
         "Config/Needs/website": "tidyverse/tidytemplate",
         "Config/roxygen2/markdown": "TRUE",
-        "Config/roxygen2/version": "8.0.0",
+        "Config/roxygen2/version": "8.1.2",
         "Config/testthat/edition": "3",
         "Config/usethis/last-upkeep": "2025-04-23",
         "Encoding": "UTF-8",
         "SystemRequirements": "'libfswatch' (optional, bundled copy compiled\notherwise)",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-11-07 21:39:11 UTC; cg334",
+        "Packaged": "2026-12-02 11:45:27 UTC; cg334",
         "Author": "Charlie Gao [aut, cre] (ORCID: <https://orcid.org/0000-0002-0750-061X>),\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>),\n  Enrico M. Crisostomo [cph] (libfswatch library),\n  Alan Dipert [cph] (libfswatch library)",
         "Maintainer": "Charlie Gao <charlie.gao@posit.co>",
-        "Repository": "RSPM",
-        "Date/Publication": "2026-11-07 22:20:02 UTC",
-        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-11-08 04:13:52 UTC; unix"
+        "Repository": "CRAN",
+        "Date/Publication": "2026-12-03 04:00:02 UTC",
+        "Built": "R 4.6.2; x86_64-pc-linux-gnu; 2026-12-03 09:05:01 UTC; unix"
       }
     },
     "withr": {
@@ -3948,52 +3948,52 @@
   },
   "files": {
     "allnow_he.csv": {
-      "checksum": "01556db860612e4b6d307d2930b85a9a"
+      "checksum": "85cb80139ba6406149ec5e83f506cf2a"
     },
     "allnow.csv": {
-      "checksum": "e3b4d1be57294fde08cbeca1ce7a43cf"
+      "checksum": "b5e5411c632c752603ce52eea016626f"
     },
     "allsum_he.csv": {
-      "checksum": "7304615b62eead698ed7b4babf8506a8"
+      "checksum": "5d607f80fd53e1d5d049a7da45b7ab08"
     },
     "allsum.csv": {
-      "checksum": "3189f61471b2991b4189377a5f462c64"
+      "checksum": "785a230fd2cc8e66f0513c635cb79ef9"
     },
     "app.R": {
       "checksum": "6c6930a4c2e1989d17fd2b33004c662a"
     },
     "combinedclean.csv": {
-      "checksum": "209d80356fdf210c71b0af4ce3d23dd5"
+      "checksum": "112b223f7a55604e045b61a8b18cb515"
     },
     "district_towns.csv": {
       "checksum": "672902e838f135bf41a83ddb0062ff88"
     },
     "facultydata.csv": {
-      "checksum": "446262f90a2f6b7c053732224bc58548"
+      "checksum": "4f3003ab134ad8a4342633a48048f1e5"
     },
     "he_institution_weekly_totals.csv": {
-      "checksum": "16e62e5b7c496d29c268bd13cc855976"
+      "checksum": "23b292374961e077b4e7cb2a7752f04b"
     },
     "he_jobtype_weekly_totals.csv": {
-      "checksum": "48fa12b4201a82e84068ee5fdf257e48"
+      "checksum": "2c38adf3fc089c5e4debcdf114213185"
     },
     "he_recent_postings.csv": {
-      "checksum": "f03a73705151769f23f42b0817a768d9"
+      "checksum": "daf4255511f62a12aa334fb969675d6e"
     },
     "hedata.xlsx": {
-      "checksum": "0868fce33a17ed99688e178d33e73a64"
+      "checksum": "519a861c563ace1abf32810a2528aec1"
     },
     "k12_district_weekly_totals.csv": {
-      "checksum": "f989cf15024839a36bcfd2a76c63fe62"
+      "checksum": "f129d4192b1c1fb5e5d353882de99ae0"
     },
     "k12_jobtype_weekly_totals.csv": {
-      "checksum": "8b5f7cac7e13b0ddc91a70d88d6bb9e3"
+      "checksum": "bf38740f4adf3a7f0483fcec568f5cf3"
     },
     "k12_recent_postings.csv": {
-      "checksum": "dad3ab4bec91235185c7798e66327221"
+      "checksum": "abe60348bf25e6baf159cc3c06fa2b05"
     },
     "k12jobanalysis.csv": {
-      "checksum": "6a2ec51393ad17d193fdb259b8d1aeb0"
+      "checksum": "fe727d35135acb45a6bc1a37c401e536"
     },
     "oews_role_wages.csv": {
       "checksum": "9b5af53133d420a2563d06cc3d85a1ec"
@@ -4005,10 +4005,10 @@
       "checksum": "aab0b9253dff07291d956659353c5793"
     },
     "salarymap2.csv": {
-      "checksum": "456ce76e09cfe0a07de025d2b2bc5cde"
+      "checksum": "113d12b6ad5e5722c1f588aaa78a3683"
     },
     "source_retrieved_dates.csv": {
-      "checksum": "2cdb6eb24e34cacd2df072407a1fba19"
+      "checksum": "f5b58c4c2d7d7cac794333525f71c8ef"
     }
   },
   "users": null
