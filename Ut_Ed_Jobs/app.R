@@ -156,9 +156,7 @@ read_jobtype_totals <- function(f) {
 k12_jobtype_weekly_totals <- read_jobtype_totals("k12_jobtype_weekly_totals.csv")
 he_jobtype_weekly_totals <- read_jobtype_totals("he_jobtype_weekly_totals.csv")
 
-HIDDEN_COLS <- c(".Pay_Value", ".Pay_Unit", ".Map_Name", ".Job_Type", ".Not_Marked")
-NOT_MARKED_SHOWING <- "excluding substitutes, coaching and postings marked part-time, student or temporary"
-NOT_MARKED_SHOWING_HE <- "excluding adjunct, part-time, student and temporary postings"
+# HIDDEN_COLS, NOT_MARKED_SHOWING(_HE), the collapse maps and the category palettes are edjobs exports (0.155.0).
 
 data_dictionary <- if (file.exists("data_dictionary.csv")) {
   read.csv("data_dictionary.csv", stringsAsFactors = FALSE)
@@ -313,80 +311,15 @@ henowsum_he <- read.csv("allnow_he.csv") %>%
 
 last_refreshed_date <- format(max(k12sum$Archive_Date, hesum_he$Archive_Date, na.rm = TRUE), "%B %d, %Y")
 
-k12_collapse_map <- c(
-  "Elementary" = "Elementary & Early Childhood",
-  "Early Childhood" = "Elementary & Early Childhood",
-  "SpEd - General" = "Special Education",
-  "SpEd - Resource/LS" = "Special Education",
-  "Math" = "Core Academic",
-  "Science" = "Core Academic",
-  "Engl. LA" = "Core Academic",
-  "Soc. St." = "Core Academic",
-  "Language" = "Core Academic",
-  "CTE - Trades/Ag" = "CTE",
-  "CTE - Biz/Family" = "CTE",
-  "Music" = "Arts & Enrichment",
-  "Art" = "Arts & Enrichment",
-  "Physical Education" = "Arts & Enrichment",
-  "Library Media" = "Arts & Enrichment",
-  "Gifted and Talented" = "Arts & Enrichment"
-)
-
 k12sum_agg <- k12sum %>%
   mutate(Broad_Category = dplyr::recode(Broad_Category, !!!k12_collapse_map)) %>%
   group_by(Broad_Category, Archive_Date, District) %>%
   summarize(sum = sum(sum), .groups = "drop")
 
-he_collapse_map <- c(
-  "CTE - Trades & Engineering" = "CTE / Career-Technical",
-  "CTE - Health Sciences" = "CTE / Career-Technical",
-  "CTE - Business & Computing" = "CTE / Career-Technical",
-  "Culinary/Hospitality" = "CTE / Career-Technical",
-  "Science" = "STEM",
-  "Math" = "STEM",
-  "Humanities" = "Humanities & Social Sciences",
-  "Social Science" = "Humanities & Social Sciences",
-  "History" = "Humanities & Social Sciences",
-  "Language" = "Humanities & Social Sciences",
-  "Criminal Justice" = "Humanities & Social Sciences",
-  "Legal" = "Humanities & Social Sciences",
-  "Human Services" = "Humanities & Social Sciences",
-  "Education" = "Humanities & Social Sciences",
-  "The Arts" = "Arts & Physical Education",
-  "Physical Education" = "Arts & Physical Education",
-  "Extension/Outreach" = "Extension/Outreach & Library",
-  "Library" = "Extension/Outreach & Library"
-)
-
 hesum_he_agg <- hesum_he %>%
   mutate(Category = dplyr::recode(as.character(Category), !!!he_collapse_map)) %>%
   group_by(Category, Archive_Date, Institution, Job_Type) %>%
   summarize(sum = sum(sum), .groups = "drop")
-
-EXT_HUES <- c("#8B5E34", "#5C7A99", "#7A7A3D", "#767671", "#2E8B87",
-              "#C77DA8", "#B8860B", "#6B5B95", "#4A6670", "#D97757")
-BASE8 <- c("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#4a3aa7", "#e34948")
-
-K12_CATEGORY_COLORS_AGG <- setNames(BASE8[1:5], c(
-  "Special Education", "Core Academic", "Elementary & Early Childhood",
-  "Arts & Enrichment", "CTE"
-))
-K12_CATEGORY_COLORS_DETAIL <- setNames(c(BASE8, EXT_HUES[1:8]), c(
-  "Elementary", "SpEd - General", "SpEd - Resource/LS", "Music", "Math",
-  "Engl. LA", "Science", "CTE - Trades/Ag", "Language", "CTE - Biz/Family",
-  "Soc. St.", "Physical Education", "Early Childhood", "Art", "Library Media",
-  "Gifted and Talented"
-))
-HE_CATEGORY_COLORS_AGG <- setNames(BASE8[1:5], c(
-  "CTE / Career-Technical", "Humanities & Social Sciences", "STEM",
-  "Arts & Physical Education", "Extension/Outreach & Library"
-))
-HE_CATEGORY_COLORS_DETAIL <- setNames(c(BASE8, EXT_HUES), c(
-  "CTE - Trades & Engineering", "Science", "CTE - Health Sciences", "CTE - Business & Computing",
-  "The Arts", "Humanities", "Social Science", "Extension/Outreach", "Math",
-  "History", "Education", "Culinary/Hospitality", "Physical Education",
-  "Library", "Language", "Criminal Justice", "Legal", "Human Services"
-))
 
 k12_history <- read.csv("k12jobanalysis.csv", fileEncoding = "UTF-8") %>%
   validate_and_pad_schema(c("title", "Archive_Date", "location", "District", "Posting_ID"), "k12jobanalysis.csv",
