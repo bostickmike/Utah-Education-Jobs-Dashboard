@@ -17,8 +17,10 @@ FEEDBACK_REPO_DEFAULT <- "bostickmike/Utah-Education-Jobs-Dashboard"
 DATA_LOAD_ISSUES <- character(0)
 note_load_issue <- function(msg) DATA_LOAD_ISSUES <<- c(DATA_LOAD_ISSUES, msg)
 
-first_seen_table <- tryCatch(read.csv("posting_first_seen.csv", colClasses = "character", fileEncoding = "UTF-8"),
-                             error = function(e) NULL, warning = function(w) NULL)
+# The tables every state reads the same way (edjobs read_dashboard_tables(), 0.156.0): first_seen_table,
+# qcew_school_pay, the weekly and job-type totals, data_dictionary, he_job_duration_spells, henowsum_he,
+# he_history, k12_recent / he_recent, he_new_this_week, he_faculty_current_counts and source_dates.
+list2env(read_dashboard_tables(on_missing = note_load_issue), environment())
 
 relative_posted_label <- function(posted, run_date, first_seen = NA) {
   out <- as.character(posted)
@@ -89,12 +91,6 @@ combineddata <- combineddata %>%
   rename(Title = title, Position = position, Location = location,
          `Posted / listed` = date_posted, Link = url)
 
-qcew_school_pay <- if (file.exists("qcew_county_school_pay.csv")) {
-  read.csv("qcew_county_school_pay.csv", stringsAsFactors = FALSE, colClasses = c(Year = "character"))
-} else {
-  data.frame(County = character(0), Avg_Annual_Pay = numeric(0), Year = character(0))
-}
-
 mapdata2_k12 <- read.csv("salarymap2.csv", fileEncoding = "UTF-8")
 # Districts whose job boards aren't read yet (Data_Coverage = NOT_READ_COVERAGE, set by the pipeline): named in the
 # map's and the Districts tab's notes (Decision 3, 2026-11-30).
@@ -142,37 +138,10 @@ k12_district_weekly_totals <- read.csv("k12_district_weekly_totals.csv", fileEnc
   mutate(Archive_Date = as.Date(Archive_Date)) %>%
   latest_snapshot_per_week()
 
-he_institution_weekly_totals <- read.csv("he_institution_weekly_totals.csv", fileEncoding = "UTF-8") %>%
-  validate_and_pad_schema(c("Institution", "Archive_Date", "n", "n_not_marked"), "he_institution_weekly_totals.csv", on_missing = note_load_issue) %>%
-  mutate(Archive_Date = as.Date(Archive_Date)) %>%
-  latest_snapshot_per_week()
-
-read_jobtype_totals <- function(f) {
-  read.csv(f, fileEncoding = "UTF-8", stringsAsFactors = FALSE) %>%
-    validate_and_pad_schema(c("Job_Type", "Archive_Date", "n", "n_not_marked"), f, on_missing = note_load_issue) %>%
-    mutate(Archive_Date = as.Date(Archive_Date)) %>%
-    latest_snapshot_per_week()
-}
-k12_jobtype_weekly_totals <- read_jobtype_totals("k12_jobtype_weekly_totals.csv")
-he_jobtype_weekly_totals <- read_jobtype_totals("he_jobtype_weekly_totals.csv")
-
 # HIDDEN_COLS, NOT_MARKED_SHOWING(_HE), the collapse maps and the category palettes are edjobs exports (0.155.0).
-
-data_dictionary <- if (file.exists("data_dictionary.csv")) {
-  read.csv("data_dictionary.csv", stringsAsFactors = FALSE)
-} else {
-  data.frame(Dataset = character(0), File_Name = character(0), Column_Name = character(0),
-             Data_Type = character(0), Primary_Authority = character(0), Definition = character(0))
-}
 
 job_duration_spells <- if (file.exists("job_duration_spells.csv")) {
   relabel_spell_status(read.csv("job_duration_spells.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE))
-} else {
-  data.frame()
-}
-
-he_job_duration_spells <- if (file.exists("he_job_duration_spells.csv")) {
-  relabel_spell_status(read.csv("he_job_duration_spells.csv", fileEncoding = "UTF-8", stringsAsFactors = FALSE))
 } else {
   data.frame()
 }
@@ -305,10 +274,6 @@ hesum_he <- latest_snapshot_per_week(hesum_he) %>%
 WINDOW_WEEKS <- 52
 hesum_he$Category <- as.factor(hesum_he$Category)
 
-henowsum_he <- read.csv("allnow_he.csv") %>%
-  validate_and_pad_schema(c("Category", "Job_Type", "Sum", "Institution"), "allnow_he.csv", on_missing = note_load_issue) %>%
-  filter(Category != "Uncategorized")
-
 last_refreshed_date <- format(max(k12sum$Archive_Date, hesum_he$Archive_Date, na.rm = TRUE), "%B %d, %Y")
 
 k12sum_agg <- k12sum %>%
@@ -328,25 +293,7 @@ k12_history <- read.csv("k12jobanalysis.csv", fileEncoding = "UTF-8") %>%
   latest_snapshot_per_week()
 k12_new_this_week <- find_k12_new_postings(k12_history)
 
-he_history <- read.csv("facultydata.csv", fileEncoding = "UTF-8") %>%
-  validate_and_pad_schema(c("Title", "Location", "Institution", "Link", "Archive_Date", "Job_Type", "Category"), "facultydata.csv", on_missing = note_load_issue) %>%
-  mutate(Archive_Date = as.Date(Archive_Date)) %>%
-  latest_snapshot_per_week() %>%
-  filter(Job_Type %in% c("Instructor/Teacher/Faculty", "Adjunct/Part-Time Faculty")) %>%
-  mutate(Appointment = dplyr::recode(
-    Job_Type,
-    "Instructor/Teacher/Faculty" = "Faculty/instructor (non-adjunct)",
-    "Adjunct/Part-Time Faculty" = "Adjunct/part-time faculty"
-  ))
-
-read_recent_postings <- function(f) {
-  d <- tryCatch(read.csv(f, colClasses = "character", fileEncoding = "UTF-8"), error = function(e) NULL)
-  if (!is.null(d) && length(unique(d$Archive_Date)) >= 2) d else NULL
-}
-k12_recent <- read_recent_postings("k12_recent_postings.csv")
 if (!is.null(k12_recent)) k12_new_this_week <- find_k12_new_postings(k12_recent)
-he_recent <- read_recent_postings("he_recent_postings.csv")
-he_new_this_week <- find_he_new_postings(if (is.null(he_recent)) he_history else he_recent)
 
 k12_current_counts <- combineddata %>% count(District, name = "CurrentCount")
 k12_sample_titles <- combineddata %>%
@@ -427,9 +374,6 @@ he_weekly_new <- he_new_this_week %>%
               distinct(Institution, Title, Location, .keep_all = TRUE),
             by = c("Institution", "Title", "Location")) %>%
   count(Institution = coalesce(.Map_Name, Institution), name = "WeeklyNew")
-he_faculty_current_counts <- he_history %>%
-  filter(Archive_Date == max(Archive_Date), Job_Type == "Instructor/Teacher/Faculty") %>%
-  count(Institution, name = "FacultyCurrentCount")
 
 map_he <- mapdata2_he %>%
   left_join(he_current_counts, by = c("Name" = "Institution")) %>%
@@ -510,9 +454,6 @@ app_theme <- bs_theme(
   base_font = font_collection(font_google("Inter", local = FALSE), "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"),
   "font-size-base" = "0.925rem"
 )
-
-source_dates <- tryCatch(read.csv("source_retrieved_dates.csv", stringsAsFactors = FALSE, colClasses = "character"),
-                         error = function(e) data.frame(Source = character(0), Retrieved = character(0)))
 
 usbe_salary_year <- unique(stats::na.omit(as.character(mapdata2_k12$Salary_Year)))[1]
 usbe_salary_year <- usbe_salary_year[!is.na(usbe_salary_year)]
