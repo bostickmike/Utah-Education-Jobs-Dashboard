@@ -230,23 +230,10 @@ not_read_he_note <- if (length(not_read_colleges)) paste0(
   length(not_read_colleges), " colleges are marked \u201c", NOT_READ_COVERAGE, "\u201d the same way: ",
   paste(not_read_colleges, collapse = ", "), ". ") else ""
 
-he_salary_lookup <- mapdata2_he %>%
-  select(Name, Faculty_Avg_Salary) %>%
-  mutate(
-    `Avg. Salary, Full-Time Instructional Staff (IPEDS)` = ifelse(
-      is.na(Faculty_Avg_Salary),
-      "\u2014",
-      scales::dollar(Faculty_Avg_Salary, accuracy = 1)
-    )
-  )
+he_salary_lookup <- he_salary_lookup_table(mapdata2_he)
 
-ccdata$.Map_Name <- he_map_name(ccdata$Institution, ccdata$Campus_Town)
-he_campus_points <- ccdata %>%
-  filter(!is.na(Campus_Town), !is.na(Campus_Latitude), !is.na(Campus_Longitude)) %>%
-  distinct(.Map_Name, Institution, Campus_Town, Campus_County, Campus_Latitude, Campus_Longitude)
-ccdata$.Map_Name <- ifelse(ccdata$.Map_Name %in% he_campus_points$.Map_Name, ccdata$.Map_Name, ccdata$Institution)
+list2env(place_he_campuses(ccdata), environment())  # .Map_Name, he_campus_points, he_unplaced_n (edjobs 0.157.0)
 
-he_unplaced_n <- sum(ccdata$Place_Basis %in% c("no_town", "out_of_state"))
 he_place_note <- if (any(!is.na(ccdata$Place_Basis))) paste0(
   "College postings are shown at the town the posting names (a branch campus, outreach center or field office). ",
   format(he_unplaced_n, big.mark = ","), " of ", format(nrow(ccdata), big.mark = ","),
@@ -271,20 +258,9 @@ hesum_he <- read.csv("allsum_he.csv") %>%
 hesum_he$Archive_Date <- as.Date(hesum_he$Archive_Date)
 hesum_he <- latest_snapshot_per_week(hesum_he) %>%
   tidyr::complete(Category, Archive_Date, Institution, Job_Type, fill = list(sum = 0))
-WINDOW_WEEKS <- 52
 hesum_he$Category <- as.factor(hesum_he$Category)
 
-last_refreshed_date <- format(max(k12sum$Archive_Date, hesum_he$Archive_Date, na.rm = TRUE), "%B %d, %Y")
-
-k12sum_agg <- k12sum %>%
-  mutate(Broad_Category = dplyr::recode(Broad_Category, !!!k12_collapse_map)) %>%
-  group_by(Broad_Category, Archive_Date, District) %>%
-  summarize(sum = sum(sum), .groups = "drop")
-
-hesum_he_agg <- hesum_he %>%
-  mutate(Category = dplyr::recode(as.character(Category), !!!he_collapse_map)) %>%
-  group_by(Category, Archive_Date, Institution, Job_Type) %>%
-  summarize(sum = sum(sum), .groups = "drop")
+list2env(trend_aggregates(k12sum, hesum_he), environment())  # last_refreshed_date, k12sum_agg, hesum_he_agg
 
 k12_history <- read.csv("k12jobanalysis.csv", fileEncoding = "UTF-8") %>%
   validate_and_pad_schema(c("title", "Archive_Date", "location", "District", "Posting_ID"), "k12jobanalysis.csv",
@@ -295,14 +271,7 @@ k12_new_this_week <- find_k12_new_postings(k12_history)
 
 if (!is.null(k12_recent)) k12_new_this_week <- find_k12_new_postings(k12_recent)
 
-k12_current_counts <- combineddata %>% count(District, name = "CurrentCount")
-k12_sample_titles <- combineddata %>%
-  group_by(District) %>%
-  summarize(SampleTitles = paste(head(Title, 3), collapse = "; "), .groups = "drop")
-k12_weekly_new <- k12_new_this_week %>% count(District, name = "WeeklyNew")
-
-VACANCY_RATE_MIN_FTE <- 10
-IPEDS_SALARY_SOURCE_URL <- "https://educationdata.urban.org"
+list2env(k12_map_counts(combineddata, k12_new_this_week), environment())  # k12_current_counts, _sample_titles, _weekly_new
 
 # USBE mean teacher salary by district (Decision 5, Mike 2026-12-01; USBA's schedule table left out: its latest
 # edition is FY2024).
@@ -365,15 +334,7 @@ map_k12 <- mapdata2_k12 %>%
          Median_Household_Income_MOE, Median_Gross_Rent_MOE, Mining_Employment_Share_MOE,
          Child_Poverty_Rate, Child_Poverty_Low, Child_Poverty_High, SAIPE_Year, Child_Poverty_Basis, Free_Reduced_Lunch_Share, FRL_Year)
 
-he_current_counts <- ccdata %>% count(Institution = .Map_Name, name = "CurrentCount")
-he_sample_titles <- ccdata %>%
-  group_by(Institution = .Map_Name) %>%
-  summarize(SampleTitles = paste(head(Title, 3), collapse = "; "), .groups = "drop")
-he_weekly_new <- he_new_this_week %>%
-  left_join(ccdata %>% distinct(Institution, Title, Location, .Map_Name) %>%
-              distinct(Institution, Title, Location, .keep_all = TRUE),
-            by = c("Institution", "Title", "Location")) %>%
-  count(Institution = coalesce(.Map_Name, Institution), name = "WeeklyNew")
+list2env(he_map_counts(ccdata, he_new_this_week), environment())  # he_current_counts, _sample_titles, _weekly_new
 
 map_he <- mapdata2_he %>%
   left_join(he_current_counts, by = c("Name" = "Institution")) %>%
@@ -410,11 +371,7 @@ map_he <- mapdata2_he %>%
          Median_Household_Income_MOE, Median_Gross_Rent_MOE, Mining_Employment_Share_MOE,
          Child_Poverty_Rate, Child_Poverty_Low, Child_Poverty_High, SAIPE_Year, Child_Poverty_Basis, Free_Reduced_Lunch_Share, FRL_Year)
 
-he_county_context <- bind_rows(map_k12, map_he) %>%
-  filter(!is.na(County), !is.na(Median_Household_Income)) %>%
-  distinct(County, .keep_all = TRUE) %>%
-  select(County, Median_Household_Income, Median_Gross_Rent, Mining_Employment_Share, Population_Change_Pct, ACS_Year,
-         Median_Household_Income_MOE, Median_Gross_Rent_MOE, Mining_Employment_Share_MOE)
+he_county_context <- he_county_context_table(map_k12, map_he)
 map_he_campus <- he_campus_points %>%
   transmute(Name = .Map_Name, Campus_Of = Institution, Longitude = Campus_Longitude, Latitude = Campus_Latitude,
             County = Campus_County, Link = mapdata2_he$Link[match(Institution, mapdata2_he$Name)]) %>%
@@ -427,33 +384,16 @@ map_he_campus <- he_campus_points %>%
          Vacancy_Rate_Shared = FALSE,
          Campus_Note = paste0("A campus or site of ", Campus_Of, ". Its salary, vacancy and enrollment figures are on the ",
                               Campus_Of, " dot."))
-he_other_site_counts <- map_he_campus %>% group_by(Campus_Of) %>% summarize(n = sum(CurrentCount), .groups = "drop")
-map_he <- map_he %>%
-  mutate(Campus_Of = NA_character_,
-         Campus_Note = {
-           n <- he_other_site_counts$n[match(Name, he_other_site_counts$Campus_Of)]
-           ifelse(!is.na(n) & n > 0, paste0("Plus ", n, " opening", ifelse(n == 1, "", "s"),
-                                            " at other campuses or sites (their own dots)."), NA_character_)
-         }) %>%
-  bind_rows(map_he_campus)
+list2env(add_he_campus_dots(map_he, map_he_campus), environment())  # he_other_site_counts; map_he with the campus dots
 
-combined_map_data <- bind_rows(map_k12, map_he)
+list2env(map_scales(map_k12, map_he), environment())  # combined_map_data, vacancy_rate_domain, vacancy_rate_palette
 
 map_county_choices <- c("All Counties" = "all", setNames(
   sort(unique(na.omit(combined_map_data$County))),
   sort(unique(na.omit(combined_map_data$County)))
 ))
 
-vacancy_rate_domain <- compute_vacancy_rate_domain(combined_map_data$Vacancy_Rate)
-vacancy_rate_palette <- colorNumeric(palette = "YlOrRd", domain = vacancy_rate_domain, na.color = "#9e9e9e")
-
-app_theme <- bs_theme(
-  version = 5,
-  preset = "shiny",
-  primary = "#2a78d6",
-  base_font = font_collection(font_google("Inter", local = FALSE), "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"),
-  "font-size-base" = "0.925rem"
-)
+app_theme <- dashboard_theme()
 
 usbe_salary_year <- unique(stats::na.omit(as.character(mapdata2_k12$Salary_Year)))[1]
 usbe_salary_year <- usbe_salary_year[!is.na(usbe_salary_year)]
