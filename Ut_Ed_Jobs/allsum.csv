@@ -7,7 +7,7 @@
 "English Language Arts Secondary","2026-12-01","Total",4
 "Math","2026-12-01","Total",3
 "Music","2026-12-01","Total",3
-"Other","2026-12-01","Total",12
+"Other","2026-12-01","Total",18
 "Physical Education","2026-12-01","Total",2
 "Science","2026-12-01","Total",3
 "Special Education - General","2026-12-01","Total",12
@@ -40,12 +40,12 @@
 "Music","2026-12-01","Alpine School District",1
 "Music","2026-12-01","Canyons School District",1
 "Music","2026-12-01","Nebo School District",1
-"Other","2026-12-01","Alpine School District",2
-"Other","2026-12-01","Canyons School District",4
+"Other","2026-12-01","Alpine School District",4
+"Other","2026-12-01","Canyons School District",6
 "Other","2026-12-01","Davis School District",2
 "Other","2026-12-01","Granite School District",1
 "Other","2026-12-01","Jordan School District",2
-"Other","2026-12-01","Provo School District",1
+"Other","2026-12-01","Provo School District",3
 "Physical Education","2026-12-01","Cache School District",1
 "Physical Education","2026-12-01","Davis School District",1
 "Science","2026-12-01","Alpine School District",1
@@ -67,13 +67,13 @@
 "CTE - Business & Family Sciences","2026-12-02","Total",3
 "CTE - Trades, Ag & Technical","2026-12-02","Total",4
 "Early Childhood","2026-12-02","Total",5
-"Elementary","2026-12-02","Total",20
+"Elementary","2026-12-02","Total",19
 "English Language Arts Secondary","2026-12-02","Total",5
 "Language","2026-12-02","Total",1
 "Library Media","2026-12-02","Total",1
 "Math","2026-12-02","Total",5
 "Music","2026-12-02","Total",4
-"Other","2026-12-02","Total",19
+"Other","2026-12-02","Total",24
 "Physical Education","2026-12-02","Total",2
 "Science","2026-12-02","Total",3
 "Special Education - General","2026-12-02","Total",23
@@ -101,7 +101,6 @@
 "Elementary","2026-12-02","Grand School District",2
 "Elementary","2026-12-02","Granite School District",2
 "Elementary","2026-12-02","Guadalupe School",1
-"Elementary","2026-12-02","Lincoln Academy",1
 "Elementary","2026-12-02","Salt Lake City School District",2
 "Elementary","2026-12-02","Tooele School District",1
 "Elementary","2026-12-02","Weber School District",1
@@ -121,14 +120,14 @@
 "Music","2026-12-02","Canyons School District",1
 "Music","2026-12-02","Lincoln Academy",1
 "Music","2026-12-02","Nebo School District",1
-"Other","2026-12-02","Alpine School District",2
-"Other","2026-12-02","Canyons School District",4
+"Other","2026-12-02","Alpine School District",4
+"Other","2026-12-02","Canyons School District",6
 "Other","2026-12-02","Davis School District",2
 "Other","2026-12-02","Granite School District",1
 "Other","2026-12-02","Jordan School District",2
 "Other","2026-12-02","Legacy Preparatory Academy",1
 "Other","2026-12-02","Park City School District",1
-"Other","2026-12-02","Provo School District",1
+"Other","2026-12-02","Provo School District",2
 "Other","2026-12-02","Renaissance Academy",1
 "Other","2026-12-02","Tooele School District",1
 "Other","2026-12-02","Utah Connections Academy",1
@@ -163,13 +162,13 @@
 "CTE - Business & Family Sciences","2026-12-03","Total",3
 "CTE - Trades, Ag & Technical","2026-12-03","Total",4
 "Early Childhood","2026-12-03","Total",5
-"Elementary","2026-12-03","Total",20
+"Elementary","2026-12-03","Total",19
 "English Language Arts Secondary","2026-12-03","Total",5
 "Language","2026-12-03","Total",1
 "Library Media","2026-12-03","Total",1
 "Math","2026-12-03","Total",5
 "Music","2026-12-03","Total",4
-"Other","2026-12-03","Total",19
+"Other","2026-12-03","Total",24
 "Physical Education","2026-12-03","Total",2
 "Science","2026-12-03","Total",3
 "Special Education - General","2026-12-03","Total",24
@@ -197,7 +196,6 @@
 "Elementary","2026-12-03","Grand School District",2
 "Elementary","2026-12-03","Granite School District",2
 "Elementary","2026-12-03","Guadalupe School",1
-"Elementary","2026-12-03","Lincoln Academy",1
 "Elementary","2026-12-03","Salt Lake City School District",2
 "Elementary","2026-12-03","Tooele School District",1
 "Elementary","2026-12-03","Weber School District",1
@@ -217,14 +215,14 @@
 "Music","2026-12-03","Canyons School District",1
 "Music","2026-12-03","Lincoln Academy",1
 "Music","2026-12-03","Nebo School District",1
-"Other","2026-12-03","Alpine School District",2
-"Other","2026-12-03","Canyons School District",4
+"Other","2026-12-03","Alpine School District",4
+"Other","2026-12-03","Canyons School District",6
 "Other","2026-12-03","Davis School District",2
 "Other","2026-12-03","Granite School District",1
 "Other","2026-12-03","Jordan School District",2
 "Other","2026-12-03","Legacy Preparatory Academy",1
 "Other","2026-12-03","Park City School District",1
-"Other","2026-12-03","Provo School District",1
+"Other","2026-12-03","Provo School District",2
 "Other","2026-12-03","Renaissance Academy",1
 "Other","2026-12-03","Tooele School District",1
 "Other","2026-12-03","Utah Connections Academy",1
