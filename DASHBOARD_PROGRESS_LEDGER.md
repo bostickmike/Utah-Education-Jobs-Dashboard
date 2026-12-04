@@ -64,3 +64,7 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   `claude-notes/2026-12-04_utah-other-titles/`. MT/WY pick it up with their next pin (a few titles move there too:
   MT "STAGE CREW", "ASL Intervener"; WY "Educational Assistant- LEMS", "Facilities Manager").
 - [ ] Phase 6: Local `dryrun.sh` rehearsal, 2–3 weeks of manual dispatches, `drift_baseline_from` after 4 runs, and Connect Cloud deploy (`Ut_Ed_Jobs/`).
+  **Deploy timing (Mike, 2026-12-04): publish after the Sat 12-12 run.** Before then: the local rehearsal, the drift
+  baseline after the 12-05 run (the 4th), and checks of the 12-09 and 12-12 runs; then tell Mike it is ready and he
+  publishes `Ut_Ed_Jobs/` on Connect Cloud (~12-12/13). Runs so far: 12-01, 12-02 (dispatches), 12-03 (scheduled);
+  schedule Wed + Sat 07:17 UTC.
