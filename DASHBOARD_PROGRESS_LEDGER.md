@@ -81,3 +81,10 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   (`corroborate_drift.R`, edjobs #174): MT's 12-03 update stopped there when a flagged board's page had no body text
   (chromote returned NULL), so the flagged boards after it went unchecked; such a page is now "inconclusive". No
   pipeline data changes for Utah. Checked by edjobs' suite (4,130 passed) and a new test that reproduces the error.
+- [x] "Board unchanged since" (Mike 2026-12-05, option B of the workspace's
+  `claude-notes/2026-12-05_stale-boards-triage.md`); pin edjobs 0.170.0 (#175). A posting with no posted date from a
+  board whose whole posting set has been the same for 8+ weeks, and still is, keeps counting; its "Posted / listed"
+  says "· board unchanged since <date>" (or "since then"), and the K-12 Jobs tab's pay note says why. The K-12 run
+  step writes `Board_Unchanged_Since` in combinedclean.csv; the app drops the column after using it. This state:
+  none yet (3 runs). Checked: edjobs suite 4,148 passed; MT's app booted on that data and its Jobs table looked at (Scobey,
+  Malta; screenshots in the triage folder); WY and Utah apps booted.
