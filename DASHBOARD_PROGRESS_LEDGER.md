@@ -77,3 +77,7 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
 - [x] Pin edjobs 0.169.0 from 0.167.0 (2026-12-05). 0.168.0 adds "Last seen on its board" (not used here: Utah has no
   daily presence check); 0.169.0 adds `rehearse()`. No pipeline or app change for Utah; manifest's edjobs entry edited
   by hand.
+- [x] Pin edjobs 0.169.1 from 0.169.0 (2026-12-05). Fixes a crash in the drift check's live-page step
+  (`corroborate_drift.R`, edjobs #174): MT's 12-03 update stopped there when a flagged board's page had no body text
+  (chromote returned NULL), so the flagged boards after it went unchecked; such a page is now "inconclusive". No
+  pipeline data changes for Utah. Checked by edjobs' suite (4,130 passed) and a new test that reproduces the error.
