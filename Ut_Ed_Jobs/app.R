@@ -45,7 +45,7 @@ PAY_BANDS <- list(
 #--------------------------------------------------
 combineddata <- read.csv("combinedclean.csv", fileEncoding = "UTF-8")
 for (col in c("Pay_Min", "Pay_Max", "Pay_Unit", "Pay_Text",
-              "Est_Pay", "Est_Pay_Unit", "Est_Occupation", "Est_Area", "Est_Year", "Role_Hint")) {
+              "Est_Pay", "Est_Pay_Unit", "Est_Occupation", "Est_Area", "Est_Year", "Role_Hint", "Board_Unchanged_Since")) {
   if (!col %in% names(combineddata)) combineddata[[col]] <- NA
 }
 oews_year <- na.omit(combineddata$Est_Year)[1]
@@ -56,10 +56,13 @@ combineddata <- combineddata %>%
          `Typical pay (BLS est.)` = format_bls_estimate(Est_Pay, Est_Pay_Unit, Est_Occupation, Est_Area, !is.na(Pay_Min)),
          .Not_Marked = is.na(classify_work_schedule(title, k12_position = position, role_hint = Role_Hint))) %>%
   select(District, title, position, location, `Posted Pay`, `Typical pay (BLS est.)`, date_posted, url,
-         Posting_ID, Pay_Min, Pay_Max, Pay_Unit, Est_Pay, Est_Pay_Unit, .Not_Marked) %>%
+         Posting_ID, Pay_Min, Pay_Max, Pay_Unit, Est_Pay, Est_Pay_Unit, .Not_Marked, Board_Unchanged_Since) %>%
   mutate(District = str_squish(as.character(District)),
          date_posted = format_posted_or_listed_date(date_posted),
-         date_posted = fill_first_seen(date_posted, District, title, url, "K-12", lookup = first_seen_table)) %>%
+         date_posted = fill_first_seen(date_posted, District, title, url, "K-12", lookup = first_seen_table),
+         # An undated posting on a board whose postings haven't changed in 8+ weeks (edjobs 0.170.0; Mike 12-05).
+         date_posted = note_board_unchanged(date_posted, Board_Unchanged_Since)) %>%
+  select(-Board_Unchanged_Since) %>%
   arrange(District, title) %>%
   mutate(url = paste0('<a href="', url, '" target="_blank">', url, '</a>')) %>%
   rename(Title = title, Position = position, Location = location,
@@ -288,7 +291,7 @@ ui <- dashboard_page(
 
   nav_menu(
     "K-12", icon = icon("school"),
-    jobs_tab_panel("k12", pay_note = list(POSTED_LISTED_NOTE, paste0("Posted Pay is the pay the job posting itself states (hourly, daily, annual, or a season stipend, as written); blank where the posting gives no figure. ",
+    jobs_tab_panel("k12", pay_note = list(POSTED_LISTED_NOTE, board_unchanged_note(sum(grepl("board unchanged since", combineddata$`Posted / listed`, ignore.case = TRUE))), " ", paste0("Posted Pay is the pay the job posting itself states (hourly, daily, annual, or a season stipend, as written); blank where the posting gives no figure. ",
         "Typical pay (BLS est.) fills in where the posting states none: the Bureau of Labor Statistics' ",
         if (!is.na(oews_year)) paste0("May ", oews_year, " ") else "",
         "median pay for that role in the posting's region (OEWS, all employers, not just schools), so treat it as a regional estimate, not this job's offer."))),
