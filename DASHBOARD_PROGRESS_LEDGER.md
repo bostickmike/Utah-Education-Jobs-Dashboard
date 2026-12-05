@@ -68,6 +68,13 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   baseline after the 12-05 run (the 4th), and checks of the 12-09 and 12-12 runs; then tell Mike it is ready and he
   publishes `Ut_Ed_Jobs/` on Connect Cloud (~12-12/13). Runs so far: 12-01, 12-02 (dispatches), 12-03 (scheduled);
   schedule Wed + Sat 07:17 UTC.
+  - [x] Sat 12-05 run (scheduled; GitHub started it 16:22 UTC) passed: suite 210 passed, 0 failed; drift 92 K-12 and
+    16 HE baseline sources, 0 flagged; K-12 1,290 rows, Other 11 (0.9%). #34 (edjobs 0.170.0) merged after it.
+  - [x] `drift_baseline_from = "2026-12-03"` (2026-12-05): 12-01 predates the charter boards (1,105 rows vs 1,380 on
+    12-02) and 12-02 used three old source labels. Drift keeps each ISO week's last run, and 12-01..12-05 are one
+    week, so Utah has 1 baseline week today and the date changes nothing now (91 sources, identical with and
+    without it); drift flags a source once it has 2 weeks (`min_weeks`), from the week of 12-07 on.
+    `test-no-feed-pipeline.R` clears the date for its 10-26/11-02 fixture archives and checks it. Suite 211 passed.
   - [x] Local rehearsal (2026-12-05) with `edjobs::rehearse()` (edjobs 0.169.0, #173; it replaces `dryrun.sh`, which
     stopped on this repo's missing duration-spells scripts), on this pin: all 22 steps passed (Utah has no state
     checks). Render 1,714 s; suite 210 passed, 0 failed, before and after. K-12 1,317 rows (116 new, 116 gone vs

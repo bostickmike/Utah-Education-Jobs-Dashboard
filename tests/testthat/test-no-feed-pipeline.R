@@ -56,6 +56,8 @@ test_that("Utah no-feed (feed = NULL) pipeline and weekly checks run end to end"
   cfg_orig <- current_state_config()
   withr::defer(set_state_config(cfg_orig))
   cfg <- cfg_orig
+  expect_equal(cfg_orig$drift_baseline_from, as.Date("2026-12-03"))
+  cfg$drift_baseline_from <- NULL   # this test's archives are dated 10-26 and 11-02
   cfg$app_dir <- file.path(out, "Ut_Ed_Jobs")
   cfg$k12$archive_dir <- file.path(out, "Archivek12_Data")
   cfg$k12$endings_path <- file.path(out, "schoolspring_endings.csv")

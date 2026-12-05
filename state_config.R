@@ -78,6 +78,10 @@ set_state_config(state_config(
   county_suffix = ", Utah",
   oews_areas = normalizePath(if (file.exists("oews_areas.csv")) "oews_areas.csv" else here::here("oews_areas.csv")),
   feed = NULL,
+  # The first archive that counts toward the drift check's per-source baselines (2026-12-05): 12-01 predates the
+  # charter boards and 12-02 used old source labels (GoogleDoc, GoogleSites, Joomla). Drift keeps one run per ISO
+  # week, so this changes nothing today (12-01..12-05 are one week); it keeps those two runs out if that changes.
+  drift_baseline_from = "2026-12-03",
   saipe_gaps = ut_saipe_gaps,
   k12 = UT_K12_CONFIG,
   he = UT_HE_CONFIG,
