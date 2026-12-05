@@ -95,3 +95,10 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   step writes `Board_Unchanged_Since` in combinedclean.csv; the app drops the column after using it. This state:
   none yet (3 runs). Checked: edjobs suite 4,148 passed; MT's app booted on that data and its Jobs table looked at (Scobey,
   Malta; screenshots in the triage folder); WY and Utah apps booted.
+- [x] First `drift_acknowledged.csv` (2026-12-05): the three "Posted pay blanked as implausible" items in issue #4
+  since 12-01 (4 run days), each checked against the posting's own pay text: Tooele's $2.50 is the NESS add-on to a
+  salary-schedule level (2 postings; no other posting in the MT/WY/Utah archives uses it), Nebo's bus attendant says
+  "$17.81 per year" (hourly rate, wrong unit), SUU's adjuncts say "$900.00 - $3,000.00 Annually" (course-load pay).
+  Blanking is right for all three; no extractor or range change. Details list the exact postings, so a new one comes
+  back as new. Checked with `classify_drift_repeats()` on the 12-05 comment: all three acknowledged, nothing unchecked
+  (script and comment: workspace `claude-notes/2026-12-05_utah-pay-acks/`).
