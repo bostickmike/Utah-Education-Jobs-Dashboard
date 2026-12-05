@@ -68,3 +68,12 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   baseline after the 12-05 run (the 4th), and checks of the 12-09 and 12-12 runs; then tell Mike it is ready and he
   publishes `Ut_Ed_Jobs/` on Connect Cloud (~12-12/13). Runs so far: 12-01, 12-02 (dispatches), 12-03 (scheduled);
   schedule Wed + Sat 07:17 UTC.
+  - [x] Local rehearsal (2026-12-05) with `edjobs::rehearse()` (edjobs 0.169.0, #173; it replaces `dryrun.sh`, which
+    stopped on this repo's missing duration-spells scripts), on this pin: all 22 steps passed (Utah has no state
+    checks). Render 1,714 s; suite 210 passed, 0 failed, before and after. K-12 1,317 rows (116 new, 116 gone vs
+    12-03), Other 11 (0.8%); HE 1,489 -> 1,542 rows. This run's 130 sources: 120 ok, 8 empty (7 also empty on 12-03;
+    East Hollywood 1 -> 0), Census ACS HTTP 524 (site-side; salarymap2 kept, as designed). Log: workspace
+    `claude-notes/logs/2026-12-05_rehearsal-ut-0.169.0.log`.
+- [x] Pin edjobs 0.169.0 from 0.167.0 (2026-12-05). 0.168.0 adds "Last seen on its board" (not used here: Utah has no
+  daily presence check); 0.169.0 adds `rehearse()`. No pipeline or app change for Utah; manifest's edjobs entry edited
+  by hand.
