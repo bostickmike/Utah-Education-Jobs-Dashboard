@@ -51,16 +51,17 @@ for (col in c("Pay_Min", "Pay_Max", "Pay_Unit", "Pay_Text",
 oews_year <- na.omit(combineddata$Est_Year)[1]
 # Utah's line about "Last seen on its board" (edjobs's LAST_SEEN_NOTE names a statewide feed; Utah has none).
 LAST_SEEN_NOTE_UT <- paste(
-  "Last seen on its board is the latest day the posting was found on its job board. Boards on AppliTrack,",
-  "SchoolSpring, Red Rover and Tyler Portico are checked every day; the rest at each update (twice a week).")
+  "Last seen on its board is the latest day the posting was found on its job board. Most boards are checked every",
+  "day; district websites that list several jobs on one page, and Park City's board, at each update (twice a week).")
 combineddata <- combineddata %>%
   validate_and_pad_schema(c("District", "title", "position", "location", "date_posted", "url", "Posting_ID"), "combinedclean.csv",
                           on_missing = note_load_issue) %>%
   mutate(`Posted Pay` = format_posted_pay(Pay_Min, Pay_Max, Pay_Unit),
          `Typical pay (BLS est.)` = format_bls_estimate(Est_Pay, Est_Pay_Unit, Est_Occupation, Est_Area, !is.na(Pay_Min)),
          .Not_Marked = is.na(classify_work_schedule(title, k12_position = position, role_hint = Role_Hint)),
-         # "Last seen on its board" (edjobs 0.168.0; Utah's daily presence check since 2026-12-05): its key and the run date.
-         .Link_Key = k12_link_posting_id(url), .Run_Date = Archive_Date) %>%
+         # "Last seen on its board" (edjobs 0.168.0; Utah's daily presence check since 2026-12-05): the check's key for
+         # the row (its stable Posting_ID, edjobs 0.171.0) and the run date.
+         .Link_Key = posting_presence_key(Posting_ID, Posting_Identity_Method), .Run_Date = Archive_Date) %>%
   select(District, title, position, location, `Posted Pay`, `Typical pay (BLS est.)`, date_posted, url,
          Posting_ID, Pay_Min, Pay_Max, Pay_Unit, Est_Pay, Est_Pay_Unit, .Not_Marked, .Link_Key, .Run_Date,
          Board_Unchanged_Since) %>%
