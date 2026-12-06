@@ -17,10 +17,16 @@ FEEDBACK_REPO_DEFAULT <- "bostickmike/Utah-Education-Jobs-Dashboard"
 DATA_LOAD_ISSUES <- character(0)
 note_load_issue <- function(msg) DATA_LOAD_ISSUES <<- c(DATA_LOAD_ISSUES, msg)
 
+# Where the data files are read from (edjobs 0.174.0): the set the weekly run published on the repo's `data` branch,
+# downloaded when the app starts, else this app's bundled copy, whole (published_app_dir(); the footer then says
+# which date it shows). Every data file below is read through data_file().
+DATA_DIR <- published_app_dir("bostickmike/Utah-Education-Jobs-Dashboard")
+data_file <- function(f) file.path(DATA_DIR, f)
+
 # The tables every state reads the same way (edjobs read_dashboard_tables(), 0.156.0): first_seen_table,
 # qcew_school_pay, the weekly and job-type totals, data_dictionary, he_job_duration_spells, henowsum_he,
 # he_history, k12_recent / he_recent, he_new_this_week, he_faculty_current_counts and source_dates.
-list2env(read_dashboard_tables(on_missing = note_load_issue), environment())
+list2env(read_dashboard_tables(app_dir = DATA_DIR, on_missing = note_load_issue), environment())
 
 
 
@@ -43,7 +49,7 @@ PAY_BANDS <- list(
 #--------------------------------------------------
 # Load K-12 data
 #--------------------------------------------------
-combineddata <- read.csv("combinedclean.csv", fileEncoding = "UTF-8")
+combineddata <- read.csv(data_file("combinedclean.csv"), fileEncoding = "UTF-8")
 for (col in c("Pay_Min", "Pay_Max", "Pay_Unit", "Pay_Text",
               "Est_Pay", "Est_Pay_Unit", "Est_Occupation", "Est_Area", "Est_Year", "Role_Hint", "Board_Unchanged_Since")) {
   if (!col %in% names(combineddata)) combineddata[[col]] <- NA
@@ -76,7 +82,7 @@ combineddata <- combineddata %>%
   rename(Title = title, Position = position, Location = location,
          `Posted / listed` = date_posted, Link = url)
 
-mapdata2_k12 <- read.csv("salarymap2.csv", fileEncoding = "UTF-8")
+mapdata2_k12 <- read.csv(data_file("salarymap2.csv"), fileEncoding = "UTF-8")
 # Districts whose job boards aren't read yet (Data_Coverage = NOT_READ_COVERAGE, set by the pipeline): named in the
 # map's and the Districts tab's notes (Decision 3, 2026-11-30).
 not_read_districts <- if ("Data_Coverage" %in% names(mapdata2_k12)) {
@@ -120,12 +126,12 @@ combineddata <- combineddata %>%
 
 # k12_district_weekly_totals, job_duration_spells, k12nowsum, k12_history and k12_teacher_current_counts: edjobs
 # k12_history_tables() (0.158.0).
-list2env(k12_history_tables(on_missing = note_load_issue), environment())
+list2env(k12_history_tables(app_dir = DATA_DIR, on_missing = note_load_issue), environment())
 
 # HIDDEN_COLS, NOT_MARKED_SHOWING(_HE), the collapse maps and the category palettes are edjobs exports (0.155.0).
 
 
-k12sum <- read.csv("allsum.csv", fileEncoding = "UTF-8") %>%
+k12sum <- read.csv(data_file("allsum.csv"), fileEncoding = "UTF-8") %>%
   validate_and_pad_schema(c("Broad_Category", "Archive_Date", "District", "sum"), "allsum.csv", on_missing = note_load_issue) %>%
   mutate(District = str_squish(as.character(District)),
          Broad_Category = dplyr::recode(Broad_Category,
@@ -145,10 +151,10 @@ k12sum <- latest_snapshot_per_week(k12sum) %>%
 # Load Higher Ed data
 #--------------------------------------------------
 # The college Jobs table: edjobs he_jobs_table() (0.158.0; column types from every row of hedata.xlsx).
-ccdata <- he_jobs_table(first_seen_table = first_seen_table, on_missing = note_load_issue)
+ccdata <- he_jobs_table(app_dir = DATA_DIR, first_seen_table = first_seen_table, on_missing = note_load_issue)
 he_faculty_counts <- summarize_he_faculty_postings(ccdata$Title)
 
-mapdata2_he <- read.csv("salarymap.csv")
+mapdata2_he <- read.csv(data_file("salarymap.csv"))
 for (col in c("Median_Household_Income_MOE", "Median_Gross_Rent_MOE", "Mining_Employment_Share_MOE", "Salary_Note",
               "Data_Coverage")) {
   if (!col %in% names(mapdata2_he)) mapdata2_he[[col]] <- NA
@@ -190,7 +196,7 @@ ccdata <- ccdata %>%
   select(Institution, Title, Location, Appointment, `Posted Pay`, `Typical pay (est.)`, `Avg. Salary, Full-Time Instructional Staff (IPEDS)`,
          `Posted / listed`, Link, .Pay_Value, .Pay_Unit, .Map_Name, .Job_Type, .Not_Marked)
 
-hesum_he <- read.csv("allsum_he.csv") %>%
+hesum_he <- read.csv(data_file("allsum_he.csv")) %>%
   validate_and_pad_schema(c("Category", "Archive_Date", "Institution", "Job_Type", "sum"), "allsum_he.csv", on_missing = note_load_issue) %>%
   filter(Category != "Uncategorized")
 hesum_he$Archive_Date <- as.Date(hesum_he$Archive_Date)
@@ -271,6 +277,7 @@ charter_directory_note <- if (charter_map_count > 0) {
 data_sources_footer <- sources_footer(
   "each employer's own job board (every posting links to it).",
   source_dates,
+  published_data_note(DATA_DIR),
   # USBE's workbook is committed (scripts/build_usbe_teacher_salaries.R), not fetched: its school year, not a retrieval date.
   if (length(usbe_salary_year)) tags$p(paste0("Utah State Board of Education, Average Administrator and Teacher Salaries, school year ",
                                               usbe_salary_year, " (mean teacher salary by district)."))
@@ -342,7 +349,7 @@ ui <- dashboard_page(
                 "All current public school job openings in Utah with standardized titles, positions, locations, links, and regional salary benchmarks.",
                 sources = "each district's own job board; Typical pay: BLS Occupational Employment and Wage Statistics."),
       data_tile("download_history_k12",
-                paste0("Every teaching posting across updates", rows_phrase(download_rows("k12jobanalysis.csv")),
+                paste0("Every teaching posting across updates", rows_phrase(download_rows(data_file("k12jobanalysis.csv"))),
                        ", with subject categories. Teaching jobs only.")),
       data_tile("download_spells",
                 "Each posting's first and last week on the boards this dashboard tracks, with NCES LEAID, days listed, and subject flags."),
@@ -351,7 +358,7 @@ ui <- dashboard_page(
                 heading = "District Benchmarks",
                 sources = "Utah State Board of Education; NCES Common Core of Data (via the Urban Institute); Census American Community Survey 5-year estimates and SAIPE."),
       data_tile("download_history_he",
-                paste0("Every faculty and adjunct posting across updates", rows_phrase(download_rows("facultydata.csv")), ".")),
+                paste0("Every faculty and adjunct posting across updates", rows_phrase(download_rows(data_file("facultydata.csv"))), ".")),
       data_tile("download_he_spells"),
       data_tile("download_he_benchmarks"),
       data_tile("download_weekly_totals",
