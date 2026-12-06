@@ -9,6 +9,15 @@ This dashboard reads public K-12 school district, public charter school, and pub
 - **Stale board ads:** Postings whose posted date or closing date is before the July 1 that began the previous school year are flagged in the raw archive and excluded from current counts (except substitute pools and ongoing roles).
 - **Duration and status:** Weekly `posting_status.csv` checks verify whether open board URLs remain live; `posting_first_seen.csv`, `job_duration_spells.csv`, and `he_job_duration_spells.csv` track observed open durations across scheduled runs.
 
+## Last seen on its board
+
+The K-12 Jobs table's "Last seen on its board" is the latest day the posting was found on its job board. A daily
+check reads every board on the hiring platforms that give each posting a lasting ID (AppliTrack, SchoolSpring, Red
+Rover and Tyler Portico; about half of Utah's K-12 postings) and keeps the days it saw each posting; the date is the
+later of that and the last update. Postings on other boards show the date of the last update (twice a week). The table
+still lists a posting until the next update finds it gone: an earlier date than today's, on a board checked daily,
+means the posting has since come down from that board. The check began 2026-12-05.
+
 ## Coverage
 
 - **Public School Districts (and USDB):** **40 of 42** LEAs are read (**99.7%** of NCES CCD 2023 district enrollment) across `AppliTrack`, `SchoolSpring`, `ERPLinq`, `TylerPortico`, `TylerMunis`, `RedRoverK12`, `DSDJobs`, `Nimble`, `Canyons`, `TeachersTeachers`, `Joomla`, `CSSBoard`, `TextBoard`, and `TextBoardChrome`. Two small rural districts (`North Summit School District` and `Rich School District`) have standing application PDFs only or no public jobs board and remain marked `Postings not read yet`.

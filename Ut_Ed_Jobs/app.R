@@ -49,14 +49,21 @@ for (col in c("Pay_Min", "Pay_Max", "Pay_Unit", "Pay_Text",
   if (!col %in% names(combineddata)) combineddata[[col]] <- NA
 }
 oews_year <- na.omit(combineddata$Est_Year)[1]
+# Utah's line about "Last seen on its board" (edjobs's LAST_SEEN_NOTE names a statewide feed; Utah has none).
+LAST_SEEN_NOTE_UT <- paste(
+  "Last seen on its board is the latest day the posting was found on its job board. Boards on AppliTrack,",
+  "SchoolSpring, Red Rover and Tyler Portico are checked every day; the rest at each update (twice a week).")
 combineddata <- combineddata %>%
   validate_and_pad_schema(c("District", "title", "position", "location", "date_posted", "url", "Posting_ID"), "combinedclean.csv",
                           on_missing = note_load_issue) %>%
   mutate(`Posted Pay` = format_posted_pay(Pay_Min, Pay_Max, Pay_Unit),
          `Typical pay (BLS est.)` = format_bls_estimate(Est_Pay, Est_Pay_Unit, Est_Occupation, Est_Area, !is.na(Pay_Min)),
-         .Not_Marked = is.na(classify_work_schedule(title, k12_position = position, role_hint = Role_Hint))) %>%
+         .Not_Marked = is.na(classify_work_schedule(title, k12_position = position, role_hint = Role_Hint)),
+         # "Last seen on its board" (edjobs 0.168.0; Utah's daily presence check since 2026-12-05): its key and the run date.
+         .Link_Key = k12_link_posting_id(url), .Run_Date = Archive_Date) %>%
   select(District, title, position, location, `Posted Pay`, `Typical pay (BLS est.)`, date_posted, url,
-         Posting_ID, Pay_Min, Pay_Max, Pay_Unit, Est_Pay, Est_Pay_Unit, .Not_Marked, Board_Unchanged_Since) %>%
+         Posting_ID, Pay_Min, Pay_Max, Pay_Unit, Est_Pay, Est_Pay_Unit, .Not_Marked, .Link_Key, .Run_Date,
+         Board_Unchanged_Since) %>%
   mutate(District = str_squish(as.character(District)),
          date_posted = format_posted_or_listed_date(date_posted),
          date_posted = fill_first_seen(date_posted, District, title, url, "K-12", lookup = first_seen_table),
@@ -108,7 +115,7 @@ combineddata <- combineddata %>%
     .Pay_Unit = posting_pay_value(Pay_Min, Pay_Max, Pay_Unit, .fallback_value, .fallback_unit)$unit
   ) %>%
   select(District, Title, Position, Location, `Posted Pay`, `Typical pay (BLS est.)`,
-         `District avg teacher salary (USBE)`, `Posted / listed`, Link, Posting_ID, .Pay_Value, .Pay_Unit, .Not_Marked)
+         `District avg teacher salary (USBE)`, `Posted / listed`, Link, Posting_ID, .Pay_Value, .Pay_Unit, .Not_Marked, .Link_Key, .Run_Date)
 
 # k12_district_weekly_totals, job_duration_spells, k12nowsum, k12_history and k12_teacher_current_counts: edjobs
 # k12_history_tables() (0.158.0).
@@ -294,7 +301,8 @@ ui <- dashboard_page(
     jobs_tab_panel("k12", pay_note = list(POSTED_LISTED_NOTE, board_unchanged_note(sum(grepl("board unchanged since", combineddata$`Posted / listed`, ignore.case = TRUE))), " ", paste0("Posted Pay is the pay the job posting itself states (hourly, daily, annual, or a season stipend, as written); blank where the posting gives no figure. ",
         "Typical pay (BLS est.) fills in where the posting states none: the Bureau of Labor Statistics' ",
         if (!is.na(oews_year)) paste0("May ", oews_year, " ") else "",
-        "median pay for that role in the posting's region (OEWS, all employers, not just schools), so treat it as a regional estimate, not this job's offer."))),
+        "median pay for that role in the posting's region (OEWS, all employers, not just schools), so treat it as a regional estimate, not this job's offer."),
+      " ", LAST_SEEN_NOTE_UT)),
     k12_districts_panel(sort(unique(mapdata2_k12$Name)), c("Alpine School District", "Granite School District"),
       openings_note = "postings in this week's update (all job types) and those new since last week.",
       directory_notes = tagList(
@@ -384,7 +392,8 @@ server <- function(input, output, session) {
     timezone = "America/Denver",
     map_view = list(lng = -111.7, lat = 39.4, zoom = 6),
     he_page_length = 16,
-    district_spec = DISTRICT_SPEC
+    district_spec = DISTRICT_SPEC,
+    presence_repo = "bostickmike/Utah-Education-Jobs-Dashboard"
   )
 }
 
