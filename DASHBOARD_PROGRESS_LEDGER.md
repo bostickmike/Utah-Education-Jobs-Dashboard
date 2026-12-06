@@ -102,3 +102,12 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   Blanking is right for all three; no extractor or range change. Details list the exact postings, so a new one comes
   back as new. Checked with `classify_drift_repeats()` on the 12-05 comment: all three acknowledged, nothing unchecked
   (script and comment: workspace `claude-notes/2026-12-05_utah-pay-acks/`).
+- [x] Daily presence check and "Last seen on its board" (2026-12-05; Mike chose option A of the workspace's
+  `claude-notes/2026-12-05_utah-presence-decision.md`). `.github/workflows/presence.yml` calls edjobs's reusable
+  presence workflow (two triggers a day, as MT/WY) on the AppliTrack, SchoolSpring, Red Rover and Tyler Portico
+  boards (20 rows), writing only to the `presence` branch. app.R passes `.Link_Key`/`.Run_Date` and `presence_repo`;
+  its own Jobs-tab line (edjobs's `LAST_SEEN_NOTE` names a statewide feed Utah lacks); METHODS.md "Last seen on its
+  board". Local live check 12-05: 20 boards (17 ok, 3 empty, 0 errors), 745 postings, all keyed, 15 s; all 662 keyed
+  rows of the 12-05 update were seen (51% of 1,290 K-12 rows). App booted locally: column and note shown, no errors.
+  Next, measured: keys for own-page links (Canyons, Teachers-Teachers, dsdjobs, ERPLinq, Nimble, Paycom, BambooHR,
+  Edlio; 89% of rows).
