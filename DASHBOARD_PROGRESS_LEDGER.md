@@ -120,3 +120,9 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   local check on 12 platforms: 75 boards, 0 errors, 1,236 postings all keyed, 200 s; 1,146 of the 1,162 keyed rows of
   the 12-05 update seen. Not checked daily: Park City's Tyler Munis (13 rows, needs a browser) and district pages
   listing several jobs (~115 rows). Suite 211 pass / 0 fail; app booted, 0 errors. Local rehearsal on 0.171.0: all 20 steps passed (Other 0.9% K-12, 1.2% HE; suite on the new data 211 pass / 0 fail; workspace `claude-notes/logs/2026-12-05_rehearsal-ut-0.171.0.log`).
+- [x] Pin edjobs 0.172.0 (#178; Mike chose option A of the workspace's
+  `claude-notes/2026-12-05_silent-vs-coverage/README.md`). The silent-source check reads `coverage_calendar.csv`: a
+  source with no rows of its own in the last 4 weekly runs whose own board read postings in each of them is listed
+  apart, in one line, not as needing a look (shared boards don't count). Found 2026-12-05 on WY's Sheridan County SD
+  3. Utah has 1 weekly run on hand, so the check lists nothing yet. Suite 211 passed, 0 failed (3 skipped). No
+  pipeline or app change.
