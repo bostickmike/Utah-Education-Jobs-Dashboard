@@ -126,3 +126,9 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   apart, in one line, not as needing a look (shared boards don't count). Found 2026-12-05 on WY's Sheridan County SD
   3. Utah has 1 weekly run on hand, so the check lists nothing yet. Suite 211 passed, 0 failed (3 skipped). No
   pipeline or app change.
+- [x] Deploy from a `deploy` branch (Mike, 2026-12-06; workspace `claude-notes/2026-12-06_app-data-separation-inventory.md`,
+  decision 2): pin edjobs 0.173.0 (#179) and set `deploy_branch: deploy`. After its data push, the weekly run moves
+  `deploy` up to main (API ref update, fast-forward only), so Connect Cloud redeploys once a run instead of on every
+  push to main; to ship an app change sooner, move `deploy` up to main by hand. `deploy` created at main's tip
+  2026-12-06. Takes effect when Connect Cloud's Source -> Branch is set to `deploy` (Mike's step). Suite 211 passed,
+  0 failed (3 skipped). No pipeline or app change.
