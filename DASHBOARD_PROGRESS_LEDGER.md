@@ -111,3 +111,12 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   rows of the 12-05 update were seen (51% of 1,290 K-12 rows). App booted locally: column and note shown, no errors.
   Next, measured: keys for own-page links (Canyons, Teachers-Teachers, dsdjobs, ERPLinq, Nimble, Paycom, BambooHR,
   Edlio; 89% of rows).
+- [x] Daily presence check on own-page links: pin edjobs 0.171.0 from 0.170.0 (2026-12-05; second step of option A,
+  workspace `claude-notes/2026-12-05_utah-presence-decision.md` "Outcome"). edjobs 0.171.0 (#177) keys a posting as
+  `k12_posting_identity()` does (link job number, else the fetcher's `Posting_ID`, else its own page); MT/WY keys
+  unchanged. presence.yml adds Canyons, DSDJobs, ERPLinq, Nimble, TeachersTeachers, Paycom, BambooHR and Edlio (from
+  12-06); app.R's `.Link_Key = posting_presence_key(Posting_ID, Posting_Identity_Method)`; Jobs-tab line and
+  METHODS.md updated. Measured first: those links held in 888 of 889 consecutive sightings (12-01 to 12-05). Live
+  local check on 12 platforms: 75 boards, 0 errors, 1,236 postings all keyed, 200 s; 1,146 of the 1,162 keyed rows of
+  the 12-05 update seen. Not checked daily: Park City's Tyler Munis (13 rows, needs a browser) and district pages
+  listing several jobs (~115 rows). Suite 211 pass / 0 fail; app booted, 0 errors. Local rehearsal on 0.171.0: all 20 steps passed (Other 0.9% K-12, 1.2% HE; suite on the new data 211 pass / 0 fail; workspace `claude-notes/logs/2026-12-05_rehearsal-ut-0.171.0.log`).

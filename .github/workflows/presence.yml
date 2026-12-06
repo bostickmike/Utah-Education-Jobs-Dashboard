@@ -1,12 +1,15 @@
 name: Daily presence check
 
-# Reads every AppliTrack, SchoolSpring, Red Rover and Tyler Portico board once a
-# day (list pages only) and commits presence_checks.csv / presence_sightings.csv
+# Reads every board on the platforms below once a day (list pages only; 75
+# boards on 2026-12-05) and commits presence_checks.csv / presence_sightings.csv
 # to the `presence` branch, never main. The app's "Last seen on its board" reads
 # them (edjobs dashboard_server_shared(presence_repo = )). Logic in edjobs
 # (.github/workflows/presence.yml, edjobs::refresh_presence()). Mike chose this
 # 2026-12-05 (workspace claude-notes/2026-12-05_utah-presence-decision.md,
-# option A); other platforms' own-page links are a later, measured step.
+# option A). Since edjobs 0.171.0 a posting is keyed as its Posting_ID is (the
+# fetcher's own ID or own page too), which added Canyons, dsdjobs, ERPLinq,
+# Nimble, Teachers-Teachers, Paycom, BambooHR and Edlio. Tyler Munis needs a
+# browser and district-site pages hold many postings: not checked daily.
 on:
   schedule:
     # Two triggers a day, as MT/WY: GitHub starts scheduled runs late and drops
@@ -25,8 +28,8 @@ jobs:
   presence:
     permissions:
       contents: write
-    uses: bostickmike/edjobs/.github/workflows/presence.yml@v0.170.0
+    uses: bostickmike/edjobs/.github/workflows/presence.yml@v0.171.0
     with:
-      platforms: AppliTrack,SchoolSpring,RedRoverK12,TylerPortico
+      platforms: AppliTrack,SchoolSpring,RedRoverK12,TylerPortico,Canyons,DSDJobs,ERPLinq,Nimble,TeachersTeachers,Paycom,BambooHR,Edlio
       setup_files: state_config.R
       dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}

@@ -12,11 +12,13 @@ This dashboard reads public K-12 school district, public charter school, and pub
 ## Last seen on its board
 
 The K-12 Jobs table's "Last seen on its board" is the latest day the posting was found on its job board. A daily
-check reads every board on the hiring platforms that give each posting a lasting ID (AppliTrack, SchoolSpring, Red
-Rover and Tyler Portico; about half of Utah's K-12 postings) and keeps the days it saw each posting; the date is the
-later of that and the last update. Postings on other boards show the date of the last update (twice a week). The table
+check reads every board whose postings each have a lasting ID or a page of their own (AppliTrack, SchoolSpring, Red
+Rover, Tyler Portico, Canyons, dsdjobs, ERPLinq, Nimble, Teachers-Teachers, Paycom, BambooHR and Edlio: about 90% of
+Utah's K-12 postings) and keeps the days it saw each posting; the date is the later of that and the last update.
+Postings on district websites that list several jobs on one page, and on Park City's Tyler Munis board (read with a
+browser), show the date of the last update (twice a week). The table
 still lists a posting until the next update finds it gone: an earlier date than today's, on a board checked daily,
-means the posting has since come down from that board. The check began 2026-12-05.
+means the posting has since come down from that board. The check began 2026-12-05 (these platforms 2026-12-06).
 
 ## Coverage
 
