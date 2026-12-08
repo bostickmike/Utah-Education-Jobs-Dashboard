@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   weekly:
-    uses: bostickmike/edjobs/.github/workflows/weekly-run.yml@v0.174.0
+    uses: bostickmike/edjobs/.github/workflows/weekly-run.yml@v0.175.0
     with:
       app_dir: Ut_Ed_Jobs
       rmd: Ut_ED_Jobs.Rmd

@@ -266,6 +266,16 @@ test_that("Charter batch 5: CSS boards, widget 75 and the Eddy text board parse 
   expect_true(all(c("Special Education Paraeducator - Provo", "Bus Drivers") %in% fpa$Title))
   expect_true(all(fpa$Location == "Provo"))
 
+  # Its St. George page (edjobs 0.175.0 `More_Pages`): the same selectors, that page's town.
+  fpa_rule <- css_board_rule(rules, "Freedom Preparatory Academy")
+  expect_equal(edjobs:::css_board_more_pages(fpa_rule$More_Pages),
+               data.frame(url = "https://www.freedomprep.net/main/washington-county", place = "St. George"))
+  fpw <- css("css_board_freedomprep_washington_2026-12-08.html", "https://www.freedomprep.net/main/washington-county",
+             "St. George", "Freedom Preparatory Academy")
+  expect_equal(nrow(fpw), 4)
+  expect_true("Special Education Paraeducator - St. George" %in% fpw$Title)
+  expect_false(any(fpw$Title %in% fpa$Title))
+
   ccid <- css("css_board_ccid_2026-12-07.html", "https://www.ccidschool.org/employment", "Providence",
               "The Center for Creativity Innovation and Discovery")
   expect_equal(ccid$Title, "Special Education Aide / Support Staff")
