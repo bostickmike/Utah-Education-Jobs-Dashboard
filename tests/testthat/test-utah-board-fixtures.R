@@ -305,3 +305,33 @@ test_that("Charter batch 5: CSS boards, widget 75 and the Eddy text board parse 
   expect_true(all(c("Medical Assistant (MA)", "Certified Nurse Midwife- Full Time") %in% vwh$Title))
   expect_false(any(grepl("\\| ", vwh$Title)))
 })
+
+test_that("Charter batch 6: Pinnacle Canyon, Wallace Stegner, Uintah River, Utah International, Pacific Heritage parse their captures", {
+  pca <- parse_text_board(ut_fx_text("text_board_pinnacle_2026-12-08.html"), "https://www.pcaschool.com/joinourteam", "Price",
+                          text_board_rule(ut_text_board_rules(), "Pinnacle Canyon Academy"))
+  expect_equal(pca$Title, "PART-TIME JANITORIAL/SNOW REMOVAL")
+  expect_equal(pca$Location, "Price")
+
+  # Widget 167, found through its employer page's GetPageData (the widget scans can't name an empty widget).
+  expect_equal(nrow(parse_teachersteachers_jobs(ut_fx_text("teachersteachers_widget167_stegner_2026-12-08.json"))), 0)
+  expect_equal(nrow(parse_teachersteachers_jobs(ut_fx_text("teachersteachers_widget291_uintahriver_2026-12-08.json"))), 0)
+
+  rules <- ut_css_board_rules()
+  css <- function(file, url, place, source) parse_css_board(ut_fx_text(file), url, place, css_board_rule(rules, source))
+  uic <- "Utah International Charter School"
+  expect_equal(nrow(css("css_board_utahintl_empty_2026-12-08.html", "https://utahinternational.org/employees/",
+                        "Salt Lake City", uic)), 0)
+  # Archived copy (web.archive.org, 2026-05-19) from when the board listed openings, each linked to a Drive file.
+  uw <- css("css_board_utahintl_wayback_2026-05-19.html", "https://utahinternational.org/employees/", "Salt Lake City", uic)
+  expect_equal(uw$Title, c("Middle School PE/Health Teacher", "High School Physics Teacher"))
+  expect_true(all(startsWith(uw$Link, "https://drive.google.com/")))
+
+  pha <- "Pacific Heritage Academy"
+  expect_equal(nrow(css("css_board_phlearning_2026-12-08.html", "https://phlearning.org/employment/", "Salt Lake City", pha)),
+               0)   # only "Substitute Teacher" today, excluded
+  pw <- css("css_board_phlearning_wayback_2026-05-18.html", "https://phlearning.org/employment/", "Salt Lake City", pha)
+  expect_equal(pw$Title, "Cultural Specialist - Polynesian & Hispanic Heritage")
+  # A page without the board's marker is an error, not an empty board.
+  expect_error(css("text_board_pinnacle_2026-12-08.html", "https://phlearning.org/employment/", "Salt Lake City", pha),
+               "board's marker")
+})
