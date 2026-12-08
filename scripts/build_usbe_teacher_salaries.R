@@ -27,7 +27,9 @@ dist_keys <- lea_key[lea$`LEA Type` == "District"]
 unmatched <- setdiff(dist_keys, key(registry$District))
 if (length(unmatched)) stop("USBE districts not in the registry: ", paste(unmatched, collapse = "; "))
 if ("Sector" %in% names(registry)) {
-  missing_charters <- setdiff(key(registry$District[registry$Sector == "Charter"]), lea_key)
+  # Charters the 2024-25 workbook leaves out (checked 2026-12-07): no USBE figure, so no teacher-pay fallback.
+  not_in_usbe <- key(c("Mana Academy Charter School"))
+  missing_charters <- setdiff(setdiff(key(registry$District[registry$Sector == "Charter"]), lea_key), not_in_usbe)
   if (length(missing_charters)) stop("Registry charters not in USBE table: ", paste(missing_charters, collapse = "; "))
 }
 

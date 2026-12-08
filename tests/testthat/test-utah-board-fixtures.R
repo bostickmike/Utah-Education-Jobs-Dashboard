@@ -255,3 +255,43 @@ test_that("CSSBoard: Batch 4 charter fixtures parse cleanly (live openings and e
   expect_true("Special Education Teacher – K-8" %in% ww$Title)
   expect_true(all(ww$Location == "Holladay"))
 })
+
+test_that("Charter batch 5: CSS boards, widget 75 and the Eddy text board parse their 2026-12-07 captures", {
+  rules <- ut_css_board_rules()
+  css <- function(file, url, place, source) parse_css_board(ut_fx_text(file), url, place, css_board_rule(rules, source))
+
+  fpa <- css("css_board_freedomprep_2026-12-07.html", "https://www.freedomprep.net/main/utah-county", "Provo",
+             "Freedom Preparatory Academy")
+  expect_equal(nrow(fpa), 6)
+  expect_true(all(c("Special Education Paraeducator - Provo", "Bus Drivers") %in% fpa$Title))
+  expect_true(all(fpa$Location == "Provo"))
+
+  ccid <- css("css_board_ccid_2026-12-07.html", "https://www.ccidschool.org/employment", "Providence",
+              "The Center for Creativity Innovation and Discovery")
+  expect_equal(ccid$Title, "Special Education Aide / Support Staff")
+
+  rock <- css("css_board_rockwell_2026-12-07.html", "https://www.rockwellcharter.org/careers", "Eagle Mountain",
+              "Rockwell Charter High School")
+  expect_setequal(rock$Title, c("Full-Time Nutrition Manager", "Part-Time Chemistry, Environmental Science Teacher"))
+
+  # The page keeps a hidden "No open positions at this time" heading next to the live one.
+  aea <- css("css_board_athenian_2026-12-07.html", "https://athenianschools.com/jobs/", "American Fork",
+             "Athenian eAcademy")
+  expect_equal(aea$Title, "Teacher")
+
+  mana <- css("css_board_mana_2026-12-07.html", "https://www.themanaacademy.org/jobs", "West Valley City",
+              "Mana Academy Charter School")
+  expect_equal(mana$Title, "Paraprofessional Educator")
+
+  expect_equal(nrow(parse_teachersteachers_jobs(ut_fx_text("teachersteachers_widget75_scholar_2026-12-07.json"))), 0)
+
+  # Merit Prep's Eddy board was empty on 12-07; another Eddy board's capture shows the listing layout it will read.
+  merit <- text_board_rule(ut_text_board_rules(), "Merit College Preparatory Academy")
+  eddy <- function(file) parse_text_board_lines(readLines(ut_fx(file), warn = FALSE, encoding = "UTF-8"),
+                                                "https://app.eddy.com/careers/meritacademy.org", "Springville", merit)
+  expect_equal(nrow(eddy("text_board_eddy_merit_empty_2026-12-07.txt")), 0)
+  vwh <- eddy("text_board_eddy_valleywomenshealth_2026-12-07.txt")
+  expect_equal(nrow(vwh), 11)
+  expect_true(all(c("Medical Assistant (MA)", "Certified Nurse Midwife- Full Time") %in% vwh$Title))
+  expect_false(any(grepl("\\| ", vwh$Title)))
+})

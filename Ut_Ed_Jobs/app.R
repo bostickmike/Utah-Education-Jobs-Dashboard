@@ -264,15 +264,15 @@ charter_map_count <- if ("Sector" %in% names(mapdata2_k12)) {
 } else 0L
 charter_map_note <- if (charter_map_count > 0) {
   paste0("Charter schools: ", charter_map_count,
-         " readable public charter LEAs are included (from Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, and Google Docs); other charter LEAs may be added in a future update.")
+         " readable public charter LEAs are included (from Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, Google Docs, and an Eddy careers page); other charter LEAs may be added in a future update.")
 } else {
-  "Charter schools: readable public charter LEAs (60 configured; ~62.5% of Utah charter students) appear on the map once the next weekly update runs; other charter LEAs may be added in a future update."
+  "Charter schools: readable public charter LEAs (67 configured; ~68.5% of Utah charter students) appear on the map once the next weekly update runs; other charter LEAs may be added in a future update."
 }
 charter_directory_note <- if (charter_map_count > 0) {
   paste0("Includes ", charter_map_count,
-         " public charter LEAs with machine-readable job boards (Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, and Google Docs); other charter LEAs will be considered in a future update.")
+         " public charter LEAs with machine-readable job boards (Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, Google Docs, and an Eddy careers page); other charter LEAs will be considered in a future update.")
 } else {
-  "Includes 60 configured public charter LEAs with machine-readable job boards (Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, and Google Docs; ~62.5% of Utah charter students) once the next weekly update runs; other charter LEAs will be considered in a future update."
+  "Includes 67 configured public charter LEAs with machine-readable job boards (Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, Google Docs, and an Eddy careers page; ~68.5% of Utah charter students) once the next weekly update runs; other charter LEAs will be considered in a future update."
 }
 data_sources_footer <- sources_footer(
   "each employer's own job board (every posting links to it).",

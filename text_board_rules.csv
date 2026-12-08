@@ -5,3 +5,4 @@
 "Morgan School District","^I want to Sub$","^All job postings are open until filled","","","^No Current Openings$|^All photos courtesy",";\s*(up to )?\d+ hrs/wk.*$","","120"
 "Box Elder School District","^(See Job Listings Below|Current Job Openings)","^Find Us$","","","^\(Internal\)","\s*-+\s*(For 26/27 School Year\s*-+\s*)?Open Until .*$","","120"
 "Utah Schools for the Deaf and the Blind","^Create an alert$","","",", UT, United States$|Locations Available$","","","","120"
+"Merit College Preparatory Academy","^Open Positions$","^(Locations|Powered by)$","","^.+, [A-Z]{2} \| ","^Sorry!","","","120"

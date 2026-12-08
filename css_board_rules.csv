@@ -18,3 +18,8 @@
 "Vanguard Academy","",".entry-content ul li","","",".entry-content","","","","120","",""
 "Voyage Academy","",".ss-component-column ul li","","",".ss-component-column","","","","120","",""
 "Wasatch Waldorf Charter School","",".content-area h2.vw-h-style-1","","",".content-area","^202[0-9]","","","120","",""
+"Freedom Preparatory Academy","","div.accordion div.card h4.vw-ques-warap","","",".content-area","","","","120","",""
+"The Center for Creativity Innovation and Discovery","","div.accordion .card-header p.vw-p-lg","","",".content-area","","","","120","",""
+"Rockwell Charter High School","",".content-area h2.vw-h-style-1","","",".content-area","","","","120","",""
+"Athenian eAcademy","","h2.elementor-heading-title","","","h2.elementor-heading-title","^No open positions","","","120","",""
+"Mana Academy Charter School","","p.font_8","","","","","^Position:","^Position:\s*","120","",""
