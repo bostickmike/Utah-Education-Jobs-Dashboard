@@ -335,3 +335,8 @@ test_that("Charter batch 6: Pinnacle Canyon, Wallace Stegner, Uintah River, Utah
   expect_error(css("text_board_pinnacle_2026-12-08.html", "https://phlearning.org/employment/", "Salt Lake City", pha),
                "board's marker")
 })
+
+test_that("Charter batch 7: Soldier Hollow's widget parses its capture", {
+  # Widget 1247 (employer 6624, "Soldier Hollow Charter School, Heber, UT"); its K12JobSpot listing is marked "(TT)".
+  expect_equal(nrow(parse_teachersteachers_jobs(ut_fx_text("teachersteachers_widget1247_soldierhollow_2026-12-08.json"))), 0)
+})
