@@ -1,9 +1,9 @@
 test_that("Utah K-12, HE, places, OEWS, and IPEDS unitid tables are well formed and aligned", {
   k12 <- read_k12_registry()
-  expect_equal(nrow(k12), 116)
+  expect_equal(nrow(k12), 117)
   expect_true("Sector" %in% names(k12))
   expect_equal(sum(k12$Sector == "District"), 42)
-  expect_equal(sum(k12$Sector == "Charter"), 74)
+  expect_equal(sum(k12$Sector == "Charter"), 75)
   expect_true(all(grepl("^49\\d{5}$", k12$NCES_LEAID)))
   expect_equal(anyDuplicated(k12$District), 0)
   expect_equal(anyDuplicated(k12$NCES_LEAID), 0)
