@@ -70,6 +70,12 @@ ut_saipe_gaps <- local({
     if ("Sector" %in% names(reg)) reg$District[reg$Sector == "Charter"])
 })
 
+UT_K12_SPECS <- scraper_specs(
+  TextBoard = text_board_spec(function() ut_text_board_rules(), ut_text_board_url, "City", "District"),
+  TextBoardChrome = text_board_spec(function() ut_text_board_rules(), ut_text_board_url, "City", "District", session = TRUE),
+  CSSBoard = css_board_spec(function() ut_css_board_rules(), "Job_Link", "City", "District")
+)
+
 set_state_config(state_config(
   state = "Utah",
   fips = "49",
@@ -100,14 +106,9 @@ set_state_config(state_config(
       min_ok = c(30000, 30000), max_ok = c(150000, 150000)),
     yoy = data.frame(file = "salarymap.csv", current = "Faculty_Avg_Salary", prior = "Faculty_Avg_Salary_Y1Ago")),
   scraper_sources = list(
-    scraper_registry(read_k12_registry, "District", "k12_district_registry.csv",
-                     specs = scraper_specs(
-                       TextBoard = text_board_spec(function() ut_text_board_rules(), ut_text_board_url, "City",
-                                                   "District"),
-                       TextBoardChrome = text_board_spec(function() ut_text_board_rules(), ut_text_board_url, "City",
-                                                         "District", session = TRUE),
-                       CSSBoard = css_board_spec(function() ut_css_board_rules(), "Job_Link", "City", "District")
-                     )),
+    scraper_registry(read_k12_registry, "District", "k12_district_registry.csv", specs = UT_K12_SPECS),
+    # A district's second board (edjobs 0.176.0): Wasatch SD's teaching jobs on Teachers-Teachers.
+    k12_extra_boards_source(UT_K12_SPECS),
     scraper_registry(read_he_registry, "Institution", "he_institution_registry.csv", specs = scraper_specs())
   )
 ))

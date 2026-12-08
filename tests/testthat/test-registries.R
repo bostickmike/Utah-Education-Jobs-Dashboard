@@ -28,3 +28,19 @@ test_that("Utah K-12, HE, places, OEWS, and IPEDS unitid tables are well formed 
 
   expect_equal(oews_state_areas("UT")$code[1], "4900000")
 })
+
+test_that("extra boards (edjobs 0.176.0): Wasatch's Teachers-Teachers board, read under its own name", {
+  extra <- read_k12_extra_boards()
+  expect_equal(extra$Board, "Wasatch School District (Teachers-Teachers)")
+  expect_equal(extra$District, "Wasatch School District")
+  expect_equal(extra$Posting_Source, extra$Board)
+  expect_true(all(extra$Platform %in% unlist(UT_K12_CONFIG$platforms)))   # scrape_k12() reads it
+  call <- resolve_scraper_call("Wasatch School District (Teachers-Teachers)")
+  expect_equal(call$fn, "fetch_teachersteachers_postings")
+  expect_equal(call$args[[1]], "94")
+  # Its 2026-12-08 capture: two teaching jobs, which the district's own (ERPLinq, classified) board doesn't list.
+  jobs <- parse_teachersteachers_jobs(paste(readLines(test_path("fixtures", "teachersteachers_widget94_wasatch_2026-12-08.json"),
+                                                      warn = FALSE), collapse = "\n"))
+  expect_equal(sort(jobs$Title), c("Teacher - 5th Grade @ WLA, open until closed",
+                                   "Teacher - English Dual Immersion Grade 1 @ JRS, open until filled"))
+})
