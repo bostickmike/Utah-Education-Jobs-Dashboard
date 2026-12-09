@@ -146,3 +146,8 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   push to main; to ship an app change sooner, move `deploy` up to main by hand. `deploy` created at main's tip
   2026-12-06. Takes effect when Connect Cloud's Source -> Branch is set to `deploy` (Mike's step). Suite 211 passed,
   0 failed (3 skipped). No pipeline or app change.
+- [x] A scheduled update belongs to its own weekday (Mike chose A, 2026-12-09): pin edjobs 0.178.0 (#47;
+  bostickmike/edjobs#184). The guard skips a scheduled run that GitHub started on a later Mountain day than its cron
+  was due (GitHub delays reached ~26 h: Utah's Wed 2026-12-02 run started Thu 02:03 MST and wrote a Thursday update).
+  Two backup crons on the run days, 13:17 and 19:17 UTC (06:17 / 12:17 MST); the same-day guard skips them once the
+  day's update is on main. Manifest pinned by hand (edjobs entry only). edjobs suite 4,248 passed, 0 failed.
