@@ -50,8 +50,11 @@ UT_K12_CONFIG <- k12_config(
 )
 
 UT_HE_CONFIG <- he_config(
+  # Private colleges from 2026-12-09 (Mike: every degree-granting college with a campus in Utah, nonprofit or
+  # for-profit, except online-only schools): Workday, ADP, JazzHR, SmartRecruiters and Paylocity (edjobs 0.182.0).
   platforms = list(peopleadmin = "PeopleAdmin", neogov = "Neogov", icims = "iCIMS", applicantpro = "ApplicantPro",
-                   ukgready = "UKGReady"),
+                   ukgready = "UKGReady", workday = "Workday", adp = "AdpWorkforceNow", jazzhr = "JazzHR",
+                   smartrecruiters = "SmartRecruiters", paylocity = "Paylocity"),
   places = normalizePath(if (file.exists("places.csv")) "places.csv" else here::here("places.csv"))
 )
 

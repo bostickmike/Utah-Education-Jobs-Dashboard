@@ -14,7 +14,13 @@ test_that("Utah K-12, HE, places, OEWS, and IPEDS unitid tables are well formed 
   expect_true(all(grepl("^\\d+$", rr$Platform_Key)))   # the numeric org id the API takes, not the slug
 
   he <- read_he_registry()
-  expect_equal(nrow(he), 16)
+  # 16 public + 10 private colleges (2026-12-09, Mike: every degree-granting college with a Utah campus but online-only).
+  expect_equal(nrow(he), 26)
+  # A board listing several states' or campuses' jobs keeps this row's (edjobs 0.182.0 Location_Pattern).
+  shared <- he[he$Platform == "SmartRecruiters", ]
+  expect_equal(sort(shared$Location_Pattern), c("^Layton, UT$", "^Murray, UT$", "^Provo, UT$"))
+  expect_true(all(nzchar(he$Location_Pattern[he$Platform == "Paylocity" | he$Institution ==
+                                               "Arizona College of Nursing-Salt Lake City"])))
   expect_equal(anyDuplicated(he$Institution), 0)
   expect_true(all(he$Platform %in% c(unlist(UT_HE_CONFIG$platforms), "NotRead")))
 
@@ -23,7 +29,8 @@ test_that("Utah K-12, HE, places, OEWS, and IPEDS unitid tables are well formed 
   expect_true(all(paste(he$Town, he$County) %in% paste(places$Town, places$County)))
 
   unitids <- utils::read.csv(here::here("he_ipeds_unitids.csv"), stringsAsFactors = FALSE)
-  expect_setequal(unitids$Name, he$Institution)
+  # Noorda College of Osteopathic Medicine (opened 2021) is not in IPEDS yet: no IPEDS context columns.
+  expect_setequal(unitids$Name, setdiff(he$Institution, "Noorda College of Osteopathic Medicine"))
   expect_equal(anyDuplicated(unitids$unitid), 0)
 
   expect_equal(oews_state_areas("UT")$code[1], "4900000")

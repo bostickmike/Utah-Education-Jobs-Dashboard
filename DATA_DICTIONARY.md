@@ -6,7 +6,7 @@
 - `he_institution_registry.csv`: `Institution`, `County`, `Latitude`, `Longitude`, `Platform`, `Feed_URL`, `Job_Link`, `Town`.
 - `css_board_rules.csv` / `text_board_rules.csv`: Declarative CSS-selector and text-line extraction rules keyed by registry `District`.
 - `places.csv`: Utah Census 2024 Gazetteer places (`Town`, `County`, `Latitude`, `Longitude`, `Census_Place`, `GEOID`).
-- `he_ipeds_unitids.csv`: IPEDS `unitid` and `Name` for Utah's 16 public colleges and universities.
+- `he_ipeds_unitids.csv`: IPEDS `unitid` and `Name` for the registry's colleges and universities (all but Noorda College of Osteopathic Medicine, not yet in IPEDS).
 - `usbe_teacher_salaries.csv`: `District` (registry name), `Teacher_Avg_Salary` (USBE mean teacher salary, educators employed at least half time), `Salary_Year` (`2024-25`), `Salary_Source`. Built by `scripts/build_usbe_teacher_salaries.R` from `reference/usbe/2025AverageAdministratorTeacherSalaries.xlsx` (covering 104 of 104 registry K-12 LEAs; USDB appears under USBE Charter LEAs).
 - `oews_areas.csv`: Utah BLS OEWS area definitions (`state_fips`, `state_abbr`, `area_code`, `area_name`, `area_type`, `county`).
 - `run_expectations.csv`: Automated weekly pipeline invariants (`posting_ids_unique`, `every_posting_identified`, `pay_has_unit`, `he_pay_has_unit`).
