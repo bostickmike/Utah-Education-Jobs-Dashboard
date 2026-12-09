@@ -151,3 +151,9 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   was due (GitHub delays reached ~26 h: Utah's Wed 2026-12-02 run started Thu 02:03 MST and wrote a Thursday update).
   Two backup crons on the run days, 13:17 and 19:17 UTC (06:17 / 12:17 MST); the same-day guard skips them once the
   day's update is on main. Manifest pinned by hand (edjobs entry only). edjobs suite 4,248 passed, 0 failed.
+- [x] Maintenance scripts in edjobs 0.179.0 (2026-12-09; bostickmike/edjobs#185; workspace `claude-notes/2026-12-09_common-code-scan/README.md`): pin 0.178.0 -> 0.179.0.
+  `scripts/reclassify_committed_data.R` calls edjobs `reclassify_committed_data()` (this repo's design, now shared);
+  `rebuild_history_from_archive.R`'s command line is edjobs `rebuild_history_main()`; new `scripts/classifier_archive_diff.R`
+  and `probe_district.R` (the short scripts MT and WY have). `ut_css_board_rules()` / `ut_text_board_rules()` gone
+  (edjobs readers default to the CSVs; live: Emery 6, Murray 19 postings). Reclassify: guard reproduces all 11 files
+  under 0.176.0, nothing to write. Suite 245 passed, 0 failed (3 skipped).
