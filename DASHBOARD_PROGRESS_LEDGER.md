@@ -167,3 +167,26 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   objects on the committed data; the app boots headless with no output errors. `rebuild_history_from_archive.R` marks
   the latest run's unchanged boards as the weekly run does (all 11 files reproduced). Manifest: edjobs entry + app.R
   checksum. Suite 246 passed, 0 failed (3 skipped).
+- [x] Private colleges (2026-12-09, edjobs 0.182.0, bostickmike/edjobs#188; Mike: every degree-granting college with a
+  Utah campus, nonprofit or for-profit, except online-only schools; measured in
+  `claude-notes/2026-12-09_private-colleges/DECISION_private-colleges.md`): 10 rows, 16 -> 26 colleges. Brigham Young
+  University (`Workday`, staff and faculty sites), Ensign College (`Workday`), Westminster University and Rocky Mountain
+  University of Health Professions (`AdpWorkforceNow`), Noorda College of Osteopathic Medicine (`JazzHR`), Eagle Gate
+  College-Layton, Eagle Gate College-Murray and Provo College (`SmartRecruiters`, Unitek Learning's one board for six
+  states, each row kept to its town by `Location_Pattern`), Joyce University of Nursing and Health Sciences
+  (`Paylocity`, its Draper jobs), Arizona College of Nursing-Salt Lake City (`iCIMS`, its Murray job). IPEDS unitids for
+  all but Noorda (not in IPEDS). Live on 12-09 through each row's spec: Ensign 13, Westminster 7, Rocky Mountain 15,
+  Noorda 4, Layton 5, Murray 14, Provo College 6, Joyce 8, Arizona College 1. BYU's lists gave 48 + 11 that morning;
+  its Workday tenant then refused this Mac (HTTP 429) for over an hour after a burst of job-record requests, so BYU
+  was not re-read here. The reader now stops record requests at the first 429 and keeps the list. Not read: WGU and
+  Nightingale (online), Neumont (application form only), Fortis SLC (no board found), Midwives College (no jobs
+  page). Run expectations from 12-12. METHODS, CLAUDE.md, DATA_DICTIONARY and the app's IPEDS description updated.
+  Manifest: edjobs entry + app.R checksum. The first rehearsal (0.182.0) failed the data-quality sweep on two of the
+  new colleges' context figures. (1) Eagle Gate College-Murray's Pell share was 1.44: FSA counts recipients under the
+  main campus's OPEID (021785-00, with Layton's -01). edjobs 0.182.1 (#189) leaves a share over 1 blank and names the
+  college. (2) Ensign College's 5-year enrollment change was +223%, which is real: IPEDS fall enrollment 1,829 (2020),
+  2,663 (2021), 4,058 (2022). The sweep's `max_enrollment_change` goes 1.5 -> 2.5. Pin 0.181.0 -> 0.182.1.
+  Second rehearsal (0.182.1): every step passed; the 10 colleges gave 132 postings (BYU 59, Ensign 13, Westminster 7,
+  Rocky Mountain 15, Noorda 4, Layton 5, Murray 14, Provo College 6, Joyce 8, Arizona College 1) of 1,671 college
+  rows. Workday still refused this Mac's job-record requests (BYU from job 2, Ensign from job 10), so 10 BYU and 4
+  Ensign jobs had no posted date. `private_byu_dates` allows up to 20. Suite 248 passed, 0 failed (3 skipped).

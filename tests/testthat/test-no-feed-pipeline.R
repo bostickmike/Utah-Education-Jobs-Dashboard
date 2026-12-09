@@ -151,8 +151,10 @@ test_that("Utah no-feed (feed = NULL) pipeline and weekly checks run end to end"
                                                             run_date = as.Date("2026-11-09"),
                                                             out_csv = file.path(out, "run_exp.csv"),
                                                             report_path = report))
-  expect_equal(nrow(exp_res), 4)
-  expect_true(all(exp_res$Status == "pass"))
+  # The four rows due on 2026-11-09 pass; rows due later (the private colleges', from 2026-12-12) are not yet due.
+  due <- exp_res[exp_res$Status != "not_yet", ]
+  expect_equal(nrow(due), 4)
+  expect_true(all(due$Status == "pass"))
   expect_true(any(grepl("Run expectations", exp_out)))
 
   withr::local_envvar(CENSUS_API_KEY = "")

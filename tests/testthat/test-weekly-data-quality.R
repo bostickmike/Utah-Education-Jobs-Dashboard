@@ -6,7 +6,9 @@ UT_DQ_SPEC <- data_quality_spec(
   max_k12_fte = 6000,
   max_k12_enrollment = 100000,
   max_county_population = 1500000,
-  max_enrollment_change = 1.5,
+  # Ensign College (added 2026-12-09) more than tripled: IPEDS fall enrollment 1,829 (2020), 2,663 (2021), 4,058
+  # (2022), +223% over five years in the rehearsal. 2.5 still catches a misread (a lost digit is +900%).
+  max_enrollment_change = 2.5,
   # Utah's college titles were classified in edjobs 0.151.0 (Other 13.4% -> 1.2% of committed hedata), so the
   # ceiling is back to the 0.08 default.
   other_ceiling_he = 0.08,

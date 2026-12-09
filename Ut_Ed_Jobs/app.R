@@ -342,7 +342,7 @@ ui <- dashboard_page(
                           description = "Read from each district's and college's own job board."),
       data_provenance_row("ccd_staffing", layer = "Staffing Headcounts & FTE"),
       data_provenance_row("ipeds_pay",
-                          description = "Average salaries of full-time instructional staff on 9- to 12-month contracts (all ranks and full professor rank) for Utah's public colleges and universities."),
+                          description = "Average salaries of full-time instructional staff on 9- to 12-month contracts (all ranks and full professor rank) for Utah's colleges and universities."),
       data_provenance_row("county"),
       data_provenance_row("student_need")
     ),
