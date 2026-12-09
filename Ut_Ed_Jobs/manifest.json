@@ -207,8 +207,8 @@
       }
     },
     "S7": {
-      "Source": "CRAN",
-      "Repository": "https://cran.rstudio.com",
+      "Source": "RSPM",
+      "Repository": "https://packagemanager.posit.co/cran/latest",
       "description": {
         "Package": "S7",
         "Title": "An Object Oriented System Meant to Become a Successor to S3 and\nS4",
@@ -233,9 +233,9 @@
         "Packaged": "2026-12-04 19:49:01 UTC; hadleywickham",
         "Author": "Object-Oriented Programming Working Group [cph],\n  Davis Vaughan [aut],\n  Jim Hester [aut] (ORCID: <https://orcid.org/0000-0002-2739-7082>),\n  Tomasz Kalinowski [aut],\n  Will Landau [aut],\n  Michael Lawrence [aut],\n  Martin Maechler [aut] (ORCID: <https://orcid.org/0000-0002-8685-9910>),\n  Luke Tierney [aut],\n  Hadley Wickham [aut, cre] (ORCID:\n    <https://orcid.org/0000-0003-4757-117X>)",
         "Maintainer": "Hadley Wickham <hadley@posit.co>",
-        "Repository": "CRAN",
+        "Repository": "RSPM",
         "Date/Publication": "2026-12-04 23:10:13 UTC",
-        "Built": "R 4.6.2; x86_64-pc-linux-gnu; 2026-12-05 16:23:59 UTC; unix"
+        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-12-05 03:32:54 UTC; unix"
       }
     },
     "askpass": {
@@ -1014,7 +1014,7 @@
         "Depends": "R (>= 4.5.0)",
         "Encoding": "UTF-8",
         "Roxygen": "list(markdown = TRUE)",
-        "Imports": "datasets, dplyr, htmltools, httr2, jsonlite, lubridate,\nmagrittr, readxl, rvest, scales, stringr, stats, survival,\ntidyr, utils, xml2",
+        "Imports": "datasets, dplyr, htmltools, httr2, jsonlite, lubridate,\nmagrittr, readxl, rvest, scales, stringr, stats, survival,\ntidyr, tools, utils, xml2",
         "Suggests": "bslib, chromote, codetools, curl, DT, ggplot2, grid, knitr,\nleaflet, plotly, rmarkdown, shiny, shinycssloaders,\nshinyWidgets, testthat (>= 3.0.0), withr, writexl, yaml",
         "VignetteBuilder": "knitr",
         "Config/testthat/edition": "3",
@@ -1034,10 +1034,10 @@
         "GithubRef": "v0.178.0",
         "GithubSHA1": "2a3ceae278ac1da62bcd691e5f8b1f04339fccca",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-09 06:16:23 UTC; mikebostick",
+        "Packaged": "2026-12-09 07:04:48 UTC; runner",
         "Author": "Mike Bostick [aut, cre]",
         "Maintainer": "Mike Bostick <michael.bostick@montana.edu>",
-        "Built": "R 4.6.2; ; 2026-12-09 06:16:24 UTC; unix"
+        "Built": "R 4.6.2; ; 2026-12-09 07:04:50 UTC; unix"
       }
     },
     "evaluate": {
@@ -2148,7 +2148,7 @@
         "Package": "openssl",
         "Type": "Package",
         "Title": "Toolkit for Encryption, Signatures and Certificates Based on\nOpenSSL",
-        "Version": "2.6.0",
+        "Version": "3.0.0",
         "Authors@R": "c(person(\"Jeroen\", \"Ooms\", role = c(\"aut\", \"cre\"), email = \"jeroenooms@gmail.com\",\n    comment = c(ORCID = \"0000-0002-4035-0289\")),\n    person(\"Oliver\", \"Keyes\", role = \"ctb\"))",
         "Description": "Bindings to OpenSSL libssl and libcrypto, plus custom SSH key parsers.\n    Supports RSA, DSA and EC curves P-256, P-384, P-521, and curve25519. Cryptographic\n    signatures can either be created and verified manually or via x509 certificates. \n    AES can be used in cbc, ctr or gcm mode for symmetric encryption; RSA for asymmetric\n    (public key) encryption or EC for Diffie Hellman. High-level envelope functions \n    combine RSA and AES for encrypting arbitrary sized data. Other utilities include key\n    generators, hash functions (md5, sha1, sha256, etc), base64 encoder, a secure random\n    number generator, and 'bignum' math methods for manually performing crypto \n    calculations on large multibyte integers.",
         "License": "MIT + file LICENSE",
@@ -2161,12 +2161,12 @@
         "Encoding": "UTF-8",
         "Config/roxygen2/version": "8.0.0",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-11-16 17:49:35 UTC; jeroen",
+        "Packaged": "2026-12-07 03:02:49 UTC; jeroen",
         "Author": "Jeroen Ooms [aut, cre] (ORCID: <https://orcid.org/0000-0002-4035-0289>),\n  Oliver Keyes [ctb]",
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "RSPM",
-        "Date/Publication": "2026-11-17 07:50:17 UTC",
-        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-11-18 04:34:53 UTC; unix"
+        "Date/Publication": "2026-12-07 05:00:03 UTC",
+        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-12-08 03:29:41 UTC; unix"
       }
     },
     "otel": {
@@ -3948,52 +3948,52 @@
   },
   "files": {
     "allnow_he.csv": {
-      "checksum": "88873aee8c5c4dfc506741573494cee0"
+      "checksum": "8c0935021f5a604c774c2a27ed1a776b"
     },
     "allnow.csv": {
-      "checksum": "d71f31ccf4db3438796555865dbb6fe8"
+      "checksum": "fa2007c77a7efc81c984aed766cc70b8"
     },
     "allsum_he.csv": {
-      "checksum": "d07086b369f5db223365e40dc351c441"
+      "checksum": "76ef4ef2177dab4d81b3dc7f3938216a"
     },
     "allsum.csv": {
-      "checksum": "8ec4737ae2f84962b03984b2fd389b2b"
+      "checksum": "316801c730c77d1f739924279ba593a8"
     },
     "app.R": {
       "checksum": "c1a00001e7b8b5f6397220a20a10f91b"
     },
     "combinedclean.csv": {
-      "checksum": "a2f0a32e32b99a7d42769eaa35d3e4c1"
+      "checksum": "668a3cd15c025d461aaf081dea881563"
     },
     "district_towns.csv": {
       "checksum": "672902e838f135bf41a83ddb0062ff88"
     },
     "facultydata.csv": {
-      "checksum": "983d4698d6a2b229b43be4d6e3f481b6"
+      "checksum": "c1aaeefd4de611156cf1ebb1dcad9a3c"
     },
     "he_institution_weekly_totals.csv": {
-      "checksum": "a131ea806216138601c3bf55d8b63fed"
+      "checksum": "c8361dd4388f79d6ad32b20b607f377c"
     },
     "he_jobtype_weekly_totals.csv": {
-      "checksum": "a2494ce75cb02c173323c68408f15ff3"
+      "checksum": "cf2e0929168064e55f2f3d646749352d"
     },
     "he_recent_postings.csv": {
-      "checksum": "ac8ac812581e931fa1aff9347b689e96"
+      "checksum": "3a835fb875b1c5c68edd88bdae05ed11"
     },
     "hedata.xlsx": {
-      "checksum": "d2fc4f7e8f32249b808dd5fbb92c55d8"
+      "checksum": "f9549db61c03fc98270fb14111b85e4d"
     },
     "k12_district_weekly_totals.csv": {
-      "checksum": "01a436fd2bcd7fa994ba1b1d425f51cf"
+      "checksum": "3095de52a64fdf5aaa45a3b7d367d90f"
     },
     "k12_jobtype_weekly_totals.csv": {
-      "checksum": "2b052d28028629cce60cf2fe8b66fe1f"
+      "checksum": "4b22e017996179e2b5f95393dcddd055"
     },
     "k12_recent_postings.csv": {
-      "checksum": "94fc0324031b6e318d3d5142be5d481d"
+      "checksum": "3cf0044550e176417f5151f8a801c63e"
     },
     "k12jobanalysis.csv": {
-      "checksum": "cab21a51e66f448a097d704a54931862"
+      "checksum": "312eb88fa37fd987f8786bfac3f7a1fa"
     },
     "oews_role_wages.csv": {
       "checksum": "9b5af53133d420a2563d06cc3d85a1ec"
@@ -4005,10 +4005,10 @@
       "checksum": "aab0b9253dff07291d956659353c5793"
     },
     "salarymap2.csv": {
-      "checksum": "113d12b6ad5e5722c1f588aaa78a3683"
+      "checksum": "a225dc9550fd012980129d27938a449c"
     },
     "source_retrieved_dates.csv": {
-      "checksum": "4ad72a75f3e94cbdfb9d7324e692849f"
+      "checksum": "d11136f6288fca9f2c4127e6b03beb3f"
     }
   },
   "users": null
