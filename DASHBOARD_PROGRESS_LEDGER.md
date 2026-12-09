@@ -161,3 +161,9 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   reusable `pr-tests.yml`; `.github/actions/setup-r-env` removed (edjobs holds it; the weekly run still uses this
   repo's `apt-mirror-fallback`). `presence.yml` calls edjobs at the pin (was v0.172.0; same file). New test: every
   edjobs reference in `.github/` is at the pin (`stale_edjobs_refs()`). Suite 246 passed, 0 failed (3 skipped).
+- [x] App K-12 data loading from edjobs 0.181.0 (2026-12-09; bostickmike/edjobs#187): pin 0.180.0 -> 0.181.0. app.R builds the
+  Jobs tab's K-12 rows with edjobs `k12_postings_table(link_key = "posting_id")` and takes `k12sum` from
+  `k12_history_tables()` (41 lines out). Checked: app.R's top through the K-12 data, old and new, gives 37 identical
+  objects on the committed data; the app boots headless with no output errors. `rebuild_history_from_archive.R` marks
+  the latest run's unchanged boards as the weekly run does (all 11 files reproduced). Manifest: edjobs entry + app.R
+  checksum. Suite 246 passed, 0 failed (3 skipped).
