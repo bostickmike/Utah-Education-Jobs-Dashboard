@@ -50,37 +50,14 @@ PAY_BANDS <- list(
 # Load K-12 data
 #--------------------------------------------------
 combineddata <- read.csv(data_file("combinedclean.csv"), fileEncoding = "UTF-8")
-for (col in c("Pay_Min", "Pay_Max", "Pay_Unit", "Pay_Text",
-              "Est_Pay", "Est_Pay_Unit", "Est_Occupation", "Est_Area", "Est_Year", "Role_Hint", "Board_Unchanged_Since")) {
-  if (!col %in% names(combineddata)) combineddata[[col]] <- NA
-}
 oews_year <- na.omit(combineddata$Est_Year)[1]
 # Utah's line about "Last seen on its board" (edjobs's LAST_SEEN_NOTE names a statewide feed; Utah has none).
 LAST_SEEN_NOTE_UT <- paste(
   "Last seen on its board is the latest day the posting was found on its job board. Most boards are checked every",
   "day; district websites that list several jobs on one page, and Park City's board, at each update (twice a week).")
-combineddata <- combineddata %>%
-  validate_and_pad_schema(c("District", "title", "position", "location", "date_posted", "url", "Posting_ID"), "combinedclean.csv",
-                          on_missing = note_load_issue) %>%
-  mutate(`Posted Pay` = format_posted_pay(Pay_Min, Pay_Max, Pay_Unit),
-         `Typical pay (BLS est.)` = format_bls_estimate(Est_Pay, Est_Pay_Unit, Est_Occupation, Est_Area, !is.na(Pay_Min)),
-         .Not_Marked = is.na(classify_work_schedule(title, k12_position = position, role_hint = Role_Hint)),
-         # "Last seen on its board" (edjobs 0.168.0; Utah's daily presence check since 2026-12-05): the check's key for
-         # the row (its stable Posting_ID, edjobs 0.171.0) and the run date.
-         .Link_Key = posting_presence_key(Posting_ID, Posting_Identity_Method), .Run_Date = Archive_Date) %>%
-  select(District, title, position, location, `Posted Pay`, `Typical pay (BLS est.)`, date_posted, url,
-         Posting_ID, Pay_Min, Pay_Max, Pay_Unit, Est_Pay, Est_Pay_Unit, .Not_Marked, .Link_Key, .Run_Date,
-         Board_Unchanged_Since) %>%
-  mutate(District = str_squish(as.character(District)),
-         date_posted = format_posted_or_listed_date(date_posted),
-         date_posted = fill_first_seen(date_posted, District, title, url, "K-12", lookup = first_seen_table),
-         # An undated posting on a board whose postings haven't changed in 8+ weeks (edjobs 0.170.0; Mike 12-05).
-         date_posted = note_board_unchanged(date_posted, Board_Unchanged_Since)) %>%
-  select(-Board_Unchanged_Since) %>%
-  arrange(District, title) %>%
-  mutate(url = paste0('<a href="', url, '" target="_blank">', url, '</a>')) %>%
-  rename(Title = title, Position = position, Location = location,
-         `Posted / listed` = date_posted, Link = url)
+# The Jobs tab's rows (edjobs k12_postings_table(), 0.181.0); the presence check keys Utah's postings by their stable
+# Posting_ID (edjobs 0.171.0).
+combineddata <- k12_postings_table(combineddata, first_seen_table, on_missing = note_load_issue, link_key = "posting_id")
 
 mapdata2_k12 <- read.csv(data_file("salarymap2.csv"), fileEncoding = "UTF-8")
 # Districts whose job boards aren't read yet (Data_Coverage = NOT_READ_COVERAGE, set by the pipeline): named in the
@@ -125,26 +102,12 @@ combineddata <- combineddata %>%
          `District avg teacher salary (USBE)`, `Posted / listed`, Link, Posting_ID, .Pay_Value, .Pay_Unit, .Not_Marked, .Link_Key, .Run_Date)
 
 # k12_district_weekly_totals, job_duration_spells, k12nowsum, k12_history and k12_teacher_current_counts: edjobs
-# k12_history_tables() (0.158.0).
+# k12_history_tables() (0.158.0; k12sum, the trend lines, since 0.181.0).
 list2env(k12_history_tables(app_dir = DATA_DIR, on_missing = note_load_issue), environment())
 
 # HIDDEN_COLS, NOT_MARKED_SHOWING(_HE), the collapse maps and the category palettes are edjobs exports (0.155.0).
 
 
-k12sum <- read.csv(data_file("allsum.csv"), fileEncoding = "UTF-8") %>%
-  validate_and_pad_schema(c("Broad_Category", "Archive_Date", "District", "sum"), "allsum.csv", on_missing = note_load_issue) %>%
-  mutate(District = str_squish(as.character(District)),
-         Broad_Category = dplyr::recode(Broad_Category,
-                                        "English Language Arts Secondary" = "Engl. LA",
-                                        "Secondary Social Studies" = "Soc. St.",
-                                        "Special Education - General" = "SpEd - General",
-                                        "Special Education - Resource/Life Skills" = "SpEd - Resource/LS",
-                                        "CTE - Trades, Ag & Technical" = "CTE - Trades/Ag",
-                                        "CTE - Business & Family Sciences" = "CTE - Biz/Family")) %>%
-  filter(Broad_Category != "Other")
-k12sum$Archive_Date <- as.Date(k12sum$Archive_Date)
-k12sum <- latest_snapshot_per_week(k12sum) %>%
-  tidyr::complete(Broad_Category, Archive_Date, District, fill = list(sum = 0))
 
 
 #--------------------------------------------------

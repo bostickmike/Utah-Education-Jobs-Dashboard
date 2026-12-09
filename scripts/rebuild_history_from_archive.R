@@ -39,7 +39,10 @@ rebuild_k12_history_from_archive <- function(config = current_state_config(), re
     build_k12_combinedclean(counted, wages, registry[c("District", "County")], state = abbr)
   })
   cc <- dplyr::bind_rows(runs)
-  c(list(combinedclean = runs[[length(runs)]]), build_k12_history(cc, id_col = k12$history_id_col))
+  # The weekly run marks undated postings on a board unchanged for 8+ weeks (edjobs add_board_unchanged_since(), in
+  # build_k12()); the rebuild does the same to the latest run, so combinedclean.csv rebuilds exactly (2026-12-09).
+  c(list(combinedclean = add_board_unchanged_since(runs[[length(runs)]], k12$archive_dir)),
+    build_k12_history(cc, id_col = k12$history_id_col))
 }
 
 # Higher ed: each archived run's rows as run_he() finishes them (finish_he_rows(), the state's after_finish,
