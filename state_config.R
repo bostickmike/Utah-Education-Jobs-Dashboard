@@ -1,16 +1,8 @@
 # Utah's state configuration for edjobs (drawn from edjobs/inst/toystate/state_config.R).
 library(edjobs)
 
-# District pages' text-board and CSS-board rules (text_board_rules.csv, css_board_rules.csv), read when a source is looked up.
-ut_text_board_rules <- function() {
-  file <- "text_board_rules.csv"
-  text_board_rules(if (file.exists(file)) file else here::here(file))
-}
-
-ut_css_board_rules <- function() {
-  file <- "css_board_rules.csv"
-  css_board_rules(if (file.exists(file)) file else here::here(file))
-}
+# District pages' text-board and CSS-board rules (text_board_rules.csv, css_board_rules.csv) are read when a source is
+# looked up, by edjobs text_board_rules() / css_board_rules(), which default to these files (0.179.0).
 
 ut_text_board_url <- function(row) {
   pk <- as.character(row$Platform_Key)
@@ -71,9 +63,9 @@ ut_saipe_gaps <- local({
 })
 
 UT_K12_SPECS <- scraper_specs(
-  TextBoard = text_board_spec(function() ut_text_board_rules(), ut_text_board_url, "City", "District"),
-  TextBoardChrome = text_board_spec(function() ut_text_board_rules(), ut_text_board_url, "City", "District", session = TRUE),
-  CSSBoard = css_board_spec(function() ut_css_board_rules(), "Job_Link", "City", "District")
+  TextBoard = text_board_spec(text_board_rules, ut_text_board_url, "City", "District"),
+  TextBoardChrome = text_board_spec(text_board_rules, ut_text_board_url, "City", "District", session = TRUE),
+  CSSBoard = css_board_spec(css_board_rules, "Job_Link", "City", "District")
 )
 
 set_state_config(state_config(
