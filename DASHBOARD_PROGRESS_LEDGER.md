@@ -157,3 +157,7 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   and `probe_district.R` (the short scripts MT and WY have). `ut_css_board_rules()` / `ut_text_board_rules()` gone
   (edjobs readers default to the CSVs; live: Emery 6, Murray 19 postings). Reclassify: guard reproduces all 11 files
   under 0.176.0, nothing to write. Suite 245 passed, 0 failed (3 skipped).
+- [x] Shared CI from edjobs 0.180.0 (2026-12-09; bostickmike/edjobs#186): pin 0.179.0 -> 0.180.0. `pr-tests.yml` calls edjobs's
+  reusable `pr-tests.yml`; `.github/actions/setup-r-env` removed (edjobs holds it; the weekly run still uses this
+  repo's `apt-mirror-fallback`). `presence.yml` calls edjobs at the pin (was v0.172.0; same file). New test: every
+  edjobs reference in `.github/` is at the pin (`stale_edjobs_refs()`). Suite 246 passed, 0 failed (3 skipped).
