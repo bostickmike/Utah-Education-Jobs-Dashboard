@@ -694,11 +694,11 @@
 "Uncategorized","2026-12-05","Utah Valley University","Instructor/Teacher/Faculty",1
 "Uncategorized","2026-12-05","Weber State University","Adjunct/Part-Time Faculty",4
 "Uncategorized","2026-12-05","Weber State University","Instructor/Teacher/Faculty",2
-"CTE - Business & Computing","2026-12-09","Total","Adjunct/Part-Time Faculty",9
-"CTE - Business & Computing","2026-12-09","Total","Instructor/Teacher/Faculty",26
-"CTE - Health Sciences","2026-12-09","Total","Adjunct/Part-Time Faculty",21
-"CTE - Health Sciences","2026-12-09","Total","Instructor/Teacher/Faculty",75
-"CTE - Trades & Engineering","2026-12-09","Total","Adjunct/Part-Time Faculty",26
+"CTE - Business & Computing","2026-12-09","Total","Adjunct/Part-Time Faculty",14
+"CTE - Business & Computing","2026-12-09","Total","Instructor/Teacher/Faculty",28
+"CTE - Health Sciences","2026-12-09","Total","Adjunct/Part-Time Faculty",24
+"CTE - Health Sciences","2026-12-09","Total","Instructor/Teacher/Faculty",82
+"CTE - Trades & Engineering","2026-12-09","Total","Adjunct/Part-Time Faculty",28
 "CTE - Trades & Engineering","2026-12-09","Total","Instructor/Teacher/Faculty",44
 "Criminal Justice","2026-12-09","Total","Adjunct/Part-Time Faculty",2
 "Criminal Justice","2026-12-09","Total","Instructor/Teacher/Faculty",5
@@ -710,25 +710,28 @@
 "History","2026-12-09","Total","Adjunct/Part-Time Faculty",3
 "History","2026-12-09","Total","Instructor/Teacher/Faculty",2
 "Human Services","2026-12-09","Total","Adjunct/Part-Time Faculty",2
-"Human Services","2026-12-09","Total","Instructor/Teacher/Faculty",13
-"Humanities","2026-12-09","Total","Adjunct/Part-Time Faculty",6
+"Human Services","2026-12-09","Total","Instructor/Teacher/Faculty",15
+"Humanities","2026-12-09","Total","Adjunct/Part-Time Faculty",7
 "Humanities","2026-12-09","Total","Instructor/Teacher/Faculty",8
-"Language","2026-12-09","Total","Adjunct/Part-Time Faculty",5
+"Language","2026-12-09","Total","Adjunct/Part-Time Faculty",7
 "Language","2026-12-09","Total","Instructor/Teacher/Faculty",5
 "Legal","2026-12-09","Total","Adjunct/Part-Time Faculty",3
 "Library","2026-12-09","Total","Instructor/Teacher/Faculty",1
 "Math","2026-12-09","Total","Adjunct/Part-Time Faculty",4
 "Math","2026-12-09","Total","Instructor/Teacher/Faculty",4
 "Physical Education","2026-12-09","Total","Adjunct/Part-Time Faculty",10
-"Physical Education","2026-12-09","Total","Instructor/Teacher/Faculty",3
-"Science","2026-12-09","Total","Adjunct/Part-Time Faculty",11
-"Science","2026-12-09","Total","Instructor/Teacher/Faculty",28
+"Physical Education","2026-12-09","Total","Instructor/Teacher/Faculty",4
+"Science","2026-12-09","Total","Adjunct/Part-Time Faculty",12
+"Science","2026-12-09","Total","Instructor/Teacher/Faculty",29
 "Social Science","2026-12-09","Total","Adjunct/Part-Time Faculty",8
 "Social Science","2026-12-09","Total","Instructor/Teacher/Faculty",12
-"The Arts","2026-12-09","Total","Adjunct/Part-Time Faculty",20
+"The Arts","2026-12-09","Total","Adjunct/Part-Time Faculty",21
 "The Arts","2026-12-09","Total","Instructor/Teacher/Faculty",22
-"Uncategorized","2026-12-09","Total","Adjunct/Part-Time Faculty",18
-"Uncategorized","2026-12-09","Total","Instructor/Teacher/Faculty",94
+"Uncategorized","2026-12-09","Total","Adjunct/Part-Time Faculty",22
+"Uncategorized","2026-12-09","Total","Instructor/Teacher/Faculty",113
+"CTE - Business & Computing","2026-12-09","Brigham Young University","Adjunct/Part-Time Faculty",2
+"CTE - Business & Computing","2026-12-09","Brigham Young University","Instructor/Teacher/Faculty",2
+"CTE - Business & Computing","2026-12-09","Ensign College","Adjunct/Part-Time Faculty",3
 "CTE - Business & Computing","2026-12-09","Ogden-Weber Technical College","Instructor/Teacher/Faculty",1
 "CTE - Business & Computing","2026-12-09","Salt Lake Community College","Adjunct/Part-Time Faculty",2
 "CTE - Business & Computing","2026-12-09","Southern Utah University","Instructor/Teacher/Faculty",4
@@ -739,10 +742,16 @@
 "CTE - Business & Computing","2026-12-09","Utah Valley University","Instructor/Teacher/Faculty",2
 "CTE - Business & Computing","2026-12-09","Weber State University","Adjunct/Part-Time Faculty",3
 "CTE - Business & Computing","2026-12-09","Weber State University","Instructor/Teacher/Faculty",1
+"CTE - Health Sciences","2026-12-09","Brigham Young University","Adjunct/Part-Time Faculty",1
 "CTE - Health Sciences","2026-12-09","Davis Technical College","Adjunct/Part-Time Faculty",2
 "CTE - Health Sciences","2026-12-09","Dixie Technical College","Adjunct/Part-Time Faculty",2
+"CTE - Health Sciences","2026-12-09","Eagle Gate College-Murray","Instructor/Teacher/Faculty",1
+"CTE - Health Sciences","2026-12-09","Ensign College","Adjunct/Part-Time Faculty",1
+"CTE - Health Sciences","2026-12-09","Joyce University of Nursing and Health Sciences","Instructor/Teacher/Faculty",1
 "CTE - Health Sciences","2026-12-09","Mountainland Technical College","Adjunct/Part-Time Faculty",3
-"CTE - Health Sciences","2026-12-09","Mountainland Technical College","Instructor/Teacher/Faculty",4
+"CTE - Health Sciences","2026-12-09","Mountainland Technical College","Instructor/Teacher/Faculty",6
+"CTE - Health Sciences","2026-12-09","Rocky Mountain University of Health Professions","Adjunct/Part-Time Faculty",1
+"CTE - Health Sciences","2026-12-09","Rocky Mountain University of Health Professions","Instructor/Teacher/Faculty",2
 "CTE - Health Sciences","2026-12-09","Salt Lake Community College","Adjunct/Part-Time Faculty",8
 "CTE - Health Sciences","2026-12-09","Snow College","Instructor/Teacher/Faculty",1
 "CTE - Health Sciences","2026-12-09","Tooele Technical College","Adjunct/Part-Time Faculty",1
@@ -754,11 +763,15 @@
 "CTE - Health Sciences","2026-12-09","Utah Valley University","Instructor/Teacher/Faculty",2
 "CTE - Health Sciences","2026-12-09","Weber State University","Adjunct/Part-Time Faculty",2
 "CTE - Health Sciences","2026-12-09","Weber State University","Instructor/Teacher/Faculty",1
+"CTE - Health Sciences","2026-12-09","Westminster University","Instructor/Teacher/Faculty",1
 "CTE - Trades & Engineering","2026-12-09","Bridgerland Technical College","Adjunct/Part-Time Faculty",2
 "CTE - Trades & Engineering","2026-12-09","Bridgerland Technical College","Instructor/Teacher/Faculty",2
+"CTE - Trades & Engineering","2026-12-09","Brigham Young University","Adjunct/Part-Time Faculty",1
 "CTE - Trades & Engineering","2026-12-09","Davis Technical College","Adjunct/Part-Time Faculty",3
 "CTE - Trades & Engineering","2026-12-09","Dixie Technical College","Adjunct/Part-Time Faculty",4
 "CTE - Trades & Engineering","2026-12-09","Dixie Technical College","Instructor/Teacher/Faculty",1
+"CTE - Trades & Engineering","2026-12-09","Ensign College","Adjunct/Part-Time Faculty",1
+"CTE - Trades & Engineering","2026-12-09","Ensign College","Instructor/Teacher/Faculty",1
 "CTE - Trades & Engineering","2026-12-09","Mountainland Technical College","Adjunct/Part-Time Faculty",1
 "CTE - Trades & Engineering","2026-12-09","Mountainland Technical College","Instructor/Teacher/Faculty",14
 "CTE - Trades & Engineering","2026-12-09","Ogden-Weber Technical College","Adjunct/Part-Time Faculty",1
@@ -769,7 +782,7 @@
 "CTE - Trades & Engineering","2026-12-09","Southwest Technical College","Adjunct/Part-Time Faculty",2
 "CTE - Trades & Engineering","2026-12-09","Uintah Basin Technical College","Adjunct/Part-Time Faculty",3
 "CTE - Trades & Engineering","2026-12-09","University of Utah","Instructor/Teacher/Faculty",12
-"CTE - Trades & Engineering","2026-12-09","Utah State University","Instructor/Teacher/Faculty",12
+"CTE - Trades & Engineering","2026-12-09","Utah State University","Instructor/Teacher/Faculty",11
 "CTE - Trades & Engineering","2026-12-09","Utah Valley University","Adjunct/Part-Time Faculty",1
 "CTE - Trades & Engineering","2026-12-09","Weber State University","Adjunct/Part-Time Faculty",1
 "Criminal Justice","2026-12-09","Salt Lake Community College","Adjunct/Part-Time Faculty",1
@@ -791,6 +804,7 @@
 "History","2026-12-09","Salt Lake Community College","Instructor/Teacher/Faculty",1
 "History","2026-12-09","Southern Utah University","Adjunct/Part-Time Faculty",1
 "History","2026-12-09","University of Utah","Instructor/Teacher/Faculty",1
+"Human Services","2026-12-09","Rocky Mountain University of Health Professions","Instructor/Teacher/Faculty",1
 "Human Services","2026-12-09","Salt Lake Community College","Adjunct/Part-Time Faculty",1
 "Human Services","2026-12-09","Salt Lake Community College","Instructor/Teacher/Faculty",1
 "Human Services","2026-12-09","Southern Utah University","Instructor/Teacher/Faculty",1
@@ -799,6 +813,8 @@
 "Human Services","2026-12-09","Utah Valley University","Instructor/Teacher/Faculty",1
 "Human Services","2026-12-09","Weber State University","Adjunct/Part-Time Faculty",1
 "Human Services","2026-12-09","Weber State University","Instructor/Teacher/Faculty",2
+"Human Services","2026-12-09","Westminster University","Instructor/Teacher/Faculty",1
+"Humanities","2026-12-09","Ensign College","Adjunct/Part-Time Faculty",1
 "Humanities","2026-12-09","Salt Lake Community College","Adjunct/Part-Time Faculty",1
 "Humanities","2026-12-09","Southern Utah University","Adjunct/Part-Time Faculty",1
 "Humanities","2026-12-09","Southern Utah University","Instructor/Teacher/Faculty",2
@@ -807,6 +823,7 @@
 "Humanities","2026-12-09","Utah Valley University","Adjunct/Part-Time Faculty",1
 "Humanities","2026-12-09","Utah Valley University","Instructor/Teacher/Faculty",1
 "Humanities","2026-12-09","Weber State University","Adjunct/Part-Time Faculty",3
+"Language","2026-12-09","Brigham Young University","Adjunct/Part-Time Faculty",2
 "Language","2026-12-09","Salt Lake Community College","Adjunct/Part-Time Faculty",4
 "Language","2026-12-09","Southern Utah University","Instructor/Teacher/Faculty",1
 "Language","2026-12-09","Utah State University","Instructor/Teacher/Faculty",3
@@ -825,9 +842,10 @@
 "Physical Education","2026-12-09","Snow College","Adjunct/Part-Time Faculty",1
 "Physical Education","2026-12-09","Utah State University","Instructor/Teacher/Faculty",1
 "Physical Education","2026-12-09","Utah Valley University","Adjunct/Part-Time Faculty",1
-"Physical Education","2026-12-09","Utah Valley University","Instructor/Teacher/Faculty",1
+"Physical Education","2026-12-09","Utah Valley University","Instructor/Teacher/Faculty",2
 "Physical Education","2026-12-09","Weber State University","Adjunct/Part-Time Faculty",3
 "Physical Education","2026-12-09","Weber State University","Instructor/Teacher/Faculty",1
+"Science","2026-12-09","Brigham Young University","Adjunct/Part-Time Faculty",1
 "Science","2026-12-09","Dixie Technical College","Adjunct/Part-Time Faculty",1
 "Science","2026-12-09","Salt Lake Community College","Adjunct/Part-Time Faculty",4
 "Science","2026-12-09","Salt Lake Community College","Instructor/Teacher/Faculty",2
@@ -837,6 +855,7 @@
 "Science","2026-12-09","Utah Tech University","Instructor/Teacher/Faculty",4
 "Science","2026-12-09","Utah Valley University","Adjunct/Part-Time Faculty",5
 "Science","2026-12-09","Utah Valley University","Instructor/Teacher/Faculty",2
+"Science","2026-12-09","Westminster University","Instructor/Teacher/Faculty",1
 "Social Science","2026-12-09","Salt Lake Community College","Adjunct/Part-Time Faculty",5
 "Social Science","2026-12-09","Southern Utah University","Instructor/Teacher/Faculty",1
 "Social Science","2026-12-09","University of Utah","Instructor/Teacher/Faculty",5
@@ -848,6 +867,7 @@
 "The Arts","2026-12-09","Bridgerland Technical College","Adjunct/Part-Time Faculty",2
 "The Arts","2026-12-09","Bridgerland Technical College","Instructor/Teacher/Faculty",2
 "The Arts","2026-12-09","Davis Technical College","Instructor/Teacher/Faculty",1
+"The Arts","2026-12-09","Ensign College","Adjunct/Part-Time Faculty",1
 "The Arts","2026-12-09","Ogden-Weber Technical College","Instructor/Teacher/Faculty",1
 "The Arts","2026-12-09","Salt Lake Community College","Adjunct/Part-Time Faculty",6
 "The Arts","2026-12-09","Southern Utah University","Instructor/Teacher/Faculty",1
@@ -858,16 +878,26 @@
 "The Arts","2026-12-09","Utah Valley University","Adjunct/Part-Time Faculty",10
 "The Arts","2026-12-09","Weber State University","Adjunct/Part-Time Faculty",1
 "The Arts","2026-12-09","Weber State University","Instructor/Teacher/Faculty",1
+"Uncategorized","2026-12-09","Eagle Gate College-Layton","Instructor/Teacher/Faculty",3
+"Uncategorized","2026-12-09","Eagle Gate College-Murray","Adjunct/Part-Time Faculty",1
+"Uncategorized","2026-12-09","Eagle Gate College-Murray","Instructor/Teacher/Faculty",8
+"Uncategorized","2026-12-09","Joyce University of Nursing and Health Sciences","Adjunct/Part-Time Faculty",1
+"Uncategorized","2026-12-09","Joyce University of Nursing and Health Sciences","Instructor/Teacher/Faculty",1
 "Uncategorized","2026-12-09","Mountainland Technical College","Instructor/Teacher/Faculty",3
+"Uncategorized","2026-12-09","Noorda College of Osteopathic Medicine","Instructor/Teacher/Faculty",1
+"Uncategorized","2026-12-09","Provo College","Instructor/Teacher/Faculty",3
+"Uncategorized","2026-12-09","Rocky Mountain University of Health Professions","Adjunct/Part-Time Faculty",1
+"Uncategorized","2026-12-09","Rocky Mountain University of Health Professions","Instructor/Teacher/Faculty",2
 "Uncategorized","2026-12-09","Salt Lake Community College","Adjunct/Part-Time Faculty",5
 "Uncategorized","2026-12-09","Salt Lake Community College","Instructor/Teacher/Faculty",2
 "Uncategorized","2026-12-09","Southern Utah University","Instructor/Teacher/Faculty",3
 "Uncategorized","2026-12-09","Southwest Technical College","Adjunct/Part-Time Faculty",2
 "Uncategorized","2026-12-09","Uintah Basin Technical College","Adjunct/Part-Time Faculty",1
 "Uncategorized","2026-12-09","University of Utah","Adjunct/Part-Time Faculty",2
-"Uncategorized","2026-12-09","University of Utah","Instructor/Teacher/Faculty",65
+"Uncategorized","2026-12-09","University of Utah","Instructor/Teacher/Faculty",66
 "Uncategorized","2026-12-09","Utah State University","Instructor/Teacher/Faculty",18
 "Uncategorized","2026-12-09","Utah Valley University","Adjunct/Part-Time Faculty",4
 "Uncategorized","2026-12-09","Utah Valley University","Instructor/Teacher/Faculty",1
 "Uncategorized","2026-12-09","Weber State University","Adjunct/Part-Time Faculty",4
 "Uncategorized","2026-12-09","Weber State University","Instructor/Teacher/Faculty",2
+"Uncategorized","2026-12-09","Westminster University","Adjunct/Part-Time Faculty",1

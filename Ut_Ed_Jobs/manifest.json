@@ -1034,10 +1034,10 @@
         "GithubRef": "v0.182.1",
         "GithubSHA1": "70667946137bb2c0c5654a253ec53b1a012b87b7",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-09 18:08:28 UTC; mikebostick",
+        "Packaged": "2026-12-09 22:22:21 UTC; runner",
         "Author": "Mike Bostick [aut, cre]",
         "Maintainer": "Mike Bostick <michael.bostick@montana.edu>",
-        "Built": "R 4.6.2; ; 2026-12-09 18:08:30 UTC; unix"
+        "Built": "R 4.6.2; ; 2026-12-09 22:22:23 UTC; unix"
       }
     },
     "evaluate": {
@@ -2512,20 +2512,20 @@
       }
     },
     "ragg": {
-      "Source": "RSPM",
-      "Repository": "https://packagemanager.posit.co/cran/latest",
+      "Source": "CRAN",
+      "Repository": "https://cran.rstudio.com",
       "description": {
         "Type": "Package",
         "Package": "ragg",
         "Title": "Graphic Devices Based on AGG",
-        "Version": "1.5.2",
+        "Version": "1.6.0",
         "Authors@R": "c(\n    person(\"Thomas Lin\", \"Pedersen\", , \"thomas.pedersen@posit.co\", role = c(\"cre\", \"aut\"),\n           comment = c(ORCID = \"0000-0002-5147-4711\")),\n    person(\"Maxim\", \"Shemanarev\", role = c(\"aut\", \"cph\"),\n           comment = \"Author of AGG\"),\n    person(\"Tony\", \"Juricic\", , \"tonygeek@yahoo.com\", role = c(\"ctb\", \"cph\"),\n           comment = \"Contributor to AGG\"),\n    person(\"Milan\", \"Marusinec\", , \"milan@marusinec.sk\", role = c(\"ctb\", \"cph\"),\n           comment = \"Contributor to AGG\"),\n    person(\"Spencer\", \"Garrett\", role = \"ctb\",\n           comment = \"Contributor to AGG\"),\n    person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\"),\n           comment = c(ROR = \"03wc8by49\"))\n  )",
         "Maintainer": "Thomas Lin Pedersen <thomas.pedersen@posit.co>",
         "Description": "Anti-Grain Geometry (AGG) is a high-quality and\n    high-performance 2D drawing library. The 'ragg' package provides a set\n    of graphic devices based on AGG to use as alternative to the raster\n    devices provided through the 'grDevices' package.",
         "License": "MIT + file LICENSE",
         "URL": "https://ragg.r-lib.org, https://github.com/r-lib/ragg",
         "BugReports": "https://github.com/r-lib/ragg/issues",
-        "Imports": "systemfonts (>= 1.0.3), textshaping (>= 0.3.0)",
+        "Imports": "systemfonts (>= 1.3.3), textshaping (>= 1.0.5.9000)",
         "Suggests": "covr, graphics, grid, testthat (>= 3.0.0)",
         "LinkingTo": "systemfonts, textshaping",
         "Config/build/compilation-database": "true",
@@ -2533,14 +2533,14 @@
         "Config/testthat/edition": "3",
         "Config/usethis/last-upkeep": "2025-04-25",
         "Encoding": "UTF-8",
-        "RoxygenNote": "7.3.3",
         "SystemRequirements": "freetype2, libpng, libtiff, libjpeg, libwebp,\nlibwebpmux",
+        "Config/roxygen2/version": "8.1.2",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-03-16 07:50:17 UTC; thomas",
+        "Packaged": "2026-12-08 17:38:47 UTC; thomas",
         "Author": "Thomas Lin Pedersen [cre, aut] (ORCID:\n    <https://orcid.org/0000-0002-5147-4711>),\n  Maxim Shemanarev [aut, cph] (Author of AGG),\n  Tony Juricic [ctb, cph] (Contributor to AGG),\n  Milan Marusinec [ctb, cph] (Contributor to AGG),\n  Spencer Garrett [ctb] (Contributor to AGG),\n  Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
-        "Repository": "RSPM",
-        "Date/Publication": "2026-03-23 08:50:08 UTC",
-        "Built": "R 4.6.0; x86_64-pc-linux-gnu; 2026-12-04 09:04:41 UTC; unix"
+        "Repository": "CRAN",
+        "Date/Publication": "2026-12-09 09:50:08 UTC",
+        "Built": "R 4.6.2; x86_64-pc-linux-gnu; 2026-12-09 22:11:35 UTC; unix"
       }
     },
     "rappdirs": {
@@ -3948,52 +3948,49 @@
   },
   "files": {
     "allnow_he.csv": {
-      "checksum": "8c0935021f5a604c774c2a27ed1a776b"
+      "checksum": "7cda7a90a1f0038e4f01c94d4a60130b"
     },
     "allnow.csv": {
-      "checksum": "fa2007c77a7efc81c984aed766cc70b8"
+      "checksum": "e27a9962cf8ffec0bb1dcdd6e111e8ec"
     },
     "allsum_he.csv": {
-      "checksum": "76ef4ef2177dab4d81b3dc7f3938216a"
+      "checksum": "3273af1ea9cf5675cf49b4a9fa15bae9"
     },
     "allsum.csv": {
-      "checksum": "316801c730c77d1f739924279ba593a8"
+      "checksum": "d2a2065cf8681ad75bb3027a3ab3e93b"
     },
     "app.R": {
       "checksum": "6a08054ce43ef6f3ac76665f0571f2bc"
     },
     "combinedclean.csv": {
-      "checksum": "668a3cd15c025d461aaf081dea881563"
-    },
-    "district_towns.csv": {
-      "checksum": "672902e838f135bf41a83ddb0062ff88"
+      "checksum": "70b36dcecfc10c28cad202a6b8a3a142"
     },
     "facultydata.csv": {
-      "checksum": "c1aaeefd4de611156cf1ebb1dcad9a3c"
+      "checksum": "55c49585f4c655b9f3e5d13b424f02e2"
     },
     "he_institution_weekly_totals.csv": {
-      "checksum": "c8361dd4388f79d6ad32b20b607f377c"
+      "checksum": "4906888acb7f7361e90f42971ac8d042"
     },
     "he_jobtype_weekly_totals.csv": {
-      "checksum": "cf2e0929168064e55f2f3d646749352d"
+      "checksum": "503ae82e60f0522688e8644ffcbbbb50"
     },
     "he_recent_postings.csv": {
-      "checksum": "3a835fb875b1c5c68edd88bdae05ed11"
+      "checksum": "3bf53c4e999c1f221fe09eaa9dd74416"
     },
     "hedata.xlsx": {
-      "checksum": "f9549db61c03fc98270fb14111b85e4d"
+      "checksum": "efb116cbc16cafe421c8a1ede1e7b882"
     },
     "k12_district_weekly_totals.csv": {
-      "checksum": "3095de52a64fdf5aaa45a3b7d367d90f"
+      "checksum": "c892d142838545b94c968f6db2d615fc"
     },
     "k12_jobtype_weekly_totals.csv": {
-      "checksum": "4b22e017996179e2b5f95393dcddd055"
+      "checksum": "09b7ba726b98eb0aacae92bc3a68c2fa"
     },
     "k12_recent_postings.csv": {
-      "checksum": "3cf0044550e176417f5151f8a801c63e"
+      "checksum": "2b76351f7a4ce83545056297c2302b27"
     },
     "k12jobanalysis.csv": {
-      "checksum": "312eb88fa37fd987f8786bfac3f7a1fa"
+      "checksum": "81428399df36e0bea8cba9ac7b6f7e7f"
     },
     "oews_role_wages.csv": {
       "checksum": "9b5af53133d420a2563d06cc3d85a1ec"
@@ -4002,7 +3999,7 @@
       "checksum": "a43a1b72c98557bb559a5f7ab0384f93"
     },
     "salarymap.csv": {
-      "checksum": "aab0b9253dff07291d956659353c5793"
+      "checksum": "454b5618a3789f38b56c76cca40c0bb4"
     },
     "salarymap2.csv": {
       "checksum": "a225dc9550fd012980129d27938a449c"
