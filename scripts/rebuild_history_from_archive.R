@@ -13,6 +13,7 @@
 #   2. Disaster recovery: Rscript scripts/rebuild_history_from_archive.R --write overwrites the files.
 #   3. Rscript scripts/rebuild_history_from_archive.R --rds <path> saves the rebuilt tables (a list named by file)
 #      without writing, so another process (for example one with a different edjobs installed) can compare them.
+#      The command line is edjobs rebuild_history_main() (0.179.0), the same entry every state has.
 #
 # Raw archives are never modified. Run from the repo root.
 
@@ -58,37 +59,5 @@ rebuild_he_history_from_archive <- function(config = current_state_config()) {
   build_he_history(dplyr::bind_rows(runs))
 }
 
-# The committed files, by name, from both rebuilds.
-rebuild_all <- function() {
-  k12 <- rebuild_k12_history_from_archive()
-  he <- rebuild_he_history_from_archive()
-  list("combinedclean.csv" = k12$combinedclean, "k12jobanalysis.csv" = k12$k12jobs,
-       "allsum.csv" = k12$allsum, "allnow.csv" = k12$allnow,
-       "k12_district_weekly_totals.csv" = k12$k12_district_weekly_totals,
-       "k12_jobtype_weekly_totals.csv" = k12$k12_jobtype_weekly_totals,
-       "facultydata.csv" = he$facultydata, "allsum_he.csv" = he$allsum_he, "allnow_he.csv" = he$allnow_he,
-       "he_institution_weekly_totals.csv" = he$he_institution_weekly_totals,
-       "he_jobtype_weekly_totals.csv" = he$he_jobtype_weekly_totals)
-}
-
-if (sys.nframe() == 0) {
-  args <- commandArgs(trailingOnly = TRUE)
-  rebuilt <- rebuild_all()
-  i <- match("--rds", args)
-  if (!is.na(i)) saveRDS(rebuilt, args[i + 1])
-  if ("--write" %in% args) {
-    app <- current_state_config()$app_dir
-    for (f in names(rebuilt)) {
-      df <- as.data.frame(rebuilt[[f]], stringsAsFactors = FALSE)
-      df[] <- lapply(df, function(x) gsub("\r\n", "\n", if (inherits(x, "Date")) format(x) else as.character(x), fixed = TRUE))
-      path <- file.path(app, f)
-      if (file.exists(path)) write_csv_keep_quoting(df, path) else utils::write.csv(df, path, row.names = FALSE)
-    }
-    cat("Written:", paste(names(rebuilt), collapse = ", "), "\n")
-  }
-  cat(sprintf("Rebuilt from %d K-12 and %d HE archives (edjobs %s): %s\n",
-              length(list.files(current_state_config()$k12$archive_dir, pattern = "^combined_")),
-              length(list.files(current_state_config()$he$archive_dir, pattern = "^hedata_")),
-              utils::packageVersion("edjobs"),
-              paste(sprintf("%s %d", names(rebuilt), vapply(rebuilt, NROW, 0L)), collapse = "; ")))
-}
+rebuild_history_main(function() committed_history_files(rebuild_k12_history_from_archive(), rebuild_he_history_from_archive()),
+                     app_dir = current_state_config()$app_dir)
