@@ -1,6 +1,6 @@
 # Methods
 
-This dashboard reads public K-12 school district, public charter school, and public higher-education job postings in Utah directly from each employer's own job board, using the shared [edjobs](https://github.com/bostickmike/edjobs) pipeline. Scheduled updates run twice weekly (Wednesdays and Saturdays at 07:17 UTC) and append snapshots over time without historical backfill prior to launch (`2026-12-01`).
+This dashboard reads public K-12 school district, public charter school, Bureau of Indian Education school, and public and private college job postings in Utah directly from each employer's own job board, using the shared [edjobs](https://github.com/bostickmike/edjobs) pipeline. Scheduled updates run twice weekly (Wednesdays and Saturdays at 07:17 UTC) and append snapshots over time without historical backfill prior to launch (`2026-12-01`).
 
 ## Collection and Identity
 
