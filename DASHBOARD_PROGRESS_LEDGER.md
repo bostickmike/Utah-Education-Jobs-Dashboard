@@ -190,3 +190,14 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   Rocky Mountain 15, Noorda 4, Layton 5, Murray 14, Provo College 6, Joyce 8, Arizona College 1) of 1,671 college
   rows. Workday still refused this Mac's job-record requests (BYU from job 2, Ensign from job 10), so 10 BYU and 4
   Ensign jobs had no posted date. `private_byu_dates` allows up to 20. Suite 248 passed, 0 failed (3 skipped).
+- [x] Aneth Community School, a Bureau of Indian Education school (2026-12-10; Mike chose A in
+  `claude-notes/2026-12-10_tribal-bie-schools/DECISION_tribal-bie-schools.md`). edjobs 0.183.0 (#190) reads BIE's
+  national vacancies page (`fetch_bie_vacancies()`); 0.184.0 (#191) adds the state's BIE schools to CCD's directories
+  (FIPS 59). Registry row `BIE`, `Sector` "BIE", town in `Platform_Key` ("Aneth|Montezuma Creek"); `bie` platform group
+  and expected columns; SAIPE gap (Sector "BIE"); `usbe_teacher_salaries.csv` rebuilt (no USBE figure for it);
+  registry test 117 -> 118 rows, 59-prefixed LEAID for BIE; new `silent_sources_acknowledged.csv` with its `Empty_Text`
+  ("the page doesn't name Aneth or Montezuma Creek"). Aneth's BIE announcements: 4 in 2023, none since (USAJOBS in
+  2026); none open on 12-10. Not read: Naa Tsis'aan Community School (Navajo Mountain), tribally run, openings in a
+  scanned image PDF (11 "open until filled", updated 2026-08-24). Rehearsal (0.184.0): all steps passed; Aneth
+  "empty" (0), map row Full with CCD 91 students and 7 teacher FTE. Pin 0.182.1 -> 0.184.0 (manifest edjobs entry).
+  METHODS. Suite 250 passed, 0 failed (3 skipped).

@@ -15,7 +15,10 @@ UT_K12_CONFIG <- k12_config(
                    erplinq = "ERPLinq", canyons = "Canyons", joomla = "Joomla",
                    teachersteachers = "TeachersTeachers", paycom = "Paycom", bamboohr = "BambooHR",
                    edlio = "Edlio", googledoc = "GoogleDoc", googlesites = "GoogleSites",
-                   textboard = "TextBoard", textboardchrome = "TextBoardChrome", cssboard = "CSSBoard"),
+                   textboard = "TextBoard", textboardchrome = "TextBoardChrome", cssboard = "CSSBoard",
+                   # Aneth Community School, a Bureau of Indian Education school (edjobs 0.183.0, Mike 2026-12-10): BIE's
+                   # national vacancies page, its town in Platform_Key. Most weeks it has no opening.
+                   bie = "BIE"),
   expected_cols = list(
     AppliTrack = c("title", "position", "position2", "date_posted", "location", "closing_date"),
     SchoolSpring = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
@@ -41,7 +44,9 @@ UT_K12_CONFIG <- k12_config(
     GoogleSites = c("Title", "Location", "Posted_Date", "Link"),
     TextBoard = c("Title", "Location", "Posted_Date", "Link"),
     TextBoardChrome = c("Title", "Location", "Posted_Date", "Link"),
-    CSSBoard = c("Title", "Location", "Posted_Date", "Link")
+    CSSBoard = c("Title", "Location", "Posted_Date", "Link"),
+    # Aneth (edjobs 0.183.0): bie.edu/current-vacancies, posted pay and closing dates.
+    BIE = c("Title", "Location", "Posted_Date", "Close_Date", "Posting_ID", "Link")
   ),
   after = list(SchoolSpring = function(df, row) if ("Link" %in% names(df)) add_schoolspring_details(df) else df),
   fill_locations = TRUE,
@@ -58,11 +63,12 @@ UT_HE_CONFIG <- he_config(
   places = normalizePath(if (file.exists("places.csv")) "places.csv" else here::here("places.csv"))
 )
 
-# Independent charters and USDB do not have Census SAIPE geographic district poverty rates.
+# Independent charters, USDB and BIE schools (Aneth, 2026-12-10) do not have Census SAIPE geographic district poverty
+# rates.
 ut_saipe_gaps <- local({
   reg <- read_k12_registry()
   c("Utah Schools for the Deaf and the Blind",
-    if ("Sector" %in% names(reg)) reg$District[reg$Sector == "Charter"])
+    if ("Sector" %in% names(reg)) reg$District[reg$Sector %in% c("Charter", "BIE")])
 })
 
 UT_K12_SPECS <- scraper_specs(
