@@ -1,0 +1,2 @@
+"Type","Source","Reason","Acknowledged","Empty_Text"
+"K-12","Aneth Community School","BIE's national vacancies page; the school posts a few jobs a year, so most weeks it has none. Empty_Text: the page doesn't name its town (claude-notes/2026-12-10_tribal-bie-schools)","2026-12-10","(?s)^(?!.*\b(Aneth|Montezuma Creek)\b)"

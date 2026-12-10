@@ -28,7 +28,7 @@ jobs:
   presence:
     permissions:
       contents: write
-    uses: bostickmike/edjobs/.github/workflows/presence.yml@v0.182.1
+    uses: bostickmike/edjobs/.github/workflows/presence.yml@v0.184.0
     with:
       platforms: AppliTrack,SchoolSpring,RedRoverK12,TylerPortico,Canyons,DSDJobs,ERPLinq,Nimble,TeachersTeachers,Paycom,BambooHR,Edlio
       setup_files: state_config.R
