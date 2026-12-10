@@ -68,11 +68,17 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   1317 rows; k12jobanalysis.csv 271 -> 285. Judgment calls and replay: workspace
   `claude-notes/2026-12-04_utah-other-titles/`. MT/WY pick it up with their next pin (a few titles move there too:
   MT "STAGE CREW", "ASL Intervener"; WY "Educational Assistant- LEMS", "Facilities Manager").
-- [ ] Phase 6: Local `dryrun.sh` rehearsal, 2–3 weeks of manual dispatches, `drift_baseline_from` after 4 runs, and Connect Cloud deploy (`Ut_Ed_Jobs/`).
+- [x] Phase 6: Local `dryrun.sh` rehearsal, 2–3 weeks of manual dispatches, `drift_baseline_from` after 4 runs, and Connect Cloud deploy (`Ut_Ed_Jobs/`).
   **Deploy timing (Mike, 2026-12-04): publish after the Sat 12-12 run.** Before then: the local rehearsal, the drift
   baseline after the 12-05 run (the 4th), and checks of the 12-09 and 12-12 runs; then tell Mike it is ready and he
   publishes `Ut_Ed_Jobs/` on Connect Cloud (~12-12/13). Runs so far: 12-01, 12-02 (dispatches), 12-03 (scheduled);
   schedule Wed + Sat 07:17 UTC.
+  - [x] Published 2026-12-10 (Mike, ahead of the planned 12-12 date) at
+    https://bostickmike-utah-education-jobs-dashboard.share.connect.posit.cloud, Connect Cloud Source -> Branch `deploy`.
+    Before: app booted locally from main (edjobs 0.184.0, HTTP 200), `deploy` fast-forwarded 1d7c09b -> 2d114d7.
+    After: live page HTTP 200, screenshot shows K-12 1,309 and HE 1,684 open postings, refreshed 2026-12-09.
+  - [ ] NOT done before publishing: a written check of the 12-09 run, and the 12-12 run (the first week drift can flag
+    a source, `min_weeks` = 2). Check both after 12-12.
   - [x] Sat 12-05 run (scheduled; GitHub started it 16:22 UTC) passed: suite 210 passed, 0 failed; drift 92 K-12 and
     16 HE baseline sources, 0 flagged; K-12 1,290 rows, Other 11 (0.9%). #34 (edjobs 0.170.0) merged after it.
   - [x] `drift_baseline_from = "2026-12-03"` (2026-12-05): 12-01 predates the charter boards (1,105 rows vs 1,380 on

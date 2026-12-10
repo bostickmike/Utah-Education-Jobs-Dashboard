@@ -5,7 +5,7 @@ board, with posted pay where the posting states it. Built with [edjobs](https://
 package shared with the [Montana](https://github.com/bostickmike/Montana-Education-Jobs-Dashboard) and
 [Wyoming](https://github.com/bostickmike/Wyoming-Education-Jobs-Dashboard) dashboards.
 
-Not live yet. The site goes public after a few weeks of updates, once the weekly checks have history.
+**Live dashboard:** https://bostickmike-utah-education-jobs-dashboard.share.connect.posit.cloud
 
 ## License
 
