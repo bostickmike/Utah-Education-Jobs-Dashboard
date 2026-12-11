@@ -60,6 +60,18 @@ UT_K12_CONFIG <- k12_config(
   history_id_col = "Posting_ID"
 )
 
+# BYU's Workday site: the list only, no job records (Mike 2026-12-11). Its tenant refused job-record requests with HTTP
+# 429 on 12-09, first this Mac's after a burst, then the evening's GitHub run at the first record; Mark Perkins asked
+# that vendors not be pushed. The list still gives each job's title, link and a posted date ("Posted 3 Days Ago"; none
+# for "30+ Days Ago"); records add pay and exact dates. Back on once edjobs paces requests per vendor.
+UT_WORKDAY_LIST_ONLY <- c("byu.wd1.myworkdayjobs.com")
+UT_HE_SPECS <- scraper_specs(
+  Workday = scraper_spec("fetch_workday_postings",
+                         list("Feed_URL", details = function(row) !any(vapply(UT_WORKDAY_LIST_ONLY, grepl, logical(1),
+                                                                                x = row$Feed_URL, fixed = TRUE))),
+                         parse_fn = "parse_workday_jobs")
+)
+
 UT_HE_CONFIG <- he_config(
   # Private colleges from 2026-12-09 (Mike: every degree-granting college with a campus in Utah, nonprofit or
   # for-profit, except online-only schools): Workday, ADP, JazzHR, SmartRecruiters and Paylocity (edjobs 0.182.0).
@@ -116,6 +128,6 @@ set_state_config(state_config(
     scraper_registry(read_k12_registry, "District", "k12_district_registry.csv", specs = UT_K12_SPECS),
     # A district's second board (edjobs 0.176.0): Wasatch SD's teaching jobs on Teachers-Teachers.
     k12_extra_boards_source(UT_K12_SPECS),
-    scraper_registry(read_he_registry, "Institution", "he_institution_registry.csv", specs = scraper_specs())
+    scraper_registry(read_he_registry, "Institution", "he_institution_registry.csv", specs = UT_HE_SPECS)
   )
 ))
