@@ -229,13 +229,13 @@ charter_map_note <- if (charter_map_count > 0) {
   paste0("Charter schools: ", charter_map_count,
          " readable public charter LEAs are included (from Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, Google Docs, and an Eddy careers page); other charter LEAs may be added in a future update.")
 } else {
-  "Charter schools: readable public charter LEAs (73 configured; ~71.9% of Utah charter students) appear on the map once the next weekly update runs; other charter LEAs may be added in a future update."
+  "Charter schools: readable public charter LEAs (74 configured; ~72.4% of Utah charter students) appear on the map once the next weekly update runs; other charter LEAs may be added in a future update."
 }
 charter_directory_note <- if (charter_map_count > 0) {
   paste0("Includes ", charter_map_count,
          " public charter LEAs with machine-readable job boards (Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, Google Docs, and an Eddy careers page); other charter LEAs will be considered in a future update.")
 } else {
-  "Includes 73 configured public charter LEAs with machine-readable job boards (Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, Google Docs, and an Eddy careers page; ~71.9% of Utah charter students) once the next weekly update runs; other charter LEAs will be considered in a future update."
+  "Includes 74 configured public charter LEAs with machine-readable job boards (Teachers-Teachers widgets, school job pages, Paycom, BambooHR, AppliTrack, Edlio, Google Sites, Google Docs, an Eddy careers page, and Utah State University's board for its Edith Bowen Laboratory School; ~72.4% of Utah charter students) once the next weekly update runs; other charter LEAs will be considered in a future update."
 }
 data_sources_footer <- sources_footer(
   "each employer's own job board (every posting links to it).",

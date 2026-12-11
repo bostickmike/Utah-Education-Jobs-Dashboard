@@ -18,7 +18,11 @@ UT_K12_CONFIG <- k12_config(
                    textboard = "TextBoard", textboardchrome = "TextBoardChrome", cssboard = "CSSBoard",
                    # Aneth Community School, a Bureau of Indian Education school (edjobs 0.183.0, Mike 2026-12-10): BIE's
                    # national vacancies page, its town in Platform_Key. Most weeks it has no opening.
-                   bie = "BIE"),
+                   bie = "BIE",
+                   # Edith Bowen Laboratory School, a public charter run by Utah State University (edjobs 0.189.0, Mike
+                   # 2026-12-10): USU's iCIMS portal, the postings whose titles name the school (Title_Pattern); USU's
+                   # college row drops the same titles (Title_Exclude), so each job is counted once.
+                   icims = "iCIMS"),
   expected_cols = list(
     AppliTrack = c("title", "position", "position2", "date_posted", "location", "closing_date"),
     SchoolSpring = c("Title", "Location", "Posted_Date", "Posting_ID", "Link"),
@@ -46,7 +50,9 @@ UT_K12_CONFIG <- k12_config(
     TextBoardChrome = c("Title", "Location", "Posted_Date", "Link"),
     CSSBoard = c("Title", "Location", "Posted_Date", "Link"),
     # Aneth (edjobs 0.183.0): bie.edu/current-vacancies, posted pay and closing dates.
-    BIE = c("Title", "Location", "Posted_Date", "Close_Date", "Posting_ID", "Link")
+    BIE = c("Title", "Location", "Posted_Date", "Close_Date", "Posting_ID", "Link"),
+    # Edith Bowen (edjobs 0.189.0): careers-usu.icims.com search pages, posted pay from Advertised Salary.
+    iCIMS = c("Title", "Location", "Posted_Date", "Posting_ID", "Link")
   ),
   after = list(SchoolSpring = function(df, row) if ("Link" %in% names(df)) add_schoolspring_details(df) else df),
   fill_locations = TRUE,

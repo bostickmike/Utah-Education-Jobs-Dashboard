@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   live:
-    uses: bostickmike/edjobs/.github/workflows/live-check.yml@v0.188.0
+    uses: bostickmike/edjobs/.github/workflows/live-check.yml@v0.189.0
     with:
       url: https://bostickmike-utah-education-jobs-dashboard.share.connect.posit.cloud
       app_dir: Ut_Ed_Jobs
