@@ -9,12 +9,12 @@
 "Criminal Justice","2026-12-01","Total","Instructor/Teacher/Faculty",7
 "Culinary/Hospitality","2026-12-01","Total","Adjunct/Part-Time Faculty",1
 "Education","2026-12-01","Total","Adjunct/Part-Time Faculty",10
-"Education","2026-12-01","Total","Instructor/Teacher/Faculty",17
-"Extension/Outreach","2026-12-01","Total","Instructor/Teacher/Faculty",6
+"Education","2026-12-01","Total","Instructor/Teacher/Faculty",8
+"Extension/Outreach","2026-12-01","Total","Instructor/Teacher/Faculty",11
 "History","2026-12-01","Total","Adjunct/Part-Time Faculty",3
 "History","2026-12-01","Total","Instructor/Teacher/Faculty",1
 "Human Services","2026-12-01","Total","Adjunct/Part-Time Faculty",3
-"Human Services","2026-12-01","Total","Instructor/Teacher/Faculty",15
+"Human Services","2026-12-01","Total","Instructor/Teacher/Faculty",14
 "Humanities","2026-12-01","Total","Adjunct/Part-Time Faculty",7
 "Humanities","2026-12-01","Total","Instructor/Teacher/Faculty",10
 "Language","2026-12-01","Total","Adjunct/Part-Time Faculty",7
@@ -81,19 +81,19 @@
 "Culinary/Hospitality","2026-12-01","Uintah Basin Technical College","Adjunct/Part-Time Faculty",1
 "Education","2026-12-01","Salt Lake Community College","Adjunct/Part-Time Faculty",2
 "Education","2026-12-01","University of Utah","Adjunct/Part-Time Faculty",2
-"Education","2026-12-01","University of Utah","Instructor/Teacher/Faculty",5
-"Education","2026-12-01","Utah State University","Instructor/Teacher/Faculty",10
+"Education","2026-12-01","University of Utah","Instructor/Teacher/Faculty",3
+"Education","2026-12-01","Utah State University","Instructor/Teacher/Faculty",3
 "Education","2026-12-01","Utah Valley University","Adjunct/Part-Time Faculty",2
 "Education","2026-12-01","Weber State University","Adjunct/Part-Time Faculty",4
 "Education","2026-12-01","Weber State University","Instructor/Teacher/Faculty",2
-"Extension/Outreach","2026-12-01","Utah State University","Instructor/Teacher/Faculty",6
+"Extension/Outreach","2026-12-01","Utah State University","Instructor/Teacher/Faculty",11
 "History","2026-12-01","Salt Lake Community College","Adjunct/Part-Time Faculty",2
 "History","2026-12-01","Southern Utah University","Adjunct/Part-Time Faculty",1
 "History","2026-12-01","University of Utah","Instructor/Teacher/Faculty",1
 "Human Services","2026-12-01","Salt Lake Community College","Adjunct/Part-Time Faculty",2
 "Human Services","2026-12-01","Southern Utah University","Instructor/Teacher/Faculty",2
 "Human Services","2026-12-01","University of Utah","Instructor/Teacher/Faculty",7
-"Human Services","2026-12-01","Utah State University","Instructor/Teacher/Faculty",3
+"Human Services","2026-12-01","Utah State University","Instructor/Teacher/Faculty",2
 "Human Services","2026-12-01","Utah Valley University","Instructor/Teacher/Faculty",1
 "Human Services","2026-12-01","Weber State University","Adjunct/Part-Time Faculty",1
 "Human Services","2026-12-01","Weber State University","Instructor/Teacher/Faculty",2
@@ -172,12 +172,12 @@
 "Culinary/Hospitality","2026-12-02","Total","Adjunct/Part-Time Faculty",1
 "Culinary/Hospitality","2026-12-02","Total","Instructor/Teacher/Faculty",1
 "Education","2026-12-02","Total","Adjunct/Part-Time Faculty",10
-"Education","2026-12-02","Total","Instructor/Teacher/Faculty",17
-"Extension/Outreach","2026-12-02","Total","Instructor/Teacher/Faculty",5
+"Education","2026-12-02","Total","Instructor/Teacher/Faculty",8
+"Extension/Outreach","2026-12-02","Total","Instructor/Teacher/Faculty",10
 "History","2026-12-02","Total","Adjunct/Part-Time Faculty",3
 "History","2026-12-02","Total","Instructor/Teacher/Faculty",2
 "Human Services","2026-12-02","Total","Adjunct/Part-Time Faculty",3
-"Human Services","2026-12-02","Total","Instructor/Teacher/Faculty",14
+"Human Services","2026-12-02","Total","Instructor/Teacher/Faculty",13
 "Humanities","2026-12-02","Total","Adjunct/Part-Time Faculty",7
 "Humanities","2026-12-02","Total","Instructor/Teacher/Faculty",10
 "Language","2026-12-02","Total","Adjunct/Part-Time Faculty",7
@@ -249,12 +249,12 @@
 "Culinary/Hospitality","2026-12-02","Uintah Basin Technical College","Adjunct/Part-Time Faculty",1
 "Education","2026-12-02","Salt Lake Community College","Adjunct/Part-Time Faculty",2
 "Education","2026-12-02","University of Utah","Adjunct/Part-Time Faculty",2
-"Education","2026-12-02","University of Utah","Instructor/Teacher/Faculty",5
-"Education","2026-12-02","Utah State University","Instructor/Teacher/Faculty",10
+"Education","2026-12-02","University of Utah","Instructor/Teacher/Faculty",3
+"Education","2026-12-02","Utah State University","Instructor/Teacher/Faculty",3
 "Education","2026-12-02","Utah Valley University","Adjunct/Part-Time Faculty",2
 "Education","2026-12-02","Weber State University","Adjunct/Part-Time Faculty",4
 "Education","2026-12-02","Weber State University","Instructor/Teacher/Faculty",2
-"Extension/Outreach","2026-12-02","Utah State University","Instructor/Teacher/Faculty",5
+"Extension/Outreach","2026-12-02","Utah State University","Instructor/Teacher/Faculty",10
 "History","2026-12-02","Salt Lake Community College","Adjunct/Part-Time Faculty",2
 "History","2026-12-02","Salt Lake Community College","Instructor/Teacher/Faculty",1
 "History","2026-12-02","Southern Utah University","Adjunct/Part-Time Faculty",1
@@ -262,7 +262,7 @@
 "Human Services","2026-12-02","Salt Lake Community College","Adjunct/Part-Time Faculty",2
 "Human Services","2026-12-02","Southern Utah University","Instructor/Teacher/Faculty",2
 "Human Services","2026-12-02","University of Utah","Instructor/Teacher/Faculty",6
-"Human Services","2026-12-02","Utah State University","Instructor/Teacher/Faculty",3
+"Human Services","2026-12-02","Utah State University","Instructor/Teacher/Faculty",2
 "Human Services","2026-12-02","Utah Valley University","Instructor/Teacher/Faculty",1
 "Human Services","2026-12-02","Weber State University","Adjunct/Part-Time Faculty",1
 "Human Services","2026-12-02","Weber State University","Instructor/Teacher/Faculty",2
@@ -341,12 +341,12 @@
 "Culinary/Hospitality","2026-12-03","Total","Adjunct/Part-Time Faculty",1
 "Culinary/Hospitality","2026-12-03","Total","Instructor/Teacher/Faculty",1
 "Education","2026-12-03","Total","Adjunct/Part-Time Faculty",10
-"Education","2026-12-03","Total","Instructor/Teacher/Faculty",17
-"Extension/Outreach","2026-12-03","Total","Instructor/Teacher/Faculty",5
+"Education","2026-12-03","Total","Instructor/Teacher/Faculty",8
+"Extension/Outreach","2026-12-03","Total","Instructor/Teacher/Faculty",10
 "History","2026-12-03","Total","Adjunct/Part-Time Faculty",3
 "History","2026-12-03","Total","Instructor/Teacher/Faculty",2
 "Human Services","2026-12-03","Total","Adjunct/Part-Time Faculty",3
-"Human Services","2026-12-03","Total","Instructor/Teacher/Faculty",14
+"Human Services","2026-12-03","Total","Instructor/Teacher/Faculty",13
 "Humanities","2026-12-03","Total","Adjunct/Part-Time Faculty",7
 "Humanities","2026-12-03","Total","Instructor/Teacher/Faculty",10
 "Language","2026-12-03","Total","Adjunct/Part-Time Faculty",7
@@ -418,12 +418,12 @@
 "Culinary/Hospitality","2026-12-03","Uintah Basin Technical College","Adjunct/Part-Time Faculty",1
 "Education","2026-12-03","Salt Lake Community College","Adjunct/Part-Time Faculty",2
 "Education","2026-12-03","University of Utah","Adjunct/Part-Time Faculty",2
-"Education","2026-12-03","University of Utah","Instructor/Teacher/Faculty",5
-"Education","2026-12-03","Utah State University","Instructor/Teacher/Faculty",10
+"Education","2026-12-03","University of Utah","Instructor/Teacher/Faculty",3
+"Education","2026-12-03","Utah State University","Instructor/Teacher/Faculty",3
 "Education","2026-12-03","Utah Valley University","Adjunct/Part-Time Faculty",2
 "Education","2026-12-03","Weber State University","Adjunct/Part-Time Faculty",4
 "Education","2026-12-03","Weber State University","Instructor/Teacher/Faculty",2
-"Extension/Outreach","2026-12-03","Utah State University","Instructor/Teacher/Faculty",5
+"Extension/Outreach","2026-12-03","Utah State University","Instructor/Teacher/Faculty",10
 "History","2026-12-03","Salt Lake Community College","Adjunct/Part-Time Faculty",2
 "History","2026-12-03","Salt Lake Community College","Instructor/Teacher/Faculty",1
 "History","2026-12-03","Southern Utah University","Adjunct/Part-Time Faculty",1
@@ -431,7 +431,7 @@
 "Human Services","2026-12-03","Salt Lake Community College","Adjunct/Part-Time Faculty",2
 "Human Services","2026-12-03","Southern Utah University","Instructor/Teacher/Faculty",2
 "Human Services","2026-12-03","University of Utah","Instructor/Teacher/Faculty",6
-"Human Services","2026-12-03","Utah State University","Instructor/Teacher/Faculty",3
+"Human Services","2026-12-03","Utah State University","Instructor/Teacher/Faculty",2
 "Human Services","2026-12-03","Utah Valley University","Instructor/Teacher/Faculty",1
 "Human Services","2026-12-03","Weber State University","Adjunct/Part-Time Faculty",1
 "Human Services","2026-12-03","Weber State University","Instructor/Teacher/Faculty",2
@@ -511,12 +511,12 @@
 "Culinary/Hospitality","2026-12-05","Total","Adjunct/Part-Time Faculty",1
 "Culinary/Hospitality","2026-12-05","Total","Instructor/Teacher/Faculty",1
 "Education","2026-12-05","Total","Adjunct/Part-Time Faculty",10
-"Education","2026-12-05","Total","Instructor/Teacher/Faculty",18
-"Extension/Outreach","2026-12-05","Total","Instructor/Teacher/Faculty",5
+"Education","2026-12-05","Total","Instructor/Teacher/Faculty",9
+"Extension/Outreach","2026-12-05","Total","Instructor/Teacher/Faculty",10
 "History","2026-12-05","Total","Adjunct/Part-Time Faculty",3
 "History","2026-12-05","Total","Instructor/Teacher/Faculty",2
 "Human Services","2026-12-05","Total","Adjunct/Part-Time Faculty",3
-"Human Services","2026-12-05","Total","Instructor/Teacher/Faculty",15
+"Human Services","2026-12-05","Total","Instructor/Teacher/Faculty",14
 "Humanities","2026-12-05","Total","Adjunct/Part-Time Faculty",7
 "Humanities","2026-12-05","Total","Instructor/Teacher/Faculty",10
 "Language","2026-12-05","Total","Adjunct/Part-Time Faculty",7
@@ -587,12 +587,12 @@
 "Culinary/Hospitality","2026-12-05","Uintah Basin Technical College","Adjunct/Part-Time Faculty",1
 "Education","2026-12-05","Salt Lake Community College","Adjunct/Part-Time Faculty",2
 "Education","2026-12-05","University of Utah","Adjunct/Part-Time Faculty",2
-"Education","2026-12-05","University of Utah","Instructor/Teacher/Faculty",5
-"Education","2026-12-05","Utah State University","Instructor/Teacher/Faculty",10
+"Education","2026-12-05","University of Utah","Instructor/Teacher/Faculty",3
+"Education","2026-12-05","Utah State University","Instructor/Teacher/Faculty",3
 "Education","2026-12-05","Utah Valley University","Adjunct/Part-Time Faculty",2
 "Education","2026-12-05","Weber State University","Adjunct/Part-Time Faculty",4
 "Education","2026-12-05","Weber State University","Instructor/Teacher/Faculty",2
-"Extension/Outreach","2026-12-05","Utah State University","Instructor/Teacher/Faculty",5
+"Extension/Outreach","2026-12-05","Utah State University","Instructor/Teacher/Faculty",10
 "History","2026-12-05","Salt Lake Community College","Adjunct/Part-Time Faculty",2
 "History","2026-12-05","Salt Lake Community College","Instructor/Teacher/Faculty",1
 "History","2026-12-05","Southern Utah University","Adjunct/Part-Time Faculty",1
@@ -600,7 +600,7 @@
 "Human Services","2026-12-05","Salt Lake Community College","Adjunct/Part-Time Faculty",2
 "Human Services","2026-12-05","Southern Utah University","Instructor/Teacher/Faculty",2
 "Human Services","2026-12-05","University of Utah","Instructor/Teacher/Faculty",7
-"Human Services","2026-12-05","Utah State University","Instructor/Teacher/Faculty",3
+"Human Services","2026-12-05","Utah State University","Instructor/Teacher/Faculty",2
 "Human Services","2026-12-05","Utah Valley University","Instructor/Teacher/Faculty",1
 "Human Services","2026-12-05","Weber State University","Adjunct/Part-Time Faculty",1
 "Human Services","2026-12-05","Weber State University","Instructor/Teacher/Faculty",2
@@ -682,12 +682,12 @@
 "Culinary/Hospitality","2026-12-09","Total","Adjunct/Part-Time Faculty",1
 "Culinary/Hospitality","2026-12-09","Total","Instructor/Teacher/Faculty",2
 "Education","2026-12-09","Total","Adjunct/Part-Time Faculty",11
-"Education","2026-12-09","Total","Instructor/Teacher/Faculty",18
-"Extension/Outreach","2026-12-09","Total","Instructor/Teacher/Faculty",5
+"Education","2026-12-09","Total","Instructor/Teacher/Faculty",9
+"Extension/Outreach","2026-12-09","Total","Instructor/Teacher/Faculty",10
 "History","2026-12-09","Total","Adjunct/Part-Time Faculty",3
 "History","2026-12-09","Total","Instructor/Teacher/Faculty",2
 "Human Services","2026-12-09","Total","Adjunct/Part-Time Faculty",3
-"Human Services","2026-12-09","Total","Instructor/Teacher/Faculty",18
+"Human Services","2026-12-09","Total","Instructor/Teacher/Faculty",17
 "Humanities","2026-12-09","Total","Adjunct/Part-Time Faculty",9
 "Humanities","2026-12-09","Total","Instructor/Teacher/Faculty",10
 "Language","2026-12-09","Total","Adjunct/Part-Time Faculty",7
@@ -771,12 +771,12 @@
 "Culinary/Hospitality","2026-12-09","Uintah Basin Technical College","Adjunct/Part-Time Faculty",1
 "Education","2026-12-09","Salt Lake Community College","Adjunct/Part-Time Faculty",2
 "Education","2026-12-09","University of Utah","Adjunct/Part-Time Faculty",2
-"Education","2026-12-09","University of Utah","Instructor/Teacher/Faculty",5
-"Education","2026-12-09","Utah State University","Instructor/Teacher/Faculty",10
+"Education","2026-12-09","University of Utah","Instructor/Teacher/Faculty",3
+"Education","2026-12-09","Utah State University","Instructor/Teacher/Faculty",3
 "Education","2026-12-09","Utah Valley University","Adjunct/Part-Time Faculty",3
 "Education","2026-12-09","Weber State University","Adjunct/Part-Time Faculty",4
 "Education","2026-12-09","Weber State University","Instructor/Teacher/Faculty",2
-"Extension/Outreach","2026-12-09","Utah State University","Instructor/Teacher/Faculty",5
+"Extension/Outreach","2026-12-09","Utah State University","Instructor/Teacher/Faculty",10
 "History","2026-12-09","Salt Lake Community College","Adjunct/Part-Time Faculty",2
 "History","2026-12-09","Salt Lake Community College","Instructor/Teacher/Faculty",1
 "History","2026-12-09","Southern Utah University","Adjunct/Part-Time Faculty",1
@@ -786,7 +786,7 @@
 "Human Services","2026-12-09","Salt Lake Community College","Instructor/Teacher/Faculty",1
 "Human Services","2026-12-09","Southern Utah University","Instructor/Teacher/Faculty",2
 "Human Services","2026-12-09","University of Utah","Instructor/Teacher/Faculty",7
-"Human Services","2026-12-09","Utah State University","Instructor/Teacher/Faculty",3
+"Human Services","2026-12-09","Utah State University","Instructor/Teacher/Faculty",2
 "Human Services","2026-12-09","Utah Valley University","Instructor/Teacher/Faculty",1
 "Human Services","2026-12-09","Weber State University","Adjunct/Part-Time Faculty",1
 "Human Services","2026-12-09","Weber State University","Instructor/Teacher/Faculty",2

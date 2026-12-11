@@ -1,9 +1,9 @@
 test_that("Utah K-12, HE, places, OEWS, and IPEDS unitid tables are well formed and aligned", {
   k12 <- read_k12_registry()
-  expect_equal(nrow(k12), 118)
+  expect_equal(nrow(k12), 119)
   expect_true("Sector" %in% names(k12))
   expect_equal(sum(k12$Sector == "District"), 42)
-  expect_equal(sum(k12$Sector == "Charter"), 75)
+  expect_equal(sum(k12$Sector == "Charter"), 76)
   # Aneth Community School (2026-12-10): CCD files Bureau of Indian Education schools under FIPS 59, not Utah's 49.
   expect_equal(k12$District[k12$Sector == "BIE"], "Aneth Community School")
   expect_true(all(grepl("^49\\d{5}$", k12$NCES_LEAID[k12$Sector != "BIE"])))
@@ -13,6 +13,14 @@ test_that("Utah K-12, HE, places, OEWS, and IPEDS unitid tables are well formed 
   # Every platform but NotRead must be one scrape_k12() reads through UT_K12_CONFIG, or its rows are silently skipped.
   expect_true(all(k12$Platform %in% c(unlist(UT_K12_CONFIG$platforms), "NotRead")))
   expect_true(all(unlist(UT_K12_CONFIG$platforms) %in% names(UT_K12_CONFIG$expected_cols)))
+  # A school posting on another employer's board (edjobs 0.189.0): Edith Bowen Laboratory School reads USU's portal for
+  # its own titles, and USU's college row drops the same titles, so each job is counted once.
+  eb <- k12[nzchar(k12$Title_Pattern), ]
+  expect_equal(eb$District, "Edith Bowen Laboratory School")
+  he_reg <- read_he_registry()
+  owner <- he_reg[he_reg$Feed_URL == eb$Job_Link, ]
+  expect_equal(owner$Institution, "Utah State University")
+  expect_equal(owner$Title_Exclude, eb$Title_Pattern)
   rr <- k12[k12$Platform == "RedRoverK12", ]
   expect_true(all(grepl("^\\d+$", rr$Platform_Key)))   # the numeric org id the API takes, not the slug
 
