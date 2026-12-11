@@ -61,8 +61,7 @@ UT_K12_CONFIG <- k12_config(
 )
 
 # BYU's Workday site: the list only, no job records (Mike 2026-12-11). Its tenant refused job-record requests with HTTP
-# 429 on 12-09, first this Mac's after a burst, then the evening's GitHub run at the first record; Mark Perkins asked
-# that vendors not be pushed. The list still gives each job's title, link and a posted date ("Posted 3 Days Ago"; none
+# 429 on 12-09, first this Mac's after a burst, then the evening's GitHub run at the first record. The list still gives each job's title, link and a posted date ("Posted 3 Days Ago"; none
 # for "30+ Days Ago"); records add pay and exact dates. Back on once edjobs paces requests per vendor.
 UT_WORKDAY_LIST_ONLY <- c("byu.wd1.myworkdayjobs.com")
 UT_HE_SPECS <- scraper_specs(
