@@ -1,0 +1,29 @@
+name: Claude scraper auto-fix
+
+# Tier 3 of the drift-alert system, Claude edition. file_autofix_issues.R dispatches this once per new
+# `scraper-autofix` issue when the repo variable AUTOFIX_ENGINE is "claude", or as the fallback after Copilot; a human
+# can also run it from the Actions tab with any auto-fix issue number. The steps are edjobs's reusable
+# claude-autofix.yml at the pinned tag (2026-12-09; they were a copy in each state): Claude only edits the working
+# tree, and plain shell guards the diff, re-runs the tests and opens the PR. Concurrency is set there.
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Number of the scraper-autofix issue to work"
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  fix:
+    uses: bostickmike/edjobs/.github/workflows/claude-autofix.yml@v0.195.0
+    with:
+      issue_number: ${{ inputs.issue_number }}
+      # Paths a CI fix may touch. Anything else (registry, Rmd, workflows, accumulated data, docs) is a human
+      # change -- see ci-automation.md.
+      allowed_paths: '^(tests/testthat/.+)$'
+    secrets: inherit
