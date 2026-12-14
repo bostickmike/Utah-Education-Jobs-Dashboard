@@ -53,8 +53,8 @@ combineddata <- read.csv(data_file("combinedclean.csv"), fileEncoding = "UTF-8")
 oews_year <- na.omit(combineddata$Est_Year)[1]
 # Utah's line about "Last seen on its board" (edjobs's LAST_SEEN_NOTE names a statewide feed; Utah has none).
 LAST_SEEN_NOTE_UT <- paste(
-  "Last seen on its board is the latest day the posting was found on its job board. Most boards are checked every",
-  "day; district websites that list several jobs on one page, and Park City's board, at each update (twice a week).")
+  "Last seen on its board is the latest day the posting was found on its job board. Boards are checked at each",
+  "update (weekly); from 2026-12-05 to December 2026 most were also checked every day.")
 # The Jobs tab's rows (edjobs k12_postings_table(), 0.181.0); the presence check keys Utah's postings by their stable
 # Posting_ID (edjobs 0.171.0).
 combineddata <- k12_postings_table(combineddata, first_seen_table, on_missing = note_load_issue, link_key = "posting_id")
@@ -250,7 +250,7 @@ data_sources_footer <- sources_footer(
 ui <- dashboard_page(
   "Utah", footer = data_sources_footer,
 
-  home_tab_panel("Utah", "each district's, charter school's and college's own job board, read twice a week.",
+  home_tab_panel("Utah", "each district's, charter school's and college's own job board, read weekly.",
     last_refreshed_date, "Developed by Mike Bostick"),
 
   map_tab_panel(
@@ -325,10 +325,10 @@ ui <- dashboard_page(
       data_tile("download_he_spells"),
       data_tile("download_he_benchmarks"),
       data_tile("download_weekly_totals",
-                "Open posting counts per district at each update (twice a week), all job types. Postings, not vacancies.",
+                "Open posting counts per district at each update (weekly), all job types. Postings, not vacancies.",
                 label = "K-12 Weekly Totals (CSV)"),
       data_tile("download_he_weekly_totals",
-                "Open posting counts per college at each update (twice a week), all job types. Postings, not vacancies."),
+                "Open posting counts per college at each update (weekly), all job types. Postings, not vacancies."),
       data_tile("download_dictionary")
     ),
     dictionary = data_dictionary,
@@ -338,7 +338,7 @@ ui <- dashboard_page(
     provenance_table_class = "table table-striped table-hover", provenance_table_style = "font-size: 13px;",
     provenance_rows = list(
       data_provenance_row(layer = "Job Openings", source = "District & College Hiring Portals",
-                          cadence = "Twice weekly", badge = "success",
+                          cadence = "Weekly", badge = "success",
                           description = "Read from each district's, charter school's and college's own job board (public and private colleges); Utah has no statewide K-12 job feed."),
       data_provenance_row("ccd_staffing", layer = "Staffing Headcounts & FTE"),
       data_provenance_row("ipeds_pay",

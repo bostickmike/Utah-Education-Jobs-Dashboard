@@ -34,4 +34,4 @@ shiny::runApp("Ut_Ed_Jobs")
 - `oews_areas.csv` supplies Utah's BLS OEWS area rows until Utah is added to `edjobs/inst/extdata/oews_area_definitions.csv` (phase 5).
 - `Ut_ED_Jobs.Rmd` calls `edjobs::scrape_k12()`, `edjobs::build_k12()`, `edjobs::scrape_he()`, `edjobs::run_he()`, and the `edjobs` context/status refreshers directly with no state-local R helper modules.
 - `Ut_Ed_Jobs/app.R` is deployed standalone to Posit Connect Cloud and calls `edjobs` UI panel helpers and `dashboard_server_shared()`.
-- `.github/workflows/weekly-scrape.yml` calls `edjobs`'s reusable `weekly-run.yml@v<EDJOBS_VERSION>` on Wednesdays and Saturdays (`17 7 * * 3,6` UTC) so it never collides with Montana (Mon/Thu) or Wyoming (Tue/Fri) on the shared `CENSUS_API_KEY`.
+- `.github/workflows/weekly-scrape.yml` calls `edjobs`'s reusable `weekly-run.yml@v<EDJOBS_VERSION>` on Wednesdays (`17 7 * * 3` UTC; Wednesdays and Saturdays until December 2026) so it never collides with Montana (Mon) or Wyoming (Tue) on the shared `CENSUS_API_KEY`.

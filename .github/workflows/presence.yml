@@ -1,4 +1,4 @@
-name: Daily presence check
+name: Presence check
 
 # Reads every board on the platforms below once a day (list pages only; 75
 # boards on 2026-12-05) and commits presence_checks.csv / presence_sightings.csv
@@ -11,12 +11,7 @@ name: Daily presence check
 # Nimble, Teachers-Teachers, Paycom, BambooHR and Edlio. Tyler Munis needs a
 # browser and district-site pages hold many postings: not checked daily.
 on:
-  schedule:
-    # Two triggers a day, as MT/WY: GitHub starts scheduled runs late and drops
-    # some; whichever starts first in a Mountain-time day does the check, and
-    # refresh_presence() makes the other a no-op. 07:17 UTC = 00:17 MST.
-    - cron: '17 7 * * *'
-    - cron: '17 13 * * *'
+  # No schedule since December 2026 (Mike 2026-12-13, low upkeep: weekly updates only); run by hand if needed.
   workflow_dispatch:
     inputs:
       dry_run:
@@ -28,7 +23,7 @@ jobs:
   presence:
     permissions:
       contents: write
-    uses: bostickmike/edjobs/.github/workflows/presence.yml@v0.201.0
+    uses: bostickmike/edjobs/.github/workflows/presence.yml@v0.202.0
     with:
       platforms: AppliTrack,SchoolSpring,RedRoverK12,TylerPortico,Canyons,DSDJobs,ERPLinq,Nimble,TeachersTeachers,Paycom,BambooHR,Edlio
       setup_files: state_config.R
