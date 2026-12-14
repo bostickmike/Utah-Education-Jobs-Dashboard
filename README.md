@@ -50,7 +50,8 @@ The registries (`k12_district_registry.csv`, `he_institution_registry.csv`) name
 Teachers-Teachers, AppliTrack, ERPLinq, SchoolSpring, Red Rover, Tyler Portico, Tyler Munis, Paycom, BambooHR,
 Nimble, Canyons' and Davis's own boards, and district and school websites (Edlio, Joomla, Google Sites, a Google
 Doc, and pages read with CSS or text rules from `css_board_rules.csv` / `text_board_rules.csv`). Colleges: NEOGOV,
-UKG Ready, SmartRecruiters, ADP Workforce Now, iCIMS, PeopleAdmin, Workday, ApplicantPro, JazzHR and Paylocity.
+UKG Ready, SmartRecruiters, ADP Workforce Now, iCIMS, PeopleAdmin, Workday, ApplicantPro, JazzHR, Paylocity and
+the University of Utah's own job site (employment.utah.edu, hosted by DirectEmployers).
 Every reader is in edjobs.
 
 | Data | Source |
