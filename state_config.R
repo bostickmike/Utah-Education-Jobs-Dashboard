@@ -76,7 +76,10 @@ UT_HE_CONFIG <- he_config(
   # for-profit, except online-only schools): Workday, ADP, JazzHR, SmartRecruiters and Paylocity (edjobs 0.182.0).
   platforms = list(peopleadmin = "PeopleAdmin", neogov = "Neogov", icims = "iCIMS", applicantpro = "ApplicantPro",
                    ukgready = "UKGReady", workday = "Workday", adp = "AdpWorkforceNow", jazzhr = "JazzHR",
-                   smartrecruiters = "SmartRecruiters", paylocity = "Paylocity"),
+                   smartrecruiters = "SmartRecruiters", paylocity = "Paylocity",
+                   # University of Utah from its own job site (edjobs 0.199.0): utah.peopleadmin.com's robots.txt
+                   # disallows crawlers (Mike 2026-12-13: obey robots.txt).
+                   directemployers = "DirectEmployers"),
   places = normalizePath(if (file.exists("places.csv")) "places.csv" else here::here("places.csv"))
 )
 

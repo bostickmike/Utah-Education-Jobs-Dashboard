@@ -238,6 +238,18 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   were 12-09's postings. `fetch_workday_postings()` now carries a record read in an earlier run forward from
   `posting_records.csv` (committed by the weekly run, `EDJOBS_POSTING_RECORDS` set in the scrape step) and requests only
   new postings' records, 10 s apart (was 3). Trade-off: a later edit to a saved record isn't seen. Ensign reads all 13 records once on the Wed 12-16 run (BYU stays list-only); `run_expectations.csv` row `ensign_records_read`: Ensign's posted-date share at least 0.9.
+- [x] University of Utah from its own job site; pin edjobs 0.199.0 (2026-12-14; https://github.com/bostickmike/edjobs/pull/217):
+  utah.peopleadmin.com's robots.txt disallows crawlers (Mike 2026-12-13: obey robots.txt, keep every board we
+  ethically can). employment.utah.edu, the university's own job site (DirectEmployers), allows its search API, which
+  carries each PeopleAdmin posting's full text. Registry row: Platform `DirectEmployers`, Feed_URL and Job_Link
+  `https://employment.utah.edu`; `state_config.R` platform group `directemployers`. 33 requests a run, 2 s apart.
+  Replay of the 33 API pages (2026-12-14) vs the 12-12 archive: 799 of 801 University of Utah postings found with the
+  same title, open date, department, closing date and pay (473 with pay on both); the other 2 had closed. The site's
+  512 University of Utah Health hospital jobs (never on PeopleAdmin) are not counted. Links now point to
+  employment.utah.edu. `run_expectations.csv`: `uu_own_site` (at least 600 postings) and `uu_own_site_dates` (open
+  date share at least 0.95). First run: Wed 12-16. Notes: claude-notes/2026-12-14_utah-directemployers/. The no-feed
+  pipeline test serves the real API page (fixture `directemployers_utah_search_2026-12-14.json`). Manifest edjobs entry
+  by hand. Tests (NOT_CRAN=true) 253 passed, 0 failed, 3 skipped.
   Manifest edjobs entry by hand. Tests (NOT_CRAN=true) 253 passed, 0 failed, 3 skipped.
 - [x] Faculty categories for Utah's titles, edjobs 0.185.0 (2026-12-10, Mike's ask): Utah's faculty postings were 23.1% Uncategorized (138 of 598; MT 4.2%, WY 3.7%), now 4.3% (26). New vocabulary (medical specialties, BSN/MSN/PN, dentistry, vet surgery, automation/mechatronics/nail technology, fashion/illustration/performing arts, afterschool, Portuguese, CSI, city planning) and a fallback to the coded department in Location (`00196 - Health & Kinesiology`, U of U and Weber State) when the title names no discipline. Hand labels (in-sample): 100 of 107 labeled titles now categorized, all correctly. `reclassify_committed_data.R --apply` (guard passed on 0.184.2): facultydata 482 rows (114 postings), allsum_he 902 -> 878, allnow_he 207 -> 202. Tests 253, 0 failed. Still Uncategorized and why: `claude-notes/2026-12-10_utah-faculty-classifier/NOTES.md` (USU generic titles need the department from the posting page; U of U Games is a category call). Listing Duration rows stay title-only (spells have no Location).
 - [x] Pin edjobs 0.184.2 from 0.184.0 (2026-12-10): docs (0.184.1) and the maintainer email (0.184.2) only; no code changes. Manifest's edjobs entry edited by hand.
