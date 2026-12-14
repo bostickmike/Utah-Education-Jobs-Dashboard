@@ -102,7 +102,8 @@ test_that("Utah no-feed (feed = NULL) pipeline and weekly checks run end to end"
   r1_he <- suppressMessages(run_he(f1_he, cfg, he_reg, run_date = as.Date("2026-11-02")))
 
   expect_setequal(unique(r1_k12$combinedclean$District), k12_reg$District[k12_reg$Platform != "NotRead"])
-  expect_setequal(unique(r1_he$hedata$Institution), he_reg$Institution[he_reg$Platform != "NotRead"])
+  # Mountainland (UKG Ready) is RobotsTxt since 2026-12-14: not requested.
+  expect_setequal(unique(r1_he$hedata$Institution), he_reg$Institution[!he_reg$Platform %in% c("NotRead", "RobotsTxt")])
 
   # Duplicate week 1 so an empty tenant in week 2 clears drift's min_mean_count = 3.
   file.copy(file.path(out, "Archivek12_Data", "combined_2026-11-02.csv"),

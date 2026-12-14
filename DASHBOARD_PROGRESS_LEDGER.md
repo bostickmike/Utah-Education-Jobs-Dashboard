@@ -238,6 +238,19 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   were 12-09's postings. `fetch_workday_postings()` now carries a record read in an earlier run forward from
   `posting_records.csv` (committed by the weekly run, `EDJOBS_POSTING_RECORDS` set in the scrape step) and requests only
   new postings' records, 10 s apart (was 3). Trade-off: a later edit to a saved record isn't seen. Ensign reads all 13 records once on the Wed 12-16 run (BYU stays list-only); `run_expectations.csv` row `ensign_records_read`: Ensign's posted-date share at least 0.9.
+- [x] Pin edjobs 0.201.0 (2026-12-14; https://github.com/bostickmike/edjobs/pull/218 and
+  https://github.com/bostickmike/edjobs/pull/219, with 0.199.0's https://github.com/bostickmike/edjobs/pull/217): the
+  dashboard obeys robots.txt (Mike 2026-12-13). Every request first reads the host's robots.txt (once per update); a
+  disallowed URL is not requested; Crawl-delay paces the host; Chrome page loads are checked too. Exception (Mike
+  2026-12-14, option a, after a search found no other usable source: claude-notes/2026-12-14_wy-college-sources/):
+  PeopleAdmin's public feed is read once per update, its posting pages are not, so a new posting from a PeopleAdmin
+  college has title, link, posting date and department but no pay or closing date (pages saved before stay carried).
+  Boards robots.txt fully disallows get registry Platform `RobotsTxt` (not requested; drift and silent-source checks
+  skip it). New Data tab card "Job boards not read, or read in part" (`boards_not_read.csv`, written by the update).
+  Here: the five UKG Ready technical colleges (Bridgerland, Mountainland, Southwest, Tooele, Uintah Basin; 68 postings
+  on 12-12) -> RobotsTxt (`ROBOTS_COVERAGE`, as NotRead; coverage calendar leaves them out); Weber read from its feed.
+  The list: 10 boards (4 K-12 NotRead, 5 colleges RobotsTxt, Weber in part). METHODS: 11 of 16 public colleges read.
+  Manifest edjobs entry by hand. Tests (NOT_CRAN=true) 254 passed, 0 failed, 3 skipped.
 - [x] University of Utah from its own job site; pin edjobs 0.199.0 (2026-12-14; https://github.com/bostickmike/edjobs/pull/217):
   utah.peopleadmin.com's robots.txt disallows crawlers (Mike 2026-12-13: obey robots.txt, keep every board we
   ethically can). employment.utah.edu, the university's own job site (DirectEmployers), allows its search API, which
