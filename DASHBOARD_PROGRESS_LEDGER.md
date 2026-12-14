@@ -255,6 +255,10 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   2026-12-13, low-upkeep mode): the update runs once a week, Wednesdays (cron `* * 3`; Wednesdays and Saturdays from 2026-11-17).
   presence.yml has no schedule (run by hand only); `presence_scheduled: false` skips the presence-age
   check. Dashboard, README and METHODS text say weekly; "Last seen" says the daily check ran until December 2026.
+- [x] Pin edjobs 0.202.1 (2026-12-14; https://github.com/bostickmike/edjobs/pull/221): the weekly run commits
+  `boards_not_read.csv` (MT's 12-14 run wrote it but didn't commit it, so the Data tab card never appeared), and the
+  live check reads the state's own dashboard without the robots.txt check (Connect Cloud's robots.txt is
+  `Disallow: /`; MT's 12-14 live check failed on it, MT issue #234). Manifest edjobs entry by hand Also: test-weekly-data-quality.R allows edjobs::ROBOTS_COVERAGE.
 - [x] University of Utah from its own job site; pin edjobs 0.199.0 (2026-12-14; https://github.com/bostickmike/edjobs/pull/217):
   utah.peopleadmin.com's robots.txt disallows crawlers (Mike 2026-12-13: obey robots.txt, keep every board we
   ethically can). employment.utah.edu, the university's own job site (DirectEmployers), allows its search API, which
