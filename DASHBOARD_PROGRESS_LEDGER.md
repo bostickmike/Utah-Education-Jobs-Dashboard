@@ -251,6 +251,10 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   on 12-12) -> RobotsTxt (`ROBOTS_COVERAGE`, as NotRead; coverage calendar leaves them out); Weber read from its feed.
   The list: 10 boards (4 K-12 NotRead, 5 colleges RobotsTxt, Weber in part). METHODS: 11 of 16 public colleges read.
   Manifest edjobs entry by hand. Tests (NOT_CRAN=true) 254 passed, 0 failed, 3 skipped.
+- [x] Weekly updates, pin edjobs 0.202.0 (2026-12-14; https://github.com/bostickmike/edjobs/pull/220; Mike
+  2026-12-13, low-upkeep mode): the update runs once a week, Wednesdays (cron `* * 3`; Wednesdays and Saturdays from 2026-11-17).
+  presence.yml has no schedule (run by hand only); `presence_scheduled: false` skips the presence-age
+  check. Dashboard, README and METHODS text say weekly; "Last seen" says the daily check ran until December 2026.
 - [x] University of Utah from its own job site; pin edjobs 0.199.0 (2026-12-14; https://github.com/bostickmike/edjobs/pull/217):
   utah.peopleadmin.com's robots.txt disallows crawlers (Mike 2026-12-13: obey robots.txt, keep every board we
   ethically can). employment.utah.edu, the university's own job site (DirectEmployers), allows its search API, which

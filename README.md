@@ -2,7 +2,7 @@
 
 A live dashboard of K-12 and higher education job openings in Utah, read from each district's, charter school's and
 college's own job board, with posted pay where the posting states it and salary, staffing and Census context for
-each district and college. Updated twice a week.
+each district and college. Updated weekly.
 
 **Live dashboard:** https://bostickmike-utah-education-jobs-dashboard.share.connect.posit.cloud
 
@@ -68,7 +68,7 @@ Every reader is in edjobs.
 
 ## Automation
 
-A GitHub Actions workflow (`.github/workflows/weekly-scrape.yml`) runs Wednesdays and Saturdays just after midnight
+A GitHub Actions workflow (`.github/workflows/weekly-scrape.yml`) runs Wednesdays (Wednesdays and Saturdays until December 2026) just after midnight
 Mountain time, never on a Montana or Wyoming day, since the three dashboards share one `CENSUS_API_KEY`. It is a short
 caller of edjobs's reusable `weekly-run.yml` at the pinned tag. Each run reads every source, rebuilds the derived
 files, and commits them to `main`; it then publishes the app's data files to the `data` branch, which the live app
