@@ -12,7 +12,8 @@ UT_DQ_SPEC <- data_quality_spec(
   # Utah's college titles were classified in edjobs 0.151.0 (Other 13.4% -> 1.2% of committed hedata), so the
   # ceiling is back to the 0.08 default.
   other_ceiling_he = 0.08,
-  allowed_data_coverage = c("Full", NOT_READ_COVERAGE),
+  # ROBOTS_COVERAGE: a board whose robots.txt disallows readers (Platform RobotsTxt, edjobs 0.201.0; Ut_ED_Jobs.Rmd).
+  allowed_data_coverage = c("Full", NOT_READ_COVERAGE, edjobs::ROBOTS_COVERAGE),
   k12_history_unique_id = "all"
 )
 
