@@ -36,13 +36,15 @@ test_that("the Rmd's not-read tier code runs with some, and with no, NotRead LEA
   he <- read_he_registry()
   now <- run_not_read_statements(exprs, k12, he)
   expect_length(now, 1)   # the college call; the district frame is built by the statement before its call
-  expect_equal(nrow(now[[1]]), sum(he$Platform == "NotRead"))
+  expect_equal(nrow(now[[1]]), sum(he$Platform %in% c("NotRead", "RobotsTxt")))
+  expect_setequal(now[[1]]$Data_Coverage[he$Platform[match(now[[1]]$Name, he$Institution)] == "RobotsTxt"],
+                  edjobs::ROBOTS_COVERAGE)
 
-  all_read <- function(reg) { reg$Platform[reg$Platform == "NotRead"] <- "AppliTrack"; reg }
+  all_read <- function(reg) { reg$Platform[reg$Platform %in% c("NotRead", "RobotsTxt")] <- "AppliTrack"; reg }
   none <- run_not_read_statements(exprs, all_read(k12), all_read(he))
   expect_equal(nrow(none[[1]]), 0)
 
-  one_he <- he
+  one_he <- all_read(he)
   one_he$Platform[1] <- "NotRead"
   one <- run_not_read_statements(exprs, all_read(k12), one_he)
   expect_equal(one[[1]]$Data_Coverage, edjobs::NOT_READ_COVERAGE)

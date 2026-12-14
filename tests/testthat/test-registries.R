@@ -11,7 +11,7 @@ test_that("Utah K-12, HE, places, OEWS, and IPEDS unitid tables are well formed 
   expect_equal(anyDuplicated(k12$District), 0)
   expect_equal(anyDuplicated(k12$NCES_LEAID), 0)
   # Every platform but NotRead must be one scrape_k12() reads through UT_K12_CONFIG, or its rows are silently skipped.
-  expect_true(all(k12$Platform %in% c(unlist(UT_K12_CONFIG$platforms), "NotRead")))
+  expect_true(all(k12$Platform %in% c(unlist(UT_K12_CONFIG$platforms), "NotRead", "RobotsTxt")))
   expect_true(all(unlist(UT_K12_CONFIG$platforms) %in% names(UT_K12_CONFIG$expected_cols)))
   # A school posting on another employer's board (edjobs 0.189.0): Edith Bowen Laboratory School reads USU's portal for
   # its own titles, and USU's college row drops the same titles, so each job is counted once.
@@ -33,7 +33,7 @@ test_that("Utah K-12, HE, places, OEWS, and IPEDS unitid tables are well formed 
   expect_true(all(nzchar(he$Location_Pattern[he$Platform == "Paylocity" | he$Institution ==
                                                "Arizona College of Nursing-Salt Lake City"])))
   expect_equal(anyDuplicated(he$Institution), 0)
-  expect_true(all(he$Platform %in% c(unlist(UT_HE_CONFIG$platforms), "NotRead")))
+  expect_true(all(he$Platform %in% c(unlist(UT_HE_CONFIG$platforms), "NotRead", "RobotsTxt")))
 
   places <- read_state_places(here::here("places.csv"))
   expect_true(all(he$Town %in% places$Town))
