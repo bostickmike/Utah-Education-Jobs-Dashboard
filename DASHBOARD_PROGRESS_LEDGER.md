@@ -255,6 +255,12 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   2026-12-13, low-upkeep mode): the update runs once a week, Wednesdays (cron `* * 3`; Wednesdays and Saturdays from 2026-11-17).
   presence.yml has no schedule (run by hand only); `presence_scheduled: false` skips the presence-age
   check. Dashboard, README and METHODS text say weekly; "Last seen" says the daily check ran until December 2026.
+- [x] Pin edjobs 0.203.0 (2026-12-14; https://github.com/bostickmike/edjobs/pull/222): the CCD district directory
+  comes from NCES's own files (Urban Institute's robots.txt disallows `/api/`; Mike 12-14, decision 1 of
+  `claude-notes/2026-12-14_robots-gaps-from-mt-run.md`). On 2024-25 the NCES build matched the committed Urban-built
+  tables (names, towns, counties, coordinates, enrollment); teacher FTE keeps NCES's decimals where Urban truncated.
+  The reader uses 2025-26. The weekly run commits the extract `Ut_Ed_Jobs/ccd_districts.csv`. Manifest edjobs entry by hand. test-no-feed-pipeline.R's canary mock
+  also answers NCES's file list (the CCD canary now asks it).
 - [x] Pin edjobs 0.202.1 (2026-12-14; https://github.com/bostickmike/edjobs/pull/221): the weekly run commits
   `boards_not_read.csv` (MT's 12-14 run wrote it but didn't commit it, so the Data tab card never appeared), and the
   live check reads the state's own dashboard without the robots.txt check (Connect Cloud's robots.txt is

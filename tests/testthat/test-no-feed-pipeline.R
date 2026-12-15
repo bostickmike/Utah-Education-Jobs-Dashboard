@@ -169,7 +169,8 @@ test_that("Utah no-feed (feed = NULL) pipeline and weekly checks run end to end"
   httr2::local_mocked_responses(function(req) {
     httr2::response(status_code = 200, url = req$url,
                     headers = list("Content-Type" = "application/json"),
-                    body = charToRaw('{"results":[{"unitid":"490001","leaid":"4900030","year":2024}]}'))
+                    body = charToRaw('{"results":[{"unitid":"490001","leaid":"4900030","year":2024}],
+                                     "schoolYears":[{"schoolYearShort":"2025","id":40}]}'))
   })
   canaries <- run_canaries(cfg)
   expect_length(canaries, 2)
