@@ -1,0 +1,11 @@
+"Name","Sector","Reason","Link"
+"George Washington Academy","K-12","Not read: no reader for this board.","https://gwacademy.org/Careers"
+"North Summit School District","K-12","Not read: no reader for this board.",NA
+"Rich School District","K-12","Not read: no reader for this board.",NA
+"Vanguard Academy","K-12","Not read: no reader for this board.","https://vanguardcharter.org/employment/"
+"Bridgerland Technical College","Higher education","Not read: the board's robots.txt asks automated readers not to read it.","https://btech.edu/job-board/"
+"Mountainland Technical College","Higher education","Not read: the board's robots.txt asks automated readers not to read it.","https://mtec.edu/"
+"Southwest Technical College","Higher education","Not read: the board's robots.txt asks automated readers not to read it.","https://stech.edu/about/employment-careers/"
+"Tooele Technical College","Higher education","Not read: the board's robots.txt asks automated readers not to read it.","https://www.tooeletech.edu/about-us"
+"Uintah Basin Technical College","Higher education","Not read: the board's robots.txt asks automated readers not to read it.","https://ubtech.edu/employment-opportunities/"
+"Weber State University","Higher education","Read in part: its public job feed gives titles, links and posting dates; the posting pages (pay, closing dates) are not read because the board's robots.txt asks automated readers not to read them.","https://jobs.weber.edu"
