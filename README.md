@@ -39,7 +39,8 @@ employer's own board. Details and limits are in [METHODS.md](METHODS.md).
   (Teachers-Teachers, `k12_extra_boards.csv`) is read too.
 - **Charter schools:** 74 of Utah's 117 charter LEAs, the ones with a machine-readable job board. Two more (George
   Washington Academy and Vanguard Academy) are listed but not read: their sites refuse requests from the GitHub
-  servers the update runs on.
+  servers the update runs on. Since 2026-12-16 two of the 74 (American Preparatory Academy and Lincoln Academy) have
+  returned nothing, because their job system, Paycom, disallows the reader's requests in robots.txt.
 - **Bureau of Indian Education:** Aneth Community School, from BIE's national vacancies page.
 - **Colleges:** 11 of Utah's 16 public colleges and universities, and from 2026-12-09 ten private ones with a Utah campus
   (Brigham Young University, Ensign College, Westminster University, Rocky Mountain University of Health Professions,
