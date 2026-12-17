@@ -37,10 +37,10 @@ employer's own board. Details and limits are in [METHODS.md](METHODS.md).
 - **School districts:** 40 of Utah's 42 district LEAs (41 districts and the Utah Schools for the Deaf and the Blind).
   North Summit and Rich have no readable job list and are shown as not read. Wasatch's second board
   (Teachers-Teachers, `k12_extra_boards.csv`) is read too.
-- **Charter schools:** 74 of Utah's 117 charter LEAs, the ones with a machine-readable job board. Two more (George
-  Washington Academy and Vanguard Academy) are listed but not read: their sites refuse requests from the GitHub
-  servers the update runs on. Since 2026-12-16 two of the 74 (American Preparatory Academy and Lincoln Academy) have
-  returned nothing, because their job system, Paycom, disallows the reader's requests in robots.txt.
+- **Charter schools:** 72 of Utah's 118 charter LEAs, the ones with a machine-readable job board. Four more are listed but not read. Two (George
+  Washington Academy and Vanguard Academy) have sites that refuse requests from the GitHub
+  servers the update runs on. The other two (American Preparatory Academy and Lincoln Academy, not read
+  since 2026-12-16) use Paycom, whose robots.txt disallows its job list.
 - **Bureau of Indian Education:** Aneth Community School, from BIE's national vacancies page.
 - **Colleges:** 11 of Utah's 16 public colleges and universities, and from 2026-12-09 ten private ones with a Utah campus
   (Brigham Young University, Ensign College, Westminster University, Rocky Mountain University of Health Professions,
@@ -51,7 +51,7 @@ employer's own board. Details and limits are in [METHODS.md](METHODS.md).
   left out.
 
 The registries (`k12_district_registry.csv`, `he_institution_registry.csv`) name each board's platform. K-12:
-Teachers-Teachers, AppliTrack, ERPLinq, SchoolSpring, Red Rover, Tyler Portico, Tyler Munis, Paycom, BambooHR,
+Teachers-Teachers, AppliTrack, ERPLinq, SchoolSpring, Red Rover, Tyler Portico, Tyler Munis, BambooHR,
 Nimble, Canyons' and Davis's own boards, and district and school websites (Edlio, Joomla, Google Sites, a Google
 Doc, and pages read with CSS or text rules from `css_board_rules.csv` / `text_board_rules.csv`). Colleges: NEOGOV,
 SmartRecruiters, ADP Workforce Now, iCIMS, PeopleAdmin, Workday, ApplicantPro, JazzHR, Paylocity and

@@ -258,6 +258,9 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
 - [x] Docs brought up to date (2026-12-16): README counts checked against the registries: 11 of 16 public colleges and 74 charter schools read (was 16 and 73). Weekly updates, presence
   check by hand only, and district CCD data from NCES's own files. Expansion plans removed; "How to cite" added. Also
   METHODS (weekly, not twice weekly). Upkeep guide: edjobs `MAINTAINING.md`.
+- [x] American Preparatory Academy and Lincoln Academy marked not read (2026-12-16; registry Platform `RobotsTxt`):
+  Paycom's robots.txt disallows its posting list and its allowed paths list no jobs; both came back empty in the 12-16
+  run. The app's charter count leaves out robots.txt boards. README and METHODS: 72 of 118 charter LEAs (NCES 2025-26).
 - [x] Pin edjobs 0.203.1 (2026-12-16; https://github.com/bostickmike/edjobs/pull/225): rvest 1.1.0's `html_text2()`
   spaces and breaks lines differently; the shared title reader handles both. 0.204.0 (CCD school directory) is not
   included. No Utah posting changes; keeps the three states on one version. The README
