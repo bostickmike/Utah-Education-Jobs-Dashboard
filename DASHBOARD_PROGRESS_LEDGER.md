@@ -255,6 +255,9 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
   2026-12-13, low-upkeep mode): the update runs once a week, Wednesdays (cron `* * 3`; Wednesdays and Saturdays from 2026-11-17).
   presence.yml has no schedule (run by hand only); `presence_scheduled: false` skips the presence-age
   check. Dashboard, README and METHODS text say weekly; "Last seen" says the daily check ran until December 2026.
+- [x] Docs brought up to date (2026-12-16): README counts checked against the registries: 11 of 16 public colleges and 74 charter schools read (was 16 and 73). Weekly updates, presence
+  check by hand only, and district CCD data from NCES's own files. Expansion plans removed; "How to cite" added. Also
+  METHODS (weekly, not twice weekly). Upkeep guide: edjobs `MAINTAINING.md`.
 - [x] Pin edjobs 0.203.0 (2026-12-14; https://github.com/bostickmike/edjobs/pull/222): the CCD district directory
   comes from NCES's own files (Urban Institute's robots.txt disallows `/api/`; Mike 12-14, decision 1 of
   `claude-notes/2026-12-14_robots-gaps-from-mt-run.md`). On 2024-25 the NCES build matched the committed Urban-built
