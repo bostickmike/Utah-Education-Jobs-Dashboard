@@ -37,20 +37,23 @@ employer's own board. Details and limits are in [METHODS.md](METHODS.md).
 - **School districts:** 40 of Utah's 42 district LEAs (41 districts and the Utah Schools for the Deaf and the Blind).
   North Summit and Rich have no readable job list and are shown as not read. Wasatch's second board
   (Teachers-Teachers, `k12_extra_boards.csv`) is read too.
-- **Charter schools:** 73 of Utah's 117 charter LEAs, the ones with a machine-readable job board. Two more (George
+- **Charter schools:** 74 of Utah's 117 charter LEAs, the ones with a machine-readable job board. Two more (George
   Washington Academy and Vanguard Academy) are listed but not read: their sites refuse requests from the GitHub
   servers the update runs on.
 - **Bureau of Indian Education:** Aneth Community School, from BIE's national vacancies page.
-- **Colleges:** all 16 public colleges and universities, and from 2026-12-09 ten private ones with a Utah campus
+- **Colleges:** 11 of Utah's 16 public colleges and universities, and from 2026-12-09 ten private ones with a Utah campus
   (Brigham Young University, Ensign College, Westminster University, Rocky Mountain University of Health Professions,
   Noorda College of Osteopathic Medicine, Eagle Gate College, Provo College, Joyce University and Arizona College of
-  Nursing's Murray campus). Online-only schools are left out.
+  Nursing's Murray campus). Five technical colleges (Bridgerland, Mountainland, Southwest, Tooele and Uintah Basin) are
+  listed but not read, because their job system's robots.txt asks automated readers not to. Weber State University is
+  read in part: its public feed gives titles, links and dates, but not pay or closing dates. Online-only schools are
+  left out.
 
 The registries (`k12_district_registry.csv`, `he_institution_registry.csv`) name each board's platform. K-12:
 Teachers-Teachers, AppliTrack, ERPLinq, SchoolSpring, Red Rover, Tyler Portico, Tyler Munis, Paycom, BambooHR,
 Nimble, Canyons' and Davis's own boards, and district and school websites (Edlio, Joomla, Google Sites, a Google
 Doc, and pages read with CSS or text rules from `css_board_rules.csv` / `text_board_rules.csv`). Colleges: NEOGOV,
-UKG Ready, SmartRecruiters, ADP Workforce Now, iCIMS, PeopleAdmin, Workday, ApplicantPro, JazzHR, Paylocity and
+SmartRecruiters, ADP Workforce Now, iCIMS, PeopleAdmin, Workday, ApplicantPro, JazzHR, Paylocity and
 the University of Utah's own job site (employment.utah.edu, hosted by DirectEmployers).
 Every reader is in edjobs.
 
@@ -59,8 +62,8 @@ Every reader is in edjobs.
 | K-12 and college job postings | Each employer's own job board (every posting links to it) |
 | K-12 teacher salary | Utah State Board of Education, *Average Administrator and Teacher Salaries* (mean teacher salary by LEA, 2024-25) |
 | Typical pay where a posting states none | BLS Occupational Employment and Wage Statistics (K-12 non-teaching roles, by region); IPEDS average pay by staff category (colleges) |
-| K-12 staffing and enrollment (for vacancy rate) | NCES Common Core of Data, via the [Urban Institute Education Data Portal](https://educationdata.urban.org) |
-| College faculty salary, staffing and enrollment | IPEDS, via the Urban Institute Education Data Portal |
+| K-12 staffing and enrollment (for vacancy rate) | NCES Common Core of Data, from [NCES's own files](https://nces.ed.gov/ccd/files.asp) |
+| College faculty salary, staffing and enrollment | IPEDS, via the [Urban Institute Education Data Portal](https://educationdata.urban.org) |
 | College Pell Grant share | US Dept. of Education, Federal Student Aid, via the Urban Institute Education Data Portal |
 | County context (income, rent, mining/energy jobs, population trend) | Census American Community Survey 5-Year Estimates, via the Census Data API |
 | District child poverty | Census Small Area Income and Poverty Estimates (SAIPE) |
@@ -77,8 +80,8 @@ reads when it starts, and moves the `deploy` branch (the one Posit Connect Cloud
 The run stops before committing if the test suite fails, if K-12 or college postings fall by more than half since the
 last run, or if the schema check or data-quality sweep fails. Drift (a source whose count falls far below its own
 history), salary and Census coverage, posted pay, title quality and silent sources are reported in a rolling GitHub
-issue without blocking the data. `presence.yml` reads the boards with lasting posting IDs once a day; that is where
-the Jobs table's "Last seen on its board" comes from.
+issue without blocking the data. `presence.yml` reads the boards with lasting posting IDs. It ran daily until December
+2026 and now runs only when started by hand; the Jobs table's "Last seen on its board" uses its records and each update.
 
 ## Repository layout
 
@@ -129,8 +132,12 @@ Tests: `testthat::test_dir("tests/testthat")`.
 | Wyoming | [live](https://bostickmike-wyoming-education-jobs-dashboard.share.connect.posit.cloud) | [bostickmike/Wyoming-Education-Jobs-Dashboard](https://github.com/bostickmike/Wyoming-Education-Jobs-Dashboard) |
 | Utah | [live](https://bostickmike-utah-education-jobs-dashboard.share.connect.posit.cloud) | this repository |
 
-The plan is to add more Mountain West states, then work toward national coverage; see
-[edjobs](https://github.com/bostickmike/edjobs).
+All three run on [edjobs](https://github.com/bostickmike/edjobs). Day-to-day upkeep is described in edjobs's
+[MAINTAINING.md](https://github.com/bostickmike/edjobs/blob/main/MAINTAINING.md).
+
+## How to cite
+
+> Bostick, M. (2026). *Utah Education Jobs Dashboard.* https://github.com/bostickmike/Utah-Education-Jobs-Dashboard
 
 ## License
 
