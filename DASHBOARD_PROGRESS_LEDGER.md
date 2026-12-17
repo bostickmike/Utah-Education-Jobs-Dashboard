@@ -258,6 +258,10 @@ Project plan: workspace `claude-notes/2026-11-27_utah-research/PLAN.md`.
 - [x] Docs brought up to date (2026-12-16): README counts checked against the registries: 11 of 16 public colleges and 74 charter schools read (was 16 and 73). Weekly updates, presence
   check by hand only, and district CCD data from NCES's own files. Expansion plans removed; "How to cite" added. Also
   METHODS (weekly, not twice weekly). Upkeep guide: edjobs `MAINTAINING.md`.
+- [x] Pin edjobs 0.203.1 (2026-12-16; https://github.com/bostickmike/edjobs/pull/225): rvest 1.1.0's `html_text2()`
+  spaces and breaks lines differently; the shared title reader handles both. 0.204.0 (CCD school directory) is not
+  included. No Utah posting changes; keeps the three states on one version. The README
+  notes the two charters whose Paycom requests robots.txt now refuses. Manifest edjobs entry by hand.
 - [x] Pin edjobs 0.203.0 (2026-12-14; https://github.com/bostickmike/edjobs/pull/222): the CCD district directory
   comes from NCES's own files (Urban Institute's robots.txt disallows `/api/`; Mike 12-14, decision 1 of
   `claude-notes/2026-12-14_robots-gaps-from-mt-run.md`). On 2024-25 the NCES build matched the committed Urban-built
