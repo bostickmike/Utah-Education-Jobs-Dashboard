@@ -101,7 +101,7 @@ test_that("Utah no-feed (feed = NULL) pipeline and weekly checks run end to end"
   f1_he <- suppressMessages(scrape_he(cfg, he_reg, envir = asNamespace("edjobs")))
   r1_he <- suppressMessages(run_he(f1_he, cfg, he_reg, run_date = as.Date("2026-11-02")))
 
-  expect_setequal(unique(r1_k12$combinedclean$District), k12_reg$District[k12_reg$Platform != "NotRead"])
+  expect_setequal(unique(r1_k12$combinedclean$District), k12_reg$District[!k12_reg$Platform %in% c("NotRead", "RobotsTxt")])
   # Mountainland (UKG Ready) is RobotsTxt since 2026-12-14: not requested.
   expect_setequal(unique(r1_he$hedata$Institution), he_reg$Institution[!he_reg$Platform %in% c("NotRead", "RobotsTxt")])
 
